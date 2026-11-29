@@ -131,7 +131,7 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Prebacuje izgovaranje zaglavlja poruka pre ili posle sadržaja poruke |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | Pritisni priloži datoteku dugme |
+| **ALT+Shift+A** | UnigramPlus | Pritisni priloži datoteku dugme |
 | **Ctrl+Shift+E** | Unigram (nedokumentovano) | Otvori birač emodžija |
 | **Ctrl+Shift+G** | Unigram (nedokumentovano) | Otvori birač GIF-ova |
 | **Ctrl+Shift+S** | Unigram (nedokumentovano) | Otvori birač stikera |
@@ -146,9 +146,11 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 
 | Prečica | Kategorija | Radnja |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
+| **Ctrl+Shift+Space** | Unigram (nedokumentovano) | Pusti/pauziraj glasovnu poruku koja se trenutno reprodukuje |
 | **ALT+S** | UnigramPlus | Povećavanje i smanjivanje brzine reprodukcije glasovne poruke |
-| **ALT+E** | UnigramPlus | Zatvori audio plejer |
+| **Ctrl+Shift+W** | Unigram (nedokumentovano) | Zatvori audio plejer |
+| **Ctrl+Shift+A** | Unigram (nedokumentovano) | Pusti prethodnu glasovnu poruku ili pesmu u audio plejeru |
+| **Ctrl+Shift+D** | Unigram (nedokumentovano) | Pusti sledeću glasovnu poruku ili pesmu u audio plejeru |
 | **NVDA+ALT+R** | UnigramPlus | Pretvori glasovnu poruku u tekst |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -161,6 +163,7 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Prebaci između snimanja glasovnih i video poruka |
 
 ### Pozivi
 
@@ -185,7 +188,6 @@ I zapamtite da su svi koji su pročitali ovaj red mislili da će neko sigurno po
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (nedokumentovano) | Zaustavi reprodukciju medija |
 | **Ctrl+F4** | Unigram (nedokumentovano) | Close current window |
 | **Ctrl+L** | Unigram (nedokumentovano) | Zaključaj Unigram |
 | **Ctrl+M** | Unigram (nedokumentovano) | Umanji Unigram |
@@ -473,6 +475,15 @@ This update adds a combination that press "Instant View" button in the message, 
 Added Turkish localization
 
 
+
+###Verzija 5.8.7
+
+* Dodata je prečica Ctrl+Shift+R, koja prebacuje dugme za snimanje između glasovnih i video poruka, kao u UnigramPlusRussianMod. Unigram nema komandu za to, pa UnigramPlus kratko pritisne dugme za snimanje i zatim vraća fokus tamo gde je bio. Unigram 12.10 i noviji sami najavljuju novi režim; u starijim verzijama najavljuje ga UnigramPlus. Dugme za snimanje prikazuje se samo dok je polje za poruku prazno; inače UnigramPlus javlja "Dugme nije pronađeno". Tokom snimanja Ctrl+Shift+R samo najavljuje snimanje, jer bi pritisak na dugme za snimanje poslao snimak.
+* Uklonjene su prečice Alt+P i Alt+E, jer Unigram ima sopstvene prečice za njih koje rade bilo gde u Unigramu: Ctrl+Shift+Space pušta ili pauzira glasovnu poruku ili pesmu u audio plejeru u Unigramu 13.0 i novijim, a Ctrl+Shift+W zatvara audio plejer u Unigramu 11.14.1 i novijim.
+* Prečica "Priloži datoteku" premeštena je sa Ctrl+Shift+A na Alt+Shift+A. Unigram 13.0 i noviji koriste Ctrl+Shift+A za puštanje prethodne glasovne poruke ili pesme u audio plejeru, a Ctrl+Shift+D za sledeću. Unigramova sopstvena prečica Ctrl+O otvara birač datoteka za slanje dokumenta.
+* Lista prečica sada uključuje Unigram prečice Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A i Ctrl+Shift+D.
+* Lista "Jezik interfeisa u unigramu" u podešavanjima UnigramPlusa sada umesto jednog portugalskog ima portugalski (Brazil) i portugalski (Portugalija), koji oba prepoznaju Unigramove portugalske izraze, a ranije sačuvan izbor portugalskog se zadržava. Dodat je nepalski, slovački se sada podrazumevano bira kada je sam NVDA na slovačkom, a svi nazivi jezika na listi sada su prevedeni.
+* Ažurirani su poljski i vijetnamski prevodi.
 
 ###Verzija 5.8.6
 

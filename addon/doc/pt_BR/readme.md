@@ -126,7 +126,7 @@ E lembre-se que todos que leram este post pensaram que alguém definitivamente a
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Alternar se os cabeçalhos das mensagens são anunciados antes ou depois do conteúdo da mensagem |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | Press "Attach file" button |
+| **ALT+Shift+A** | UnigramPlus | Press "Attach file" button |
 | **Ctrl+Shift+E** | Unigram (não documentado) | Abrir o seletor de emojis |
 | **Ctrl+Shift+G** | Unigram (não documentado) | Abrir o seletor de GIF |
 | **Ctrl+Shift+S** | Unigram (não documentado) | Abrir o seletor de figurinhas |
@@ -141,9 +141,11 @@ E lembre-se que todos que leram este post pensaram que alguém definitivamente a
 
 | Atalho | Categoria | Ação |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Reproduzir/pausar a mensagem de voz que está actualmente a tocar |
+| **Ctrl+Shift+Space** | Unigram (não documentado) | Reproduzir/pausar a mensagem de voz que está actualmente a tocar |
 | **ALT+S** | UnigramPlus | Aumentar/diminuir a velocidade de reprodução de mensagens de voz |
-| **ALT+E** | UnigramPlus | Fechar o leitor de áudio |
+| **Ctrl+Shift+W** | Unigram (não documentado) | Fechar o leitor de áudio |
+| **Ctrl+Shift+A** | Unigram (não documentado) | Reproduzir a mensagem de voz ou a música anterior no player de áudio |
+| **Ctrl+Shift+D** | Unigram (não documentado) | Reproduzir a mensagem de voz ou a música seguinte no player de áudio |
 | **NVDA+ALT+R** | UnigramPlus | Convert voice message to text |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -156,6 +158,7 @@ E lembre-se que todos que leram este post pensaram que alguém definitivamente a
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Alternar entre gravar mensagens de voz e mensagens de vídeo |
 
 ### Chamadas
 
@@ -180,7 +183,6 @@ E lembre-se que todos que leram este post pensaram que alguém definitivamente a
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (não documentado) | Parar reprodução de mídia |
 | **Ctrl+F4** | Unigram (não documentado) | Close current window |
 | **Ctrl+L** | Unigram (não documentado) | Bloquear o Unigram |
 | **Ctrl+M** | Unigram (não documentado) | Minimizar o Unigram |
@@ -198,6 +200,15 @@ E lembre-se que todos que leram este post pensaram que alguém definitivamente a
 <!-- shortcut-table-end -->
 
 ## Lista de alterações:
+
+### Versão 5.8.7
+
+* Adicionado Ctrl+Shift+R, que alterna o botão de gravação entre mensagens de voz e mensagens de vídeo, como faz o UnigramPlusRussianMod. O Unigram não tem um comando para isso, então o UnigramPlus pressiona brevemente o botão de gravação e depois devolve o foco para onde estava. O Unigram 12.10 e posteriores anunciam o novo modo por conta própria; nas versões anteriores, o UnigramPlus o anuncia. O botão de gravação só aparece enquanto o campo de mensagem está vazio; caso contrário, o UnigramPlus informa "Botão não encontrado". Durante uma gravação, Ctrl+Shift+R apenas anuncia a gravação, porque pressionar o botão de gravação a enviaria.
+* Removidos Alt+P e Alt+E, porque o Unigram tem seus próprios atalhos para eles, que funcionam em qualquer lugar do Unigram: Ctrl+Shift+Space reproduz ou pausa a mensagem de voz ou a música do player de áudio no Unigram 13.0 e posteriores, e Ctrl+Shift+W fecha o player de áudio no Unigram 11.14.1 e posteriores.
+* O atalho "Anexar arquivo" mudou de Ctrl+Shift+A para Alt+Shift+A. O Unigram 13.0 e posteriores usam Ctrl+Shift+A para reproduzir a mensagem de voz ou a música anterior no player de áudio, e Ctrl+Shift+D para reproduzir a seguinte. O próprio Ctrl+O do Unigram abre o seletor de arquivos para enviar um documento.
+* A lista de atalhos agora inclui Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A e Ctrl+Shift+D do Unigram.
+* A lista "Idioma da interface no Unigram" das configurações do UnigramPlus agora tem Português (Brasil) e Português (Portugal) em vez de um único Português; os dois reconhecem as frases do Unigram em português, e uma escolha de português salva antes é mantida. Nepalês foi adicionado, Eslovaco agora é escolhido por padrão quando o próprio NVDA está em eslovaco, e todos os nomes de idioma da lista agora estão traduzidos.
+* Atualizadas as traduções para polonês e vietnamita.
 
 ### Versão 5.8.6
 

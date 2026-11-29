@@ -315,51 +315,20 @@ def test_seeking_focuses_the_slider_and_restores_the_previous_focus():
 	assert messages == []
 
 
-def _player_button(automation_id="", role="button", glyph=None, name=""):
-	child = SimpleNamespace(name=glyph) if glyph is not None else None
-	return SimpleNamespace(
-		UIAAutomationId=automation_id,
-		role=role,
-		name=name,
-		firstChild=child,
-	)
+def test_alt_p_and_alt_e_are_left_to_unigram():
+	"""Unigram plays/pauses with Ctrl+Shift+Space (13.0) and closes the player with Ctrl+Shift+W (11.14.1).
 
-
-def _load_close_button_lookup(elements):
-	namespace = {
-		"Role": SimpleNamespace(BUTTON="button"),
-		"icons_in_audio_player": {"close": ""},
-	}
-	(lookup,) = _load_methods(["_get_audio_player_close_button"], namespace)
-	instance = SimpleNamespace(getElements=lambda: elements)
-	return lambda: lookup(instance)
-
-
-def test_close_audio_player_finds_the_button_by_its_icon():
-	"""Current Unigram has no ShuffleButton, which the old lookup anchored on."""
-	close = _player_button(glyph="", name="Close audio player")
-	elements = [
-		_player_button(automation_id="PreviousButton", glyph=""),
-		_player_button(automation_id="PlaybackButton", glyph=""),
-		_player_button(automation_id="SpeedButton", name="Speed"),
-		close,
-	]
-
-	assert _load_close_button_lookup(elements)() is close
-
-
-def test_close_audio_player_reports_nothing_playing_when_no_player_is_open():
-	# The close glyph alone is not enough: without PlaybackButton no player is up.
-	elements = [_player_button(glyph="", name="Close something else")]
-
-	assert _load_close_button_lookup(elements)() is None
-
-
-def test_close_audio_player_ignores_buttons_that_carry_an_automation_id():
-	labelled = _player_button(automation_id="Close", glyph="", name="Close Unigram")
-	elements = [_player_button(automation_id="PlaybackButton", glyph=""), labelled]
-
-	assert _load_close_button_lookup(elements)() is None
+	Both are window-wide commands in Unigram (WindowContext.ProcessWindowCommands),
+	so the add-on's Alt+P and Alt+E, which pressed the player's own buttons, are gone.
+	"""
+	root = Path(__file__).resolve().parents[1]
+	source = (root / "addon" / "appModules" / "unigram.py").read_text(encoding="utf-8")
+	data = (root / "addon" / "appModules" / "data.py").read_text(encoding="utf-8")
+	for gone in ('gesture="kb:ALT+P"', 'gesture="kb:ALT+E"', "script_pauseVoiceMessage", "script_closingVoiceMessage", "_get_audio_player_close_button"):
+		assert gone not in source, gone
+	assert "icons_in_audio_player" not in data
+	# Alt+S still needs the player, and says so when there is none.
+	assert 'gesture="kb:ALT+S"' in source
 
 
 def _message(children, media=None):

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: nvda-translations@groups.io\n"
 "POT-Creation-Date: 2026-05-24 00:00+0800\n"
 "PO-Revision-Date: 2026-10-23 11:58+0800\n"
@@ -15,6 +15,19 @@ msgstr ""
 "X-Generator: Poedit 3.10\n"
 
 #: changelog.py:5
+msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- 新增快速鍵 Ctrl+Shift+R：將錄製按鈕在語音訊息與視訊訊息之間切換，焦點保持不動。\n"
+"- 移除 Alt+P 與 Alt+E：請改用 Unigram 內建的快速鍵，在 Unigram 13.0 以上版本中用 Ctrl+Shift+Space 播放或暫停音訊播放器，在 Unigram 11.14.1 以上版本中用 Ctrl+Shift+W 關閉音訊播放器。\n"
+"- 「附加檔案」快速鍵改為 Alt+Shift+A，因為 Unigram 13.0 以上版本使用 Ctrl+Shift+A 播放音訊播放器中的上一則語音訊息或歌曲。\n"
+"- 「Unigram 介面語言」清單現在包含葡萄牙文（巴西）、葡萄牙文（葡萄牙）與尼泊爾文，先前儲存的葡萄牙文選擇會保留。\n"
+"- 更新波蘭語與越南語翻譯。"
+
 msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"
@@ -854,6 +867,26 @@ msgstr "將焦點移到聊天中最後取得焦點的訊息"
 msgid "Interface language in Unigram:"
 msgstr "Unigram 介面語言："
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "白俄羅斯文"
+
+#: addon\appModules\cnf.py:24
+msgid "Nepali"
+msgstr "尼泊爾文"
+
+#: addon\appModules\cnf.py:28
+msgid "Portuguese (Brazil)"
+msgstr "葡萄牙文（巴西）"
+
+#: addon\appModules\cnf.py:29
+msgid "Portuguese (Portugal)"
+msgstr "葡萄牙文（葡萄牙）"
+
+#: addon\appModules\cnf.py:37
+msgid "Vietnamese"
+msgstr "越南文"
+
 #. Chat type announce mode
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:225
 msgid "Speak the type of chat in the chat list:"
@@ -991,6 +1024,18 @@ msgstr "錄製語音訊息"
 #: addon\appModules\unigram.py:1770
 msgid "Record a video message"
 msgstr "錄製視訊訊息"
+
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "切換錄製語音訊息與視訊訊息"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "正在錄製語音訊息"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "正在錄製視訊訊息"
 
 msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
 msgstr "錄製語音或視訊訊息時，NVDA 現在會朗讀「正在錄製語音訊息」或「正在錄製視訊訊息」並念出經過時間，而不再是「Tn voice message」。"

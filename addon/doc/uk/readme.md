@@ -125,7 +125,7 @@
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Перемкнути озвучення заголовків повідомлень до або після вмісту повідомлення |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | Натиснути кнопку «Прикріпити файл» |
+| **ALT+Shift+A** | UnigramPlus | Натиснути кнопку «Прикріпити файл» |
 | **Ctrl+Shift+E** | Unigram (не задокументовано) | Відкрити засіб вибору емодзі |
 | **Ctrl+Shift+G** | Unigram (не задокументовано) | Відкрити засіб вибору GIF |
 | **Ctrl+Shift+S** | Unigram (не задокументовано) | Відкрити засіб вибору стікерів |
@@ -140,9 +140,11 @@
 
 | Сполучення клавіш | Категорія | Дія |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Відтворити/призупинити голосове повідомлення, яке зараз відтворюється |
+| **Ctrl+Shift+Space** | Unigram (не задокументовано) | Відтворити/призупинити голосове повідомлення, яке зараз відтворюється |
 | **ALT+S** | UnigramPlus | Пришвидшити/уповільнити швидкість відтворення голосового повідомлення |
-| **ALT+E** | UnigramPlus | Закрити аудіопрогравач |
+| **Ctrl+Shift+W** | Unigram (не задокументовано) | Закрити аудіопрогравач |
+| **Ctrl+Shift+A** | Unigram (не задокументовано) | Відтворити попереднє голосове повідомлення або трек в аудіопрогравачі |
+| **Ctrl+Shift+D** | Unigram (не задокументовано) | Відтворити наступне голосове повідомлення або трек в аудіопрогравачі |
 | **NVDA+ALT+R** | UnigramPlus | Перетворити голосове повідомлення на текст |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -155,6 +157,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Перемкнути запис між голосовими повідомленнями та відеоповідомленнями |
 
 ### Виклики
 
@@ -179,7 +182,6 @@
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (не задокументовано) | Зупинити відтворення медіа |
 | **Ctrl+F4** | Unigram (не задокументовано) | Close current window |
 | **Ctrl+L** | Unigram (не задокументовано) | Заблокувати Unigram |
 | **Ctrl+M** | Unigram (не задокументовано) | Згорнути Unigram |
@@ -197,6 +199,15 @@
 <!-- shortcut-table-end -->
 
 ## Список змін:
+
+### Версія 5.8.7
+
+* Додано сполучення Ctrl+Shift+R, яке перемикає кнопку запису між голосовими повідомленнями та відеоповідомленнями, як у UnigramPlusRussianMod. Unigram не має команди для цього, тому UnigramPlus коротко натискає кнопку запису, а потім повертає фокус туди, де він був. Unigram 12.10 і новіші самі оголошують новий режим; у старіших версіях його оголошує UnigramPlus. Кнопка запису показується лише тоді, коли поле повідомлення порожнє; інакше UnigramPlus повідомляє «Кнопку не знайдено». Під час запису Ctrl+Shift+R лише оголошує запис, бо натискання кнопки запису надіслало б його.
+* Вилучено Alt+P та Alt+E, бо Unigram має для них власні сполучення, які працюють будь-де в Unigram: Ctrl+Shift+Space відтворює або призупиняє голосове повідомлення чи трек в аудіопрогравачі в Unigram 13.0 і новіших, а Ctrl+Shift+W закриває аудіопрогравач в Unigram 11.14.1 і новіших.
+* Сполучення «Прикріпити файл» перенесено з Ctrl+Shift+A на Alt+Shift+A. Unigram 13.0 і новіші використовують Ctrl+Shift+A, щоб відтворити попереднє голосове повідомлення або трек в аудіопрогравачі, і Ctrl+Shift+D, щоб відтворити наступне. Власне сполучення Unigram Ctrl+O відкриває вибір файлу для надсилання документа.
+* Список сполучень клавіш тепер містить сполучення Unigram Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A та Ctrl+Shift+D.
+* У списку «Мова інтерфейсу в Unigram» у налаштуваннях UnigramPlus тепер замість однієї португальської є португальська (Бразилія) і португальська (Португалія); обидві розпізнають португальські фрази Unigram, а раніше збережений вибір португальської зберігається. Додано непальську, словацька тепер вибирається за замовчуванням, коли сам NVDA працює словацькою, і всі назви мов у списку тепер перекладено.
+* Оновлено польський і в'єтнамський переклади.
 
 ### Версія 5.8.6
 

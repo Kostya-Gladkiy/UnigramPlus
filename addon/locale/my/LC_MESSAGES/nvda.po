@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-09-03 03:10+0630\n"
 "PO-Revision-Date: 2026-09-03 03:13+0630\n"
@@ -550,6 +550,18 @@ msgstr "အသံမက်ဆေ့ဂျ် မှတ်တမ်းတင်�
 msgid "Record a video message"
 msgstr "ဗီဒီယိုမက်ဆေ့ဂျ် မှတ်တမ်းတင်ရန်"
 
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "အသံမက်ဆေ့ဂျ်နှင့် ဗီဒီယိုမက်ဆေ့ဂျ် မှတ်တမ်းတင်ခြင်းကြား ပြောင်းရန်"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "အသံမက်ဆေ့ဂျ် မှတ်တမ်းတင်နေသည်"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "ဗီဒီယိုမက်ဆေ့ဂျ် မှတ်တမ်းတင်နေသည်"
+
 #: addon\appModules\unigram.py:2972
 msgid "Record a voice message"
 msgstr "အသံမက်ဆေ့ဂျ် မှတ်တမ်းတင်ရန်"
@@ -841,6 +853,26 @@ msgstr "ချတ်တစ်ခုရှိ နောက်ဆုံးအာ�
 msgid "Interface language in Unigram:"
 msgstr "Unigram ၏ ကြားခံ ဘာသာစကား:"
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "ဘီလာရုစ်"
+
+#: addon\appModules\cnf.py:24
+msgid "Nepali"
+msgstr "နီပေါ"
+
+#: addon\appModules\cnf.py:28
+msgid "Portuguese (Brazil)"
+msgstr "ပေါ်တူဂီ (ဘရာဇီး)"
+
+#: addon\appModules\cnf.py:29
+msgid "Portuguese (Portugal)"
+msgstr "ပေါ်တူဂီ (ပေါ်တူဂီ)"
+
+#: addon\appModules\cnf.py:37
+msgid "Vietnamese"
+msgstr "ဗီယက်နမ်"
+
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:274
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Unigram စတင်သည့်အခါ focus ကို ချတ်စာရင်းသို့ အလိုအလျောက် ရွှေ့ပါ"
@@ -973,6 +1005,19 @@ msgstr ""
 "ကီးများစွာကို ပေါင်းထည့်ကာ Unigram တွင် အလုပ်လုပ်ရန် ပိုမိုလွယ်ကူစေမည့် သေးငယ်သော တိုးတက်မှုများစွာကိုလည်း ပေါင်းထည့်ထားသည်။"
 
 #: changelog.py:5
+msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R သည် မှတ်တမ်းတင်ခလုတ်ကို အသံမက်ဆေ့ဂျ်နှင့် ဗီဒီယိုမက်ဆေ့ဂျ်ကြား ပြောင်းပေးပြီး focus ကို နေရာမပြောင်းဘဲ ထားပေးသော shortcut အသစ်ဖြစ်သည်။\n"
+"- Alt+P နှင့် Alt+E ကို ဖယ်ရှားလိုက်သည်- Unigram 13.0 နှင့်အထက်တွင် အသံဖွင့်စက်ကို ဖွင့်ရန် သို့မဟုတ် ခေတ္တရပ်ရန် Unigram ၏ Ctrl+Shift+Space ကို၊ Unigram 11.14.1 နှင့်အထက်တွင် ၎င်းကို ပိတ်ရန် Ctrl+Shift+W ကို အသုံးပြုပါ။\n"
+"- Unigram 13.0 နှင့်အထက်သည် အသံဖွင့်စက်ရှိ ယခင်အသံမက်ဆေ့ဂျ် သို့မဟုတ် သီချင်းကို ဖွင့်ရန် Ctrl+Shift+A ကို အသုံးပြုသောကြောင့် \"ဖိုင်တွဲ\" shortcut သည် ယခု Alt+Shift+A ဖြစ်သည်။\n"
+"- \"Unigram ၏ ကြားခံ ဘာသာစကား\" စာရင်းတွင် ယခု ပေါ်တူဂီ (ဘရာဇီး)၊ ပေါ်တူဂီ (ပေါ်တူဂီ) နှင့် နီပေါ ပါဝင်ပြီး ယခင်က သိမ်းထားသော ပေါ်တူဂီ ရွေးချယ်မှုကို ဆက်ထိန်းထားသည်။\n"
+"- ပိုလန်နှင့် ဗီယက်နမ် ဘာသာပြန်များကို အပ်ဒိတ်လုပ်ထားသည်။"
+
 msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"

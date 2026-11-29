@@ -125,7 +125,7 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Mesaj başlıklarının mesaj içeriğinden önce veya sonra seslendirilmesini değiştir |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | "Dosya ekle" düğmesine basın |
+| **ALT+Shift+A** | UnigramPlus | "Dosya ekle" düğmesine basın |
 | **Ctrl+Shift+E** | Unigram (belgelenmemiş) | Emoji seçiciyi aç |
 | **Ctrl+Shift+G** | Unigram (belgelenmemiş) | GIF seçiciyi aç |
 | **Ctrl+Shift+S** | Unigram (belgelenmemiş) | Çıkartma seçiciyi aç |
@@ -140,9 +140,11 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 
 | Kısayol | Kategori | İşlem |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Şu anda çalınan sesli mesajı Oynat / Duraklat |
+| **Ctrl+Shift+Space** | Unigram (belgelenmemiş) | Şu anda çalınan sesli mesajı Oynat / Duraklat |
 | **ALT+S** | UnigramPlus | Sesli mesaj çalma hızını hızlandırın/yavaşlatın |
-| **ALT+E** | UnigramPlus | Ses oynatıcıyı kapat |
+| **Ctrl+Shift+W** | Unigram (belgelenmemiş) | Ses oynatıcıyı kapat |
+| **Ctrl+Shift+A** | Unigram (belgelenmemiş) | Ses oynatıcıda önceki sesli mesajı veya şarkıyı çal |
+| **Ctrl+Shift+D** | Unigram (belgelenmemiş) | Ses oynatıcıda sonraki sesli mesajı veya şarkıyı çal |
 | **NVDA+ALT+R** | UnigramPlus | Sesli mesajı metne dönüştür |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -155,6 +157,7 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Sesli mesaj ve görüntülü mesaj kaydı arasında geçiş yap |
 
 ### Aramalar
 
@@ -179,7 +182,6 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (belgelenmemiş) | Medya oynatmayı durdur |
 | **Ctrl+F4** | Unigram (belgelenmemiş) | Close current window |
 | **Ctrl+L** | Unigram (belgelenmemiş) | Unigram'ı kilitle |
 | **Ctrl+M** | Unigram (belgelenmemiş) | Unigram'ı simge durumuna küçült |
@@ -197,6 +199,15 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 <!-- shortcut-table-end -->
 
 ##Değişiklik listesi:
+
+### Sürüm 5.8.7
+
+* UnigramPlusRussianMod'da olduğu gibi kayıt düğmesini sesli mesaj ile görüntülü mesaj arasında değiştiren Ctrl+Shift+R eklendi. Unigram'da bunun için bir komut yoktur, bu yüzden UnigramPlus kayıt düğmesine kısaca basar ve ardından odağı önceki yerine geri getirir. Unigram 12.10 ve sonrası yeni modu kendisi duyurur; daha eski sürümlerde UnigramPlus duyurur. Kayıt düğmesi yalnızca mesaj alanı boşken gösterilir; aksi halde UnigramPlus "Düğme bulunamadı" der. Kayıt sırasında Ctrl+Shift+R yalnızca kaydı duyurur, çünkü kayıt düğmesine basmak kaydı gönderir.
+* Alt+P ve Alt+E kaldırıldı, çünkü Unigram'ın bunlar için Unigram'ın her yerinde çalışan kendi kısayolları var: Unigram 13.0 ve sonrasında Ctrl+Shift+Space ses oynatıcıdaki sesli mesajı veya şarkıyı oynatır ya da duraklatır, Unigram 11.14.1 ve sonrasında ise Ctrl+Shift+W ses oynatıcıyı kapatır.
+* "Dosya ekle" kısayolu Ctrl+Shift+A'dan Alt+Shift+A'ya taşındı. Unigram 13.0 ve sonrası, ses oynatıcıda önceki sesli mesajı veya şarkıyı çalmak için Ctrl+Shift+A'yı, sonrakini çalmak için Ctrl+Shift+D'yi kullanır. Unigram'ın kendi Ctrl+O kısayolu, belge göndermek için dosya seçiciyi açar.
+* Kısayol listesi artık Unigram'ın Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A ve Ctrl+Shift+D kısayollarını içeriyor.
+* UnigramPlus ayarlarındaki "Unigram arayüz dili" listesinde artık tek bir Portekizce yerine Portekizce (Brezilya) ve Portekizce (Portekiz) var; ikisi de Unigram'ın Portekizce ifadelerini tanır ve daha önce kaydedilmiş Portekizce seçimi korunur. Nepalce eklendi, NVDA'nın kendisi Slovakça olduğunda artık varsayılan olarak Slovakça seçilir ve listedeki tüm dil adları artık çevrildi.
+* Lehçe ve Vietnamca çeviriler güncellendi.
 
 ### Sürüm 5.8.6
 

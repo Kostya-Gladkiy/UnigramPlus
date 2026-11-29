@@ -126,7 +126,7 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | सन्देश हेडरहरू सन्देशको सामग्रीभन्दा अघि वा पछि पढिने क्रम बदल्नुहोस् |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | "फाइल संलग्न गर्नुहोस्" बटन थिच्नुहोस् |
+| **ALT+Shift+A** | UnigramPlus | "फाइल संलग्न गर्नुहोस्" बटन थिच्नुहोस् |
 | **Ctrl+Shift+E** | Unigram (कागजातमा उल्लेख नभएको) | इमोजी चयनकर्ता खोल्नुहोस् |
 | **Ctrl+Shift+G** | Unigram (कागजातमा उल्लेख नभएको) | GIF चयनकर्ता खोल्नुहोस् |
 | **Ctrl+Shift+S** | Unigram (कागजातमा उल्लेख नभएको) | स्टिकर चयनकर्ता खोल्नुहोस् |
@@ -141,9 +141,11 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 
 | सर्टकट | श्रेणी | कार्य |
 |---|---|---|
-| **ALT+P** | UnigramPlus | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
+| **Ctrl+Shift+Space** | Unigram (कागजातमा उल्लेख नभएको) | हाल चलिरहेको आवाज सन्देश बजाउँनुहोस/रोक्नुहोस |
 | **ALT+S** | UnigramPlus | आवाज शन्देशहरूको बज्ने गति बढाउनुहोस्/घटाउनुहोस् |
-| **ALT+E** | UnigramPlus | अडियो प्लेयर बन्द गर्नुहोस् |
+| **Ctrl+Shift+W** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयर बन्द गर्नुहोस् |
+| **Ctrl+Shift+A** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयरमा अघिल्लो आवाज सन्देश वा गीत बजाउनुहोस् |
+| **Ctrl+Shift+D** | Unigram (कागजातमा उल्लेख नभएको) | अडियो प्लेयरमा अर्को आवाज सन्देश वा गीत बजाउनुहोस् |
 | **NVDA+ALT+R** | UnigramPlus | आवाज सन्देशलाई लेख्य रुपमा रूपान्तरण गर्नुहोस् |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | आवाज सन्देशलाइ फर्वार्ड गर्नुहोस |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | आवाज सन्देश रिवाइन्ड गर्नुहोस् |
@@ -156,6 +158,7 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | आवाज सन्देश र भिडियो सन्देश रेकर्डिङबीच बदल्नुहोस् |
 
 ### कलहरू
 
@@ -180,7 +183,6 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (कागजातमा उल्लेख नभएको) | मिडिया प्लेब्याक रोक्नुहोस् |
 | **Ctrl+F4** | Unigram (कागजातमा उल्लेख नभएको) | Close current window |
 | **Ctrl+L** | Unigram (कागजातमा उल्लेख नभएको) | Unigram लक गर्नुहोस् |
 | **Ctrl+M** | Unigram (कागजातमा उल्लेख नभएको) | Unigram सानो बनाउनुहोस् |
@@ -419,6 +421,15 @@ UnigramPlus sound files are stored in the add-on's `appModules\media` folder. Op
 ###संस्करण १.१.७
 
 टर्की स्थानीयकरण थपियो।
+
+### Version 5.8.7
+
+* Ctrl+Shift+R थपियो, जसले UnigramPlusRussianMod जस्तै रेकर्ड बटनलाई आवाज सन्देश र भिडियो सन्देशबीच बदल्छ। Unigram मा यसका लागि कुनै आदेश छैन, त्यसैले UnigramPlus ले रेकर्ड बटन एकपटक छोटो थिच्छ र त्यसपछि फोकसलाई पहिले भएकै ठाउँमा फर्काउँछ। Unigram 12.10 र पछिका संस्करणहरूले नयाँ मोड आफैं घोषणा गर्छन्; पुराना संस्करणहरूमा UnigramPlus ले घोषणा गर्छ। रेकर्ड बटन सन्देश फिल्ड खाली हुँदा मात्र देखिन्छ, नत्र UnigramPlus ले "बटन फेला परेन" भन्छ। रेकर्डिङ चलिरहेको बेला Ctrl+Shift+R ले रेकर्डिङ मात्र घोषणा गर्छ, किनभने त्यतिबेला रेकर्ड बटन थिच्दा रेकर्डिङ पठाइन्छ।
+* Alt+P र Alt+E हटाइयो, किनभने Unigram मा यिनका लागि आफ्नै सर्टकटहरू छन् जुन Unigram मा जहाँसुकै काम गर्छन्: Unigram 13.0 र पछिका संस्करणहरूमा Ctrl+Shift+Space ले अडियो प्लेयरमा रहेको आवाज सन्देश वा गीत बजाउँछ वा रोक्छ, र Unigram 11.14.1 र पछिका संस्करणहरूमा Ctrl+Shift+W ले अडियो प्लेयर बन्द गर्छ।
+* "फाइल संलग्न गर्नुहोस्" सर्टकट Ctrl+Shift+A बाट Alt+Shift+A मा सारियो। Unigram 13.0 र पछिका संस्करणहरूले अडियो प्लेयरमा अघिल्लो आवाज सन्देश वा गीत बजाउन Ctrl+Shift+A र अर्को बजाउन Ctrl+Shift+D प्रयोग गर्छन्। Unigram को आफ्नै Ctrl+O ले कागजात पठाउन फाइल छनोटकर्ता खोल्छ।
+* सर्टकट सूचीमा अब Unigram का Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A र Ctrl+Shift+D समावेश छन्।
+* "युनिग्राम देखिने भाषा" सूचीमा अब एउटै पोर्चुगिजको सट्टा पोर्चुगिज (ब्राजिल) र पोर्चुगिज (पोर्चुगल) छन्, दुवैले Unigram का पोर्चुगिज वाक्यांशहरू चिन्छन्, र पहिले सुरक्षित गरिएको पोर्चुगिज छनोट कायम रहन्छ। नेपाली थपिएको छ, NVDA आफैं स्लोभाकमा हुँदा अब पूर्वनिर्धारित रूपमा स्लोभाक छानिन्छ, र सूचीका सबै भाषाका नामहरू अब अनुवादित छन्।
+* पोलिस र भियतनामी अनुवादहरू अद्यावधिक गरियो।
 
 ### Version 5.8.6
 

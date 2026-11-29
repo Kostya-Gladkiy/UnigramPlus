@@ -121,7 +121,7 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 | **ALT+W** | UnigramPlus | 讀出訊息的傳送或接收時間，以及反應清單。連按兩次可切換是否讀出此資訊。 |
 | **ALT+[** | UnigramPlus | 切換在訊息內容之前或之後讀出訊息標頭 |
 | **NVDA+Ctrl+0-9** | UnigramPlus | 讀出最近十則訊息之一；1 是最新訊息，0 是第十則訊息 |
-| **Ctrl+Shift+A** | UnigramPlus | 按下「附加檔案」按鈕 |
+| **ALT+Shift+A** | UnigramPlus | 按下「附加檔案」按鈕 |
 | **Ctrl+Shift+E** | Unigram（官方說明未列出） | 開啟表情符號選擇器 |
 | **Ctrl+Shift+G** | Unigram（官方說明未列出） | 開啟 GIF 選擇器 |
 | **Ctrl+Shift+S** | Unigram（官方說明未列出） | 開啟貼圖選擇器 |
@@ -136,9 +136,11 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 
 | 快速鍵 | 類別 | 操作 |
 |---|---|---|
-| **ALT+P** | UnigramPlus | 播放或暫停目前播放中的語音訊息 |
+| **Ctrl+Shift+Space** | Unigram（官方說明未列出） | 播放或暫停目前播放中的語音訊息 |
 | **ALT+S** | UnigramPlus | 提高或降低語音訊息播放速度 |
-| **ALT+E** | UnigramPlus | 關閉音訊播放器 |
+| **Ctrl+Shift+W** | Unigram（官方說明未列出） | 關閉音訊播放器 |
+| **Ctrl+Shift+A** | Unigram（官方說明未列出） | 播放音訊播放器中的上一則語音訊息或歌曲 |
+| **Ctrl+Shift+D** | Unigram（官方說明未列出） | 播放音訊播放器中的下一則語音訊息或歌曲 |
 | **NVDA+ALT+R** | UnigramPlus | 將語音訊息轉換為文字 |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | 快轉語音訊息 |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | 倒轉語音訊息 |
@@ -151,6 +153,7 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 | **Ctrl+R (again)** | Unigram | 傳送錄製內容 |
 | **Ctrl+D** | Unigram | 停止錄製 |
 | **Space (while recording) / Ctrl+P** | Unigram | 暫停錄製 |
+| **Ctrl+Shift+R** | UnigramPlus | 切換錄製語音訊息與視訊訊息 |
 
 ### 通話
 
@@ -175,7 +178,6 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 | **Ctrl+W** | Unigram | 關閉目前視窗 |
 | **Ctrl+Q** | Unigram | 關閉 Unigram（僅限主視窗） |
 | **Ctrl+Shift+Y** | Unigram | 變更狀態 |
-| **Ctrl+Shift+W** | Unigram（官方說明未列出） | 停止媒體播放 |
 | **Ctrl+F4** | Unigram（官方說明未列出） | 關閉目前視窗 |
 | **Ctrl+L** | Unigram（官方說明未列出） | 鎖定 Unigram |
 | **Ctrl+M** | Unigram（官方說明未列出） | 最小化 Unigram |
@@ -193,6 +195,15 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 <!-- shortcut-table-end -->
 
 ## 版本變更
+
+### 版本 5.8.7
+
+* 新增 Ctrl+Shift+R，可將錄製按鈕在語音訊息與視訊訊息之間切換，與 UnigramPlusRussianMod 相同。Unigram 沒有執行此動作的指令，因此 UnigramPlus 會輕按一下錄製按鈕，然後把焦點移回原本的位置。Unigram 12.10 以上版本會自行讀出新的模式；在較舊的版本中，則由 UnigramPlus 讀出。只有訊息輸入欄位為空時才會顯示錄製按鈕，否則 UnigramPlus 會讀出「找不到按鈕」。錄製期間，Ctrl+Shift+R 只會讀出正在錄製，因為此時按下錄製按鈕會傳送錄音。
+* 移除 Alt+P 與 Alt+E，因為 Unigram 已有自己的對應快速鍵，可在 Unigram 中任何位置使用：在 Unigram 13.0 以上版本中，Ctrl+Shift+Space 播放或暫停音訊播放器中的語音訊息或歌曲；在 Unigram 11.14.1 以上版本中，Ctrl+Shift+W 關閉音訊播放器。
+* 「附加檔案」快速鍵已從 Ctrl+Shift+A 改為 Alt+Shift+A。Unigram 13.0 以上版本使用 Ctrl+Shift+A 播放音訊播放器中的上一則語音訊息或歌曲，使用 Ctrl+Shift+D 播放下一則。Unigram 內建的 Ctrl+O 會開啟檔案選擇器以傳送文件。
+* 快速鍵清單現在包含 Unigram 的 Ctrl+Shift+Space、Ctrl+Shift+W、Ctrl+Shift+A 與 Ctrl+Shift+D。
+* UnigramPlus 設定中的「Unigram 介面語言」清單現在以葡萄牙文（巴西）與葡萄牙文（葡萄牙）取代單一的葡萄牙文，兩者都能辨識 Unigram 的葡萄牙文詞句，先前儲存的葡萄牙文選擇會保留。新增尼泊爾文；當 NVDA 本身使用斯洛伐克文時，現在預設會選擇斯洛伐克文；清單中的所有語言名稱現在都已翻譯。
+* 更新波蘭語與越南語翻譯。
 
 ### 版本 5.8.6
 

@@ -128,7 +128,7 @@ And remember that everyone who read this line thought that someone will definite
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Toggle whether message headers are announced before or after the message content |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | Press "Attach file" button |
+| **ALT+Shift+A** | UnigramPlus | Press "Attach file" button |
 | **Ctrl+Shift+E** | Unigram (undocumented) | Open emoji picker |
 | **Ctrl+Shift+G** | Unigram (undocumented) | Open GIF picker |
 | **Ctrl+Shift+S** | Unigram (undocumented) | Open sticker picker |
@@ -143,9 +143,11 @@ And remember that everyone who read this line thought that someone will definite
 
 | Shortcut | Category | Action |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Play/pause the voice message currently playing |
+| **Ctrl+Shift+Space** | Unigram (undocumented) | Play/pause the voice message currently playing |
 | **ALT+S** | UnigramPlus | Increase/decrease the playback speed of voice messages |
-| **ALT+E** | UnigramPlus | Close audio player |
+| **Ctrl+Shift+W** | Unigram (undocumented) | Close audio player |
+| **Ctrl+Shift+A** | Unigram (undocumented) | Play the previous voice message or song in the audio player |
+| **Ctrl+Shift+D** | Unigram (undocumented) | Play the next voice message or song in the audio player |
 | **NVDA+ALT+R** | UnigramPlus | Convert voice message to text |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -158,6 +160,7 @@ And remember that everyone who read this line thought that someone will definite
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Switch between recording voice and video messages |
 
 ### Calls
 
@@ -182,7 +185,6 @@ And remember that everyone who read this line thought that someone will definite
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (undocumented) | Stop media playback |
 | **Ctrl+F4** | Unigram (undocumented) | Close current window |
 | **Ctrl+L** | Unigram (undocumented) | Lock Unigram |
 | **Ctrl+M** | Unigram (undocumented) | Minimize Unigram |
@@ -200,6 +202,15 @@ And remember that everyone who read this line thought that someone will definite
 <!-- shortcut-table-end -->
 
 ## List of changes:
+
+### Version 5.8.7
+
+* Added Ctrl+Shift+R, which switches the record button between voice and video messages, as UnigramPlusRussianMod does. Unigram has no command for this, so UnigramPlus taps the record button and then puts the focus back where it was. Unigram 12.10 and later announce the new mode themselves; with older versions, UnigramPlus announces it. The record button is only shown while the message field is empty, so otherwise UnigramPlus reports "Button not found". During a recording, Ctrl+Shift+R only announces the recording, because tapping the record button would send it.
+* Removed Alt+P and Alt+E, because Unigram has its own shortcuts for them that work anywhere in Unigram: Ctrl+Shift+Space plays or pauses the voice message or song in the audio player in Unigram 13.0 and later, and Ctrl+Shift+W closes the audio player in Unigram 11.14.1 and later.
+* The "Attach file" shortcut moved from Ctrl+Shift+A to Alt+Shift+A. Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player, and Ctrl+Shift+D to play the next one. Unigram's own Ctrl+O opens the file picker for sending a document.
+* The shortcut list now includes Unigram's Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A and Ctrl+Shift+D.
+* The "Interface language in Unigram" list in the UnigramPlus settings now has Portuguese (Brazil) and Portuguese (Portugal) instead of a single Portuguese, both recognizing Unigram's Portuguese phrases, and a Portuguese choice saved before carries over. Nepali was added, Slovak is now chosen by default when NVDA itself is in Slovak, and every language name in the list is now translated.
+* Updated the Polish and Vietnamese translations.
 
 ### Version 5.8.6
 

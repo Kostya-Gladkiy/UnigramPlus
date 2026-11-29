@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "POT-Creation-Date: 2022-06-19 18:49+0300\n"
 "PO-Revision-Date: 2022-06-19 18:49+0300\n"
 "Last-Translator: Ângelo Abrantes <ampa4374@gmail.com>\n"
@@ -18,6 +18,19 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #: changelog.py:5
+msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R é um novo atalho que alterna o botão de gravação entre mensagens de voz e de vídeo e mantém o foco onde está.\n"
+"- Removidos Alt+P e Alt+E: utilize os atalhos do próprio Unigram, Ctrl+Shift+Space para reproduzir ou pausar o leitor de áudio no Unigram 13.0 e posteriores, e Ctrl+Shift+W para o fechar no Unigram 11.14.1 e posteriores.\n"
+"- O atalho \"Anexar ficheiro\" é agora Alt+Shift+A, porque o Unigram 13.0 e posteriores utilizam Ctrl+Shift+A para reproduzir a mensagem de voz ou a música anterior no leitor de áudio.\n"
+"- A lista \"Idioma da interface no Unigram\" inclui agora Português (Brasil), Português (Portugal) e Nepalês, e uma escolha de português guardada antes é mantida.\n"
+"- Atualizadas as traduções polaca e vietnamita."
+
 msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"
@@ -222,6 +235,54 @@ msgstr "Em todas as mensagens"
 #: GlobalPlugins/UnigramPlus/__init__.py:167
 msgid "Interface language in Unigram:"
 msgstr "Idioma da interface no Unigram:"
+
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "Bielorrusso"
+
+#: addon\appModules\cnf.py:14
+msgid "Burmese"
+msgstr "Birmanês"
+
+#: addon\appModules\cnf.py:15
+msgid "Chinese (Simplified)"
+msgstr "Chinês (Simplificado)"
+
+#: addon\appModules\cnf.py:16
+msgid "Chinese (Traditional)"
+msgstr "Chinês (Tradicional)"
+
+#: addon\appModules\cnf.py:20
+msgid "Finnish"
+msgstr "Finlandês"
+
+#: addon\appModules\cnf.py:24
+msgid "Nepali"
+msgstr "Nepalês"
+
+#: addon\appModules\cnf.py:25
+msgid "Norwegian"
+msgstr "Norueguês"
+
+#: addon\appModules\cnf.py:28
+msgid "Portuguese (Brazil)"
+msgstr "Português (Brasil)"
+
+#: addon\appModules\cnf.py:29
+msgid "Portuguese (Portugal)"
+msgstr "Português (Portugal)"
+
+#: addon\appModules\cnf.py:30
+msgid "Romanian"
+msgstr "Romeno"
+
+#: addon\appModules\cnf.py:33
+msgid "Slovak"
+msgstr "Eslovaco"
+
+#: addon\appModules\cnf.py:37
+msgid "Vietnamese"
+msgstr "Vietnamita"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:170
 msgid "Speak the type of chat in the chat list:"
@@ -837,6 +898,18 @@ msgstr "Gravar uma mensagem de voz"
 #: addon\appModules\unigram.py:1770
 msgid "Record a video message"
 msgstr "Gravar uma mensagem de vídeo"
+
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "Alternar entre gravar mensagens de voz e mensagens de vídeo"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "A gravar uma mensagem de voz"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "A gravar uma mensagem de vídeo"
 
 msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
 msgstr "Ao gravar uma mensagem de voz ou de vídeo, o NVDA anuncia agora \"A gravar uma mensagem de voz\" ou \"A gravar uma mensagem de vídeo\" juntamente com o tempo decorrido, em vez de \"Tn voice message\"."

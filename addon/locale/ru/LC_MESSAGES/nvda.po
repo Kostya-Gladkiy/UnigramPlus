@@ -5,7 +5,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2023-12-31 14:31+0400\n"
 "PO-Revision-Date: 2024-04-10 19:20+0300\n"
@@ -19,6 +19,19 @@ msgstr ""
 "X-Generator: Poedit 3.4.2\n"
 
 #: changelog.py:5
+msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R — новое сочетание, которое переключает кнопку записи между голосовыми сообщениями и видеосообщениями и оставляет фокус на месте.\n"
+"- Удалены Alt+P и Alt+E: используйте собственные сочетания Unigram — Ctrl+Shift+Space, чтобы воспроизвести или приостановить аудиоплеер в Unigram 13.0 и новее, и Ctrl+Shift+W, чтобы закрыть его в Unigram 11.14.1 и новее.\n"
+"- Сочетание «Прикрепить файл» теперь Alt+Shift+A, потому что Unigram 13.0 и новее используют Ctrl+Shift+A для воспроизведения предыдущего голосового сообщения или трека в аудиоплеере.\n"
+"- Список «Язык интерфейса Unigram» теперь включает португальский (Бразилия), португальский (Португалия) и непальский, а сохранённый ранее выбор португальского сохраняется.\n"
+"- Обновлены польский и вьетнамский переводы."
+
 msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"
@@ -843,6 +856,38 @@ msgstr "Переместить фокус к последнему сообщен
 msgid "Interface language in Unigram:"
 msgstr "Язык интерфейса Unigram:"
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "Белорусский"
+
+#: addon\appModules\cnf.py:14
+msgid "Burmese"
+msgstr "Бирманский"
+
+#: addon\appModules\cnf.py:15
+msgid "Chinese (Simplified)"
+msgstr "Китайский (Упрощённый)"
+
+#: addon\appModules\cnf.py:24
+msgid "Nepali"
+msgstr "Непальский"
+
+#: addon\appModules\cnf.py:28
+msgid "Portuguese (Brazil)"
+msgstr "Португальский (Бразилия)"
+
+#: addon\appModules\cnf.py:29
+msgid "Portuguese (Portugal)"
+msgstr "Португальский (Португалия)"
+
+#: addon\appModules\cnf.py:30
+msgid "Romanian"
+msgstr "Румынский"
+
+#: addon\appModules\cnf.py:37
+msgid "Vietnamese"
+msgstr "Вьетнамский"
+
 #. Chat type announce mode
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:202
 msgid "Speak the type of chat in the chat list:"
@@ -1033,6 +1078,18 @@ msgstr "Записать голосовое сообщение"
 #: addon\appModules\unigram.py:1770
 msgid "Record a video message"
 msgstr "Записать видеосообщение"
+
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "Переключить запись между голосовыми сообщениями и видеосообщениями"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "Запись голосового сообщения"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "Запись видеосообщения"
 
 msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
 msgstr "При записи голосового или видеосообщения NVDA теперь объявляет \"Запись голосового сообщения\" или \"Запись видеосообщения\" вместе с истекшим временем вместо \"Tn voice message\"."

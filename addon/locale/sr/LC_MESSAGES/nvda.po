@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2023-12-14 22:48+0200\n"
 "PO-Revision-Date: 2023-12-15 06:02+0100\n"
@@ -19,6 +19,19 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #: changelog.py:5
+msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R je nova prečica koja prebacuje dugme za snimanje između glasovnih i video poruka i ostavlja fokus na mestu.\n"
+"- Uklonjene su prečice Alt+P i Alt+E: koristite Unigram prečice, Ctrl+Shift+Space za puštanje ili pauziranje audio plejera u Unigramu 13.0 i novijim i Ctrl+Shift+W za njegovo zatvaranje u Unigramu 11.14.1 i novijim.\n"
+"- Prečica \"Priloži datoteku\" sada je Alt+Shift+A, jer Unigram 13.0 i noviji koriste Ctrl+Shift+A za puštanje prethodne glasovne poruke ili pesme u audio plejeru.\n"
+"- Lista \"Jezik interfeisa u unigramu\" sada sadrži portugalski (Brazil), portugalski (Portugalija) i nepalski, a ranije sačuvan izbor portugalskog se zadržava.\n"
+"- Ažurirani su poljski i vijetnamski prevodi."
+
 msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and later.\n"
@@ -835,6 +848,38 @@ msgstr "Pomeranje fokusa na poslednju poruku u ćaskanju"
 msgid "Interface language in Unigram:"
 msgstr "Jezik interfeisa u unigramu:"
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "Beloruski"
+
+#: addon\appModules\cnf.py:14
+msgid "Burmese"
+msgstr "Burmanski"
+
+#: addon\appModules\cnf.py:15
+msgid "Chinese (Simplified)"
+msgstr "Kineski, pojednostavljeni"
+
+#: addon\appModules\cnf.py:24
+msgid "Nepali"
+msgstr "Nepalski"
+
+#: addon\appModules\cnf.py:28
+msgid "Portuguese (Brazil)"
+msgstr "Portugalski (Brazil)"
+
+#: addon\appModules\cnf.py:29
+msgid "Portuguese (Portugal)"
+msgstr "Portugalski (Portugalija)"
+
+#: addon\appModules\cnf.py:30
+msgid "Romanian"
+msgstr "Rumunski"
+
+#: addon\appModules\cnf.py:37
+msgid "Vietnamese"
+msgstr "Vijetnamski"
+
 #. Chat type announce mode
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:201
 msgid "Speak the type of chat in the chat list:"
@@ -1063,6 +1108,18 @@ msgstr "Snimi glasovnu poruku"
 #: addon\appModules\unigram.py:1770
 msgid "Record a video message"
 msgstr "Snimi video poruku"
+
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "Prebaci između snimanja glasovnih i video poruka"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a voice message"
+msgstr "Snimanje glasovne poruke"
+
+#: addon\appModules\unigram.py:3200
+msgid "Recording a video message"
+msgstr "Snimanje video poruke"
 
 msgid "When recording a voice or video message, NVDA now announces \"Recording a voice message\" or \"Recording a video message\" along with the elapsed time, instead of \"Tn voice message\"."
 msgstr "Pri snimanju glasovne ili video poruke NVDA sada najavljuje \"Snimanje glasovne poruke\" ili \"Snimanje video poruke\" zajedno sa proteklim vremenom umesto \"Tn voice message\"."

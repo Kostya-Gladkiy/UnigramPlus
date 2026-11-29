@@ -13,7 +13,7 @@ keywordsInMessages = {
 	"it": (". Visto", ". Non visto", ", Inviato alle ", ", Ricevuto alle ", ", Inviato alle ", ", Ricevuto alle "),
 	"fa": (". دیده شده", ". دیده نشده", ", ⁨در ⁨", ", ⁨در ⁨", ", ⁨در ⁨", ", ⁨در ⁨"),
 	"fi": (". Nähty", ". Ei nähty", ", Lähetetty klo ", ", Vastaanotettu klo ", ", Lähetetty klo ", ", Vastaanotettu klo "),
-	"sl": (". Videné", ". Nevidené", ", Odoslať o ", ", Prijaté o ", ", Odoslať o ", ", Prijaté o "),
+	"sk": (". Videné", ". Nevidené", ", Odoslať o ", ", Prijaté o ", ", Odoslať o ", ", Prijaté o "),
 	"nb": (". Sett", ". Ikke sett", ", Sendt ", ", Mottatt ", ", Sendt ", ", Mottatt "),
 	"pl": (". Wyświetlono", ". Nie wyświetlono", ", Wysłana o ", ", Odebrane o ", ", Wysłana o ", ", Odebrane o "),
 	"pt": (". Visto", ". Não visto", ", Enviado às ", ", Recebido às ", ", Enviado às ", ", Recebido às "),
@@ -29,12 +29,8 @@ keywordsInMessages = {
 }
 keywordsInMessages["zh_TW"] = (". 已讀", ". 未讀", ", 傳送於 ", ", 收到了 ", ", 傳送於 ", ", 收到了 ")
 keywordsInMessages["zh_CN"] = (". 已读", ". 未读", ", 已发送于 ", ", 已收到 ", ", 已发送于 ", ", 已收到 ")
-
-# Icons on the audio player header. Current Unigram gives its close button no
-# automation id and a localized name, so its glyph is what identifies it.
-icons_in_audio_player = {
-	"close": "",
-}
+# Portuguese was one entry until 5.8.7; Brazil and Portugal both use its phrases.
+keywordsInMessages["pt_BR"] = keywordsInMessages["pt_PT"] = keywordsInMessages["pt"]
 
 icons_from_context_menu = {
 	"attach": "\ue840",

@@ -98,6 +98,16 @@ _SELECTION_POLL_LIMIT = 10
 # Alt+Shift+M waits up to a second for the page before moving the focus there.
 _SETTINGS_FOCUS_POLL_DELAY_MS = 100
 _SETTINGS_FOCUS_POLL_LIMIT = 10
+# Ctrl+Shift+R taps Unigram's record button, which switches between voice and
+# video when it is released within 300 ms of being pressed. The poll waits up to
+# a second for the switch, and the record button's own announcements stay muted
+# a little longer than that, until the focus is back where it was.
+_RECORD_MODE_POLL_DELAY_MS = 50
+_RECORD_MODE_POLL_LIMIT = 20
+_RECORD_MODE_MUTE_SECONDS = 2.0
+# Unigram 12.10 announces its "Hold to record video. Tap to switch to audio."
+# toast (Improve toasts accessibility, 30abc2ed5), which already names the mode.
+_UNIGRAM_ANNOUNCES_TOASTS_VERSION = "12.10.0.0"
 # Chat rows are almost always direct children of ChatsList. This bounds the walk
 # up to it, as _is_chat_list_item does.
 _CHAT_LIST_ANCESTOR_DEPTH = 8
@@ -790,6 +800,18 @@ def _is_selected(obj):
 	"""Return whether UIA reports the object as selected, or None if unreadable."""
 	try:
 		return State.SELECTED in obj.states
+	except Exception:
+		return None
+
+
+def _is_video_record_mode(button):
+	"""Tell whether Unigram's record button records video, or None if unreadable.
+
+	ChatRecordButton is a toggle button that is on in video mode
+	(ChatRecordButton.Mode), which NVDA reports as pressed.
+	"""
+	try:
+		return State.PRESSED in button.states
 	except Exception:
 		return None
 
@@ -1774,6 +1796,7 @@ class AppModule(appModuleHandler.AppModule):
 		self._messagesButton = None
 		self._focusBeforeRecordButton = None
 		self._recordTransitionTime = None
+		self._record_mode_switch = None
 		self._mainWindowHandle = None
 		self._callWindowHandles = set()
 		if not self.isUnigramWindow:
@@ -2413,52 +2436,10 @@ class AppModule(appModuleHandler.AppModule):
 		if targetButton: targetButton.doAction()
 		else: message(_("Nothing is playing right now"))
 
-	# Audio player close function
-	def _get_audio_player_close_button(self):
-		"""Find the player's close button next to the playback controls.
-
-		The old lookup anchored on a ShuffleButton that current Unigram no longer
-		has, so it never found anything. The button itself carries no automation
-		id and its name is localized, which leaves its icon as the stable marker;
-		PlaybackButton is required first so an unrelated close button elsewhere in
-		the window cannot be picked while no player is open.
-		"""
-		elements = self.getElements()
-		if not next((item for item in elements if item.UIAAutomationId == "PlaybackButton"), None):
-			return None
-		close_icon = icons_in_audio_player["close"]
-		for item in elements:
-			try:
-				if item.role != Role.BUTTON or item.UIAAutomationId:
-					continue
-				first_child = item.firstChild
-				if first_child is not None and first_child.name == close_icon:
-					return item
-			except Exception:
-				continue
-		return None
-
-	@script(description=_("Close audio player"), gesture="kb:ALT+E")
-	def script_closingVoiceMessage(self, gesture, isMessage = True):
-		targetButton = self._get_audio_player_close_button()
-		if targetButton:
-			lastFocus = api.getFocusObject()
-			targetButton.doAction()
-			if lastFocus:
-				try: lastFocus.setFocus()
-				except Exception: pass
-			message(_("The audio player has been closed"))
-		else: message(_("Nothing is playing right now"))
-
-	# Voice message pause function
-	@script(description=_("Play/pause the voice message currently playing"), gesture="kb:ALT+P")
-	def script_pauseVoiceMessage(self, gesture):
-		targetButton = next((item for item in self.getElements() if item.role == Role.BUTTON and item.UIAAutomationId == "PlaybackButton"), False)
-		if targetButton:
-			lastFocus = api.getFocusObject()
-			targetButton.doAction()
-			lastFocus.setFocus()
-		else: message(_("Nothing is playing right now"))
+	# Alt+P and Alt+E, which pressed the audio player's play/pause and close
+	# buttons, were removed in 5.8.7: Unigram does both from anywhere in the
+	# window, Ctrl+Shift+Space since 13.0 and Ctrl+Shift+W since 11.14.1
+	# (WindowContext.ProcessWindowCommands, MediaPlayPause and MediaStop).
 
 	# Playing and opening media with the space bar
 	# Since Unigram 13.0 the content of a photo, video, GIF, file or music message
@@ -3107,7 +3088,8 @@ class AppModule(appModuleHandler.AppModule):
 		else: message(_("Message input field not found"))
 
 	# Press the "Attach media" button
-	@script(description=_("Press \"Attach file\" button"), gesture="kb:control+shift+A")
+	# Ctrl+Shift+A until 5.8.7: Unigram 13.0 uses it to play the previous track in the audio player.
+	@script(description=_("Press \"Attach file\" button"), gesture="kb:alt+shift+A")
 	def script_add_files(self, gesture):
 		button = next((item for item in self.getElements() if item.UIAAutomationId and item.UIAAutomationId == "ButtonAttach"), None)
 		if button: button.doAction()
@@ -3194,6 +3176,123 @@ class AppModule(appModuleHandler.AppModule):
 			profile.doAction()
 		else:
 			message(_("No open chat"))
+
+	# Switch the record button between voice and video messages
+	@script(description=_("Switch between recording voice and video messages"), gesture="kb:control+shift+R")
+	def script_switchRecordingMode(self, gesture):
+		"""Tap Unigram's record button, which switches it between voice and video.
+
+		Unigram has no command for this. The button's toggle pattern does
+		nothing, and only a press released within 300 ms switches the mode
+		(ChatRecordButton.OnRelease); a longer press records. So, as
+		UnigramPlusRussianMod does, the focus goes to the button for a Space
+		tap. Here it then goes back where it was once Unigram has switched, as
+		Ctrl+R keeps it in place. A tap during a recording would send it, so
+		then the recording is only announced.
+		"""
+		button = self._get_record_mode_button()
+		is_video = _is_video_record_mode(button) if button is not None else None
+		if is_video is None:
+			# No open chat, or the message field has text and Unigram shows Send instead.
+			message(_("Button not found"))
+			return
+		if recording_button_state(button):
+			message(_("Recording a video message") if is_video else _("Recording a voice message"))
+			return
+		focus = api.getFocusObject()
+		previous = getattr(self, "_record_mode_switch", None)
+		if self._same_uia_element(focus, button):
+			# Pressed again before the focus went back: go back to where the first press was.
+			focus = previous["focus"] if previous else None
+		pending = {
+			"button": button,
+			"video": is_video,
+			"focus": focus,
+			"polls": 0,
+			"restoring": False,
+			"until": time.monotonic() + _RECORD_MODE_MUTE_SECONDS,
+		}
+		self._record_mode_switch = pending
+		try:
+			button.setFocus()
+			# The user still holds Ctrl+Shift, and Ctrl+Shift+Space is Unigram's play/pause.
+			self._send_key_without_held_modifiers("space")
+		except Exception:
+			log.debug("Could not tap Unigram's record button", exc_info=True)
+			self._record_mode_switch = None
+			message(_("Button not found"))
+			return
+		core.callLater(_RECORD_MODE_POLL_DELAY_MS, self._finish_record_mode_switch, pending)
+
+	def _get_record_mode_button(self):
+		"""Return the open chat's record button, which Unigram hides while there is text to send."""
+		for item in self.getElements():
+			if is_recording_button(item) and _is_on_screen(item):
+				return item
+		return None
+
+	def _unigram_announces_toasts(self):
+		try:
+			return not is_version_greater(_UNIGRAM_ANNOUNCES_TOASTS_VERSION, self.productVersion)
+		except Exception:
+			return True
+
+	def _finish_record_mode_switch(self, pending):
+		"""Put the focus back once Unigram has switched the record button's mode.
+
+		The switch happens when Unigram handles the release of Space, so moving
+		the focus away any earlier could leave the press unreleased, and
+		Unigram would start recording 300 ms later. If the user has moved the
+		focus off the button in the meantime, it stays where they put it.
+		"""
+		if getattr(self, "_record_mode_switch", None) is not pending:
+			return
+		button = pending["button"]
+		is_video = _is_video_record_mode(button)
+		switched = is_video is not None and is_video != pending["video"]
+		if not switched:
+			pending["polls"] += 1
+			if pending["polls"] < _RECORD_MODE_POLL_LIMIT:
+				core.callLater(_RECORD_MODE_POLL_DELAY_MS, self._finish_record_mode_switch, pending)
+				return
+			if recording_button_state(button):
+				# The release never arrived and Unigram started recording. Leave the
+				# focus on the button, where Ctrl+D or Space ends it.
+				self._record_mode_switch = None
+				return
+		previous = pending["focus"]
+		if not self._same_uia_element(api.getFocusObject(), button):
+			# The user moved the focus while Unigram was switching: leave it there, unmuted.
+			self._record_mode_switch = None
+		elif _is_on_screen(previous) and not self._same_uia_element(previous, button):
+			pending["restoring"] = True
+			try:
+				previous.setFocus()
+			except Exception:
+				log.debug("Could not put the focus back after Ctrl+Shift+R", exc_info=True)
+				self._record_mode_switch = None
+		if switched and not self._unigram_announces_toasts():
+			message(_("Record a video message") if is_video else _("Record a voice message"))
+
+	def _mute_record_mode_switch(self, obj, event):
+		"""Keep Ctrl+Shift+R quiet while it taps the record button and puts the focus back.
+
+		The button's focus, its new name and its pressed state would otherwise
+		be announced on the way, and the old focus again on the way back.
+		Unigram 12.10 and later announce the new mode in their own words.
+		"""
+		pending = getattr(self, "_record_mode_switch", None)
+		if pending is None:
+			return False
+		if time.monotonic() > pending["until"]:
+			self._record_mode_switch = None
+			return False
+		if is_recording_button(obj):
+			return True
+		if event == "gainFocus" and pending["restoring"] and self._same_uia_element(obj, pending["focus"]):
+			self._record_mode_switch = None
+			return True
+		return False
 
 	def _announceVoiceRecordingTransition(self, transition):
 		# The recording monitor samples on the background poller, so hand the
@@ -3509,12 +3608,19 @@ class AppModule(appModuleHandler.AppModule):
 			nextHandler()
 
 	def event_nameChange(self, obj, nextHandler):
+		if getattr(self, "isUnigramWindow", False) and self._mute_record_mode_switch(obj, "nameChange"):
+			return
 		try:
 			if getattr(self, "isUnigramWindow", False) and getattr(obj, "UIAAutomationId", "") == "ElapsedLabel":
 				transition = self._voiceRecordingState.elapsedChanged(obj.name)
 				self._handleVoiceRecordingTransition(transition)
 		finally:
 			nextHandler()
+
+	def event_stateChange(self, obj, nextHandler):
+		if getattr(self, "isUnigramWindow", False) and self._mute_record_mode_switch(obj, "stateChange"):
+			return
+		nextHandler()
 
 	def event_hide(self, obj, nextHandler):
 		try:
@@ -3628,6 +3734,8 @@ class AppModule(appModuleHandler.AppModule):
 		if not is_uia:
 			nextHandler()
 			return
+		if self._mute_record_mode_switch(obj, "gainFocus"):
+			return True
 		if not File_transfer_progress_tracking.active:
 			try:
 				percentage = None

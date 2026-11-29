@@ -11,18 +11,38 @@ AUTO_FOCUS_LABEL = "Automatically move focus to the chat list when Unigram start
 NAVIGATION_MENU_UNAVAILABLE = "Navigation menu not available"
 OPEN_SETTINGS_DESCRIPTION = "Open Unigram settings"
 SETTINGS_UNAVAILABLE = "Settings not available"
+SWITCH_RECORDING_DESCRIPTION = "Switch between recording voice and video messages"
+BUTTON_NOT_FOUND = "Button not found"
 RELEASE_CHANGELOG = (
+	"""- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.
+- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.
+- The "Attach file" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.
+- The "Interface language in Unigram" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.
+- Updated the Polish and Vietnamese translations."""
+)
+INTERFACE_LANGUAGE_LABEL = "Interface language in Unigram:"
+
+
+def _interface_language_names():
+	"""The language names cnf.listLanguages shows, as msgids."""
+	module = ast.parse((ROOT / "addon" / "appModules" / "cnf.py").read_text(encoding="utf-8-sig"))
+	(languages,) = [
+		node.value
+		for node in module.body
+		if isinstance(node, ast.Assign) and getattr(node.targets[0], "id", "") == "listLanguages"
+	]
+	return {call.args[0].value for call in languages.values}
+
+
+def _quoted_label(entries):
+	"""How a manual or changelog quotes the setting: its label without the colon."""
+	return entries[INTERFACE_LANGUAGE_LABEL].strip().rstrip(":：.").strip()
+PREVIOUS_RELEASE_CHANGELOG = (
 	"""- Space plays, opens and downloads the media of a message again in Unigram 13.0 and later, including voice messages.
 - Space no longer opens stickers or link previews in Unigram 13.0.1 and later.
 - Right and Left Arrow on a message with several attachments announce each photo, video, file or song again in Unigram 13.0 and later.
 - Ctrl+Space now also selects chats in the chat list: the first press starts selection mode from the chat's context menu, and each press after that selects or unselects the focused chat.
 - Alt+Shift+M is a new shortcut that opens Unigram's settings in Unigram 13.1 and later and moves the focus to the top of the settings."""
-)
-PREVIOUS_RELEASE_CHANGELOG = (
-	"""- Alt+M opens the navigation menu again in Unigram 13.1 and later, where the menu button opens a menu instead of the side pane.
-- Ctrl+Space selects and unselects messages again in Unigram's selection mode, the way Space does in Unigram 13.1.1. In selection mode, Space and Enter on a message also select or unselect it instead of playing its media or replying to it.
-- Updated compatibility for NVDA 2026.3.
-- Updated the Polish and Vietnamese translations."""
 )
 RECORDING_NOTIFICATION_LABEL = "Notification when a voice message recording starts or is sent:"
 
@@ -80,6 +100,11 @@ REQUIRED_TRANSLATIONS = {
 	NAVIGATION_MENU_UNAVAILABLE,
 	OPEN_SETTINGS_DESCRIPTION,
 	SETTINGS_UNAVAILABLE,
+	SWITCH_RECORDING_DESCRIPTION,
+	BUTTON_NOT_FOUND,
+	# Ctrl+Shift+R says these during a recording; only pl and vi had them before 5.8.7.
+	"Recording a voice message",
+	"Recording a video message",
 	"Say the sender's name in:",
 	RECORDING_NOTIFICATION_LABEL,
 	"Select the progress bar notification level:",
@@ -95,6 +120,8 @@ REQUIRED_TRANSLATIONS = {
 	"Play a sound when reaching the end of a chat",
 	VERSION_WINDOW_DESCRIPTION,
 	VERSION_REPORT,
+	# Every language name in the "Interface language in Unigram" list (5.8.7).
+	*_interface_language_names(),
 }
 
 
@@ -152,15 +179,15 @@ def test_required_strings_are_translated_in_every_locale():
 		)
 
 
-def test_release_version_is_586():
+def test_release_version_is_587():
 	build_vars = (ROOT / "buildVars.py").read_text(encoding="utf-8")
 	pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 	lockfile = (ROOT / "uv.lock").read_text(encoding="utf-8")
 
-	assert 'addon_version="5.8.6"' in build_vars
+	assert 'addon_version="5.8.7"' in build_vars
 	assert 'addon_lastTestedNVDAVersion="2026.3.0"' in build_vars
-	assert 'version = "5.8.6"' in pyproject
-	assert 'name = "unigramplus"\nversion = "5.8.6"' in lockfile
+	assert 'version = "5.8.7"' in pyproject
+	assert 'name = "unigramplus"\nversion = "5.8.7"' in lockfile
 
 	# addon/manifest.ini is a gitignored build artifact and may be stale, so the
 	# template is what gets checked: it is what carries addon_version into the build.
@@ -168,11 +195,11 @@ def test_release_version_is_586():
 	assert "version = {addon_version}" in template
 
 
-def test_catalogs_keep_the_586_translation_metadata():
+def test_catalogs_keep_the_587_translation_metadata():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		catalog_path = locale_dir / "LC_MESSAGES" / "nvda.po"
 		catalog = catalog_path.read_text(encoding="utf-8")
-		assert '"Project-Id-Version: UnigramPlus 5.8.6\\n"' in catalog
+		assert '"Project-Id-Version: UnigramPlus 5.8.7\\n"' in catalog
 
 
 def test_current_release_changelog_comes_from_the_changelog_source():
@@ -181,7 +208,7 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
 	assert namespace["value"] == RELEASE_CHANGELOG
-	for marker in ("Space", "Unigram 13.0", "voice messages", "stickers or link previews", "Unigram 13.0.1", "Right and Left Arrow", "Ctrl+Space", "chat list", "Alt+Shift+M", "Unigram 13.1"):
+	for marker in ("Ctrl+Shift+R", "Alt+P", "Alt+E", "Ctrl+Shift+Space", "Unigram 13.0", "Ctrl+Shift+W", "Unigram 11.14.1", "Alt+Shift+A", "Ctrl+Shift+A", "Polish and Vietnamese"):
 		assert marker in changelog, marker
 
 
@@ -190,17 +217,19 @@ def test_every_catalog_translates_the_current_release_changelog():
 		entries = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po")
 		assert entries.get(RELEASE_CHANGELOG), locale_dir.name
 		assert entries[RELEASE_CHANGELOG].count("\n") == 4, locale_dir.name
-		first, second, third, fourth, fifth = entries[RELEASE_CHANGELOG].split("\n")
-		# Voice messages, the rest and album names work again from 13.0;
-		# stickers and link previews were named like media buttons in 13.0.1.
-		assert "13.0" in first and "13.0.1" not in first, locale_dir.name
-		assert "13.0" in third and "13.0.1" not in third, locale_dir.name
-		assert "13.0.1" in second, locale_dir.name
-		# Ctrl+Space in the chat list is new, not a fix for a Unigram version.
-		assert "Ctrl+Space" in fourth and "13." not in fourth, locale_dir.name
-		# Alt+Shift+M needs the Settings tab that Unigram 13.1 added below the chat list.
-		assert "Alt+Shift+M" in fifth and "13.1" in fifth, locale_dir.name
-		# The 5.8.5 notes stay translated in each catalog's history. Poedit keeps
+		first, second, third, fourth, _fifth = entries[RELEASE_CHANGELOG].split("\n")
+		# The language list line quotes the setting as the catalog names it.
+		assert _quoted_label(entries) in fourth, locale_dir.name
+		# Ctrl+Shift+R is new and needs no particular Unigram version.
+		assert "Ctrl+Shift+R" in first and "13." not in first, locale_dir.name
+		# Unigram's own replacements and the versions that have them, from its source:
+		# MediaPlayPause since 13.0 (3c670c09d), MediaStop since 11.14.1 (6b585cbaa).
+		for marker in ("Alt+P", "Alt+E", "Ctrl+Shift+Space", "13.0", "Ctrl+Shift+W", "11.14.1"):
+			assert marker in second, (locale_dir.name, marker)
+		# Unigram 13.0 took Ctrl+Shift+A for MediaPrevious.
+		for marker in ("Alt+Shift+A", "Ctrl+Shift+A", "13.0"):
+			assert marker in third, (locale_dir.name, marker)
+		# The 5.8.6 notes stay translated in each catalog's history. Poedit keeps
 		# them as an obsolete entry once changelog.py moves on.
 		history = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po", obsolete=True)
 		assert history.get(PREVIOUS_RELEASE_CHANGELOG), locale_dir.name
@@ -216,6 +245,22 @@ def test_the_italian_selected_state_is_italian_only():
 def test_the_english_manual_carries_the_current_release():
 	for manual in (ROOT / "readme.md", DOC_DIR / "en" / "readme.md"):
 		text = manual.read_text(encoding="utf-8")
+		version_587 = text.index("5.8.7")
+		section_587 = text[version_587:text.index("5.8.6", version_587)]
+		assert section_587.count("\n* ") == 6, manual
+		assert "UnigramPlusRussianMod" in section_587, manual
+		assert '"Interface language in Unigram" list' in section_587, manual
+		assert "Portuguese (Brazil) and Portuguese (Portugal)" in section_587, manual
+		assert "Slovak is now chosen by default" in section_587, manual
+		assert "Unigram 12.10" in section_587, manual
+		assert f'"{BUTTON_NOT_FOUND}"' in section_587, manual
+		assert "would send it" in section_587, manual
+		assert "Ctrl+Shift+Space plays or pauses" in section_587, manual
+		assert "Ctrl+Shift+W closes the audio player in Unigram 11.14.1" in section_587, manual
+		assert "from Ctrl+Shift+A to Alt+Shift+A" in section_587, manual
+		assert "Ctrl+Shift+D" in section_587, manual
+		assert "Ctrl+O" in section_587, manual
+		assert "Polish and Vietnamese" in section_587, manual
 		version_586 = text.index("5.8.6")
 		section_586 = text[version_586:text.index("5.8.5", version_586)]
 		assert section_586.count("\n* ") == 6, manual
@@ -285,7 +330,7 @@ def test_the_english_manual_carries_the_current_release():
 		assert "version 5.4" in section_580, manual
 
 
-def test_every_localized_manual_has_586_585_584_583_582_581_and_580_changelogs():
+def test_every_localized_manual_has_587_586_585_584_583_582_581_and_580_changelogs():
 	manuals = [ROOT / "readme.md", *sorted(DOC_DIR.glob("*/readme.md"))]
 	assert len(manuals) == 17
 	for manual in manuals:
@@ -297,12 +342,36 @@ def test_every_localized_manual_has_586_585_584_583_582_581_and_580_changelogs()
 				NAVIGATION_MENU_UNAVAILABLE: NAVIGATION_MENU_UNAVAILABLE,
 				OPEN_SETTINGS_DESCRIPTION: OPEN_SETTINGS_DESCRIPTION,
 				SETTINGS_UNAVAILABLE: SETTINGS_UNAVAILABLE,
+				SWITCH_RECORDING_DESCRIPTION: SWITCH_RECORDING_DESCRIPTION,
+				BUTTON_NOT_FOUND: BUTTON_NOT_FOUND,
+				INTERFACE_LANGUAGE_LABEL: INTERFACE_LANGUAGE_LABEL,
 				"Selected": "Selected",
 			}
 		else:
 			# Only the Nepali manual folder is named differently from its catalog.
 			catalog = LOCALE_DIR / {"NE": "ne"}.get(language, language) / "LC_MESSAGES" / "nvda.po"
 			entries = _parse_po(catalog)
+		version_587 = text.index("5.8.7")
+		section_587 = text[version_587:text.index("5.8.6", version_587)]
+		assert section_587.count("\n* ") == 6, manual
+		record_note, removed_note, attach_note, list_note, language_note = section_587.split("\n* ")[1:6]
+		# The language list note quotes the setting as the catalog names it.
+		assert _quoted_label(entries) in language_note, manual
+		assert "Unigram" in language_note and "NVDA" in language_note, manual
+		for marker in ("Ctrl+Shift+R", "UnigramPlusRussianMod", "12.10"):
+			assert marker in record_note, (manual, marker)
+		# It quotes what is said without a record button, as the catalog translates it.
+		assert entries[BUTTON_NOT_FOUND].rstrip(".") in record_note, manual
+		for marker in ("Alt+P", "Alt+E", "Ctrl+Shift+Space", "13.0", "Ctrl+Shift+W", "11.14.1"):
+			assert marker in removed_note, (manual, marker)
+		for marker in ("Ctrl+Shift+A", "Alt+Shift+A", "13.0", "Ctrl+Shift+D", "Ctrl+O"):
+			assert marker in attach_note, (manual, marker)
+		for marker in ("Ctrl+Shift+Space", "Ctrl+Shift+W", "Ctrl+Shift+A", "Ctrl+Shift+D"):
+			assert marker in list_note, (manual, marker)
+		# The shortcut table names Ctrl+Shift+R as the catalog describes the script.
+		row = f"| **Ctrl+Shift+R** | UnigramPlus | {entries[SWITCH_RECORDING_DESCRIPTION]} |"
+		assert text.count(row) == 1, manual
+		assert text.index(row) < text.index("<!-- shortcut-table-end -->"), manual
 		version_586 = text.index("5.8.6")
 		section_586 = text[version_586:text.index("5.8.5", version_586)]
 		assert section_586.count("\n* ") == 6, manual

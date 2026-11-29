@@ -318,6 +318,7 @@ def _focus_chat(chat, selection_mode):
 	app = SimpleNamespace(
 		isUnigramWindow=True,
 		_restore_focus_after_record_button=lambda obj: False,
+		_mute_record_mode_switch=lambda obj, event: False,
 		_remember_messages_button=lambda obj: None,
 		_classify_window_surface=lambda obj: None,
 		isSkipName=0,

@@ -129,7 +129,7 @@
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | التبديل بين الإعلان عن رؤوس الرسائل قبل محتوى الرسالة أو بعده |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | الضغط على زر "إرفاق ملف" |
+| **ALT+Shift+A** | UnigramPlus | الضغط على زر "إرفاق ملف" |
 | **Ctrl+Shift+E** | Unigram (غير موثق) | فتح منتقي الرموز التعبيرية |
 | **Ctrl+Shift+G** | Unigram (غير موثق) | فتح منتقي صور GIF |
 | **Ctrl+Shift+S** | Unigram (غير موثق) | فتح منتقي الملصقات |
@@ -144,9 +144,11 @@
 
 | الاختصار | الفئة | الإجراء |
 |---|---|---|
-| **ALT+P** | UnigramPlus | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
+| **Ctrl+Shift+Space** | Unigram (غير موثق) | قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا |
 | **ALT+S** | UnigramPlus | زيادة / تقليل سرعة تشغيل الرسائل الصوتية |
-| **ALT+E** | UnigramPlus | إغلاق مُشَغِّل الصوتيات |
+| **Ctrl+Shift+W** | Unigram (غير موثق) | إغلاق مُشَغِّل الصوتيات |
+| **Ctrl+Shift+A** | Unigram (غير موثق) | تشغيل الرسالة الصوتية أو الأغنية السابقة في مُشَغِّل الصوتيات |
+| **Ctrl+Shift+D** | Unigram (غير موثق) | تشغيل الرسالة الصوتية أو الأغنية التالية في مُشَغِّل الصوتيات |
 | **NVDA+ALT+R** | UnigramPlus | تحويل الرسالة الصوتية إلى نص |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Fast forward a voice message |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Rewind voice message |
@@ -159,6 +161,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | التبديل بين تسجيل الرسائل الصوتية والرسائل المرئية |
 
 ### المكالمات
 
@@ -183,7 +186,6 @@
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (غير موثق) | إيقاف تشغيل الوسائط |
 | **Ctrl+F4** | Unigram (غير موثق) | Close current window |
 | **Ctrl+L** | Unigram (غير موثق) | قفل Unigram |
 | **Ctrl+M** | Unigram (غير موثق) | تصغير Unigram |
@@ -201,6 +203,15 @@
 <!-- shortcut-table-end -->
 
 ## قائمة التغييرات:
+
+### الإصدار 5.8.7
+
+* أُضيف الاختصار Ctrl+Shift+R الذي يبدّل زر التسجيل بين الرسائل الصوتية والرسائل المرئية، كما في UnigramPlusRussianMod. لا يوفر Unigram أمرًا لذلك، لذا يضغط UnigramPlus على زر التسجيل ضغطة قصيرة ثم يعيد التركيز إلى مكانه السابق. يعلن Unigram 12.10 والإصدارات الأحدث الوضع الجديد بأنفسها، أما في الإصدارات الأقدم فيعلنه UnigramPlus. لا يظهر زر التسجيل إلا عندما يكون حقل الرسالة فارغًا، وإلا يعلن UnigramPlus "لم يتم العثور على الزر". أثناء التسجيل، يكتفي Ctrl+Shift+R بالإعلان عن التسجيل، لأن الضغط على زر التسجيل حينها يرسل التسجيل.
+* أُزيل الاختصاران Alt+P و Alt+E، لأن لدى Unigram اختصارات خاصة بهما تعمل في أي مكان من Unigram: في Unigram 13.0 والإصدارات الأحدث يشغّل Ctrl+Shift+Space الرسالة الصوتية أو الأغنية في مُشَغِّل الصوتيات أو يوقفها مؤقتًا، وفي Unigram 11.14.1 والإصدارات الأحدث يغلق Ctrl+Shift+W مُشَغِّل الصوتيات.
+* انتقل اختصار "إرفاق ملف" من Ctrl+Shift+A إلى Alt+Shift+A. يستخدم Unigram 13.0 والإصدارات الأحدث Ctrl+Shift+A لتشغيل الرسالة الصوتية أو الأغنية السابقة في مُشَغِّل الصوتيات، و Ctrl+Shift+D لتشغيل التالية. ويفتح اختصار Unigram الخاص Ctrl+O منتقي الملفات لإرسال مستند.
+* تتضمن قائمة الاختصارات الآن اختصارات Unigram وهي Ctrl+Shift+Space و Ctrl+Shift+W و Ctrl+Shift+A و Ctrl+Shift+D.
+* تضم قائمة "لغة واجهة Unigram" في إعدادات UnigramPlus الآن البرتغالية (البرازيل) والبرتغالية (البرتغال) بدلًا من البرتغالية وحدها، وكلتاهما تتعرف على عبارات Unigram البرتغالية، ويُحتفظ باختيار البرتغالية المحفوظ سابقًا. أُضيفت النيبالية، وأصبحت السلوفاكية تُختار افتراضيًا عندما تكون لغة NVDA نفسها السلوفاكية، وأصبحت جميع أسماء اللغات في القائمة مترجمة.
+* تحديث الترجمتين البولندية والفيتنامية.
 
 ### الإصدار 5.8.6
 

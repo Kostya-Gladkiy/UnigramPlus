@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-11-08 13:57+0100\n"
 "PO-Revision-Date: 2026-11-08 14:14+0100\n"
@@ -596,6 +596,10 @@ msgstr "Nagrywanie wiadomości głosowej"
 msgid "Record a video message"
 msgstr "Nagraj wiadomość wideo"
 
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "Przełącza między nagrywaniem wiadomości głosowych i wiadomości wideo"
+
 #: addon\appModules\unigram.py:3749
 msgid "Record a voice message"
 msgstr "Nagraj wiadomość głosową"
@@ -934,6 +938,14 @@ msgstr "Przenieś fokus do ostatnio aktywnej wiadomości w czacie"
 msgid "Interface language in Unigram:"
 msgstr "Język interfejsu w Unigramie:"
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "Białoruski"
+
+#: addon\appModules\cnf.py:33
+msgid "Slovak"
+msgstr "Słowacki"
+
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:288
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr "Automatycznie przenoś fokus do listy czatów po uruchomieniu Unigrama"
@@ -1145,6 +1157,19 @@ msgstr ""
 
 #: changelog.py:5
 msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R to nowy skrót, który przełącza przycisk nagrywania między wiadomościami głosowymi i wiadomościami wideo, nie przenosząc fokusu.\n"
+"- Usunięto Alt+P i Alt+E: używaj skrótów Unigrama, Ctrl+Shift+Space do odtwarzania lub wstrzymywania odtwarzacza audio w Unigramie 13.0 i nowszych oraz Ctrl+Shift+W do jego zamykania w Unigramie 11.14.1 i nowszych.\n"
+"- Skrót „Załącz plik” to teraz Alt+Shift+A, ponieważ Unigram 13.0 i nowsze używają Ctrl+Shift+A do odtwarzania poprzedniej wiadomości głosowej lub utworu w odtwarzaczu audio.\n"
+"- Lista „Język interfejsu w Unigramie” zawiera teraz portugalski (Brazylia), portugalski (Portugalia) i nepalski, a wcześniej zapisany wybór portugalskiego zostaje zachowany.\n"
+"- Zaktualizowano tłumaczenia na język polski i wietnamski."
+
+msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram "
 "13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and "
@@ -1172,9 +1197,6 @@ msgstr ""
 
 #~ msgid "Belarus"
 #~ msgstr "Białoruski"
-
-#~ msgid "Slovak"
-#~ msgstr "Słowacki"
 
 #~ msgid ""
 #~ "- When \"Automatically move focus to the chat list when Unigram starts\" "

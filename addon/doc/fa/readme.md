@@ -127,7 +127,7 @@
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | تغییر محل خواندن سرآیندهای پیام به پیش یا پس از محتوای پیام |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | فشار دادن دکمه "ضمیمه کردن رسانه" |
+| **ALT+Shift+A** | UnigramPlus | فشار دادن دکمه "ضمیمه کردن رسانه" |
 | **Ctrl+Shift+E** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر شکلک |
 | **Ctrl+Shift+G** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر GIF |
 | **Ctrl+Shift+S** | Unigram (بدون مستندات) | باز کردن انتخاب‌گر برچسب |
@@ -142,9 +142,11 @@
 
 | میانبر | دسته | عملکرد |
 |---|---|---|
-| **ALT+P** | UnigramPlus | پخش / توقف پیام صوتی که در حال حاضر در حال پخش شدن است. |
+| **Ctrl+Shift+Space** | Unigram (بدون مستندات) | پخش / توقف پیام صوتی که در حال حاضر در حال پخش شدن است. |
 | **ALT+S** | UnigramPlus | افزایش/کاهش سرعت پیام صوتی. |
-| **ALT+E** | UnigramPlus | بستن پخش کننده ی صدا. |
+| **Ctrl+Shift+W** | Unigram (بدون مستندات) | بستن پخش کننده ی صدا. |
+| **Ctrl+Shift+A** | Unigram (بدون مستندات) | پخش پیام صوتی یا آهنگ قبلی در پخش کننده ی صدا |
+| **Ctrl+Shift+D** | Unigram (بدون مستندات) | پخش پیام صوتی یا آهنگ بعدی در پخش کننده ی صدا |
 | **NVDA+ALT+R** | UnigramPlus | Convert voice message to text |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | پیام را هدایت کن. |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | پیام صوتی را عقب میبرد. |
@@ -157,6 +159,7 @@
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | جابه‌جایی بین ضبط پیام صوتی و پیام تصویری |
 
 ### تماس‌ها
 
@@ -181,7 +184,6 @@
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (بدون مستندات) | توقف پخش رسانه |
 | **Ctrl+F4** | Unigram (بدون مستندات) | Close current window |
 | **Ctrl+L** | Unigram (بدون مستندات) | قفل کردن Unigram |
 | **Ctrl+M** | Unigram (بدون مستندات) | کمینه کردن Unigram |
@@ -415,6 +417,15 @@
 بومی سازی ترکی اضافه شد.
 
 
+
+###نسخه 5.8.7
+
+* میانبر Ctrl+Shift+R اضافه شد که مانند UnigramPlusRussianMod، دکمه ضبط را بین پیام صوتی و پیام تصویری جابه‌جا می‌کند. Unigram فرمانی برای این کار ندارد، بنابراین UnigramPlus دکمه ضبط را یک بار کوتاه فشار می‌دهد و سپس فوکوس را به جای قبلی‌اش برمی‌گرداند. Unigram 12.10 و نسخه‌های بعدی حالت جدید را خودشان اعلام می‌کنند و در نسخه‌های قدیمی‌تر UnigramPlus آن را اعلام می‌کند. دکمه ضبط فقط وقتی نمایش داده می‌شود که فیلد پیام خالی باشد؛ در غیر این صورت UnigramPlus «دکمه ای یافت نشد» را اعلام می‌کند. در حین ضبط، Ctrl+Shift+R فقط ضبط را اعلام می‌کند، زیرا فشار دادن دکمه ضبط در آن زمان ضبط را ارسال می‌کند.
+* میانبرهای Alt+P و Alt+E حذف شدند، زیرا Unigram میانبرهای خودش را برای آن‌ها دارد که در هر جای Unigram کار می‌کنند: در Unigram 13.0 و نسخه‌های بعدی، Ctrl+Shift+Space پیام صوتی یا آهنگ موجود در پخش کننده ی صدا را پخش یا متوقف می‌کند، و در Unigram 11.14.1 و نسخه‌های بعدی، Ctrl+Shift+W پخش کننده ی صدا را می‌بندد.
+* میانبر «ضمیمه کردن رسانه» از Ctrl+Shift+A به Alt+Shift+A منتقل شد. Unigram 13.0 و نسخه‌های بعدی از Ctrl+Shift+A برای پخش پیام صوتی یا آهنگ قبلی در پخش کننده ی صدا و از Ctrl+Shift+D برای پخش بعدی استفاده می‌کنند. میانبر خود Unigram یعنی Ctrl+O انتخابگر فایل را برای ارسال سند باز می‌کند.
+* فهرست میانبرها اکنون Ctrl+Shift+Space، Ctrl+Shift+W، Ctrl+Shift+A و Ctrl+Shift+D در Unigram را نیز شامل می‌شود.
+* فهرست «زبان برنامه ی یونیگرام» در تنظیمات UnigramPlus اکنون به جای یک گزینه پرتقالی، پرتقالی (برزیل) و پرتقالی (پرتغال) را دارد که هر دو عبارت‌های پرتقالی Unigram را تشخیص می‌دهند، و انتخاب پرتقالی که قبلاً ذخیره شده حفظ می‌شود. نپالی اضافه شد، وقتی زبان خود NVDA اسلواکی باشد اکنون اسلواکی به طور پیش‌فرض انتخاب می‌شود، و نام همه زبان‌های فهرست اکنون ترجمه شده است.
+* ترجمه‌های لهستانی و ویتنامی به‌روزرسانی شدند.
 
 ###نسخه 5.8.6
 

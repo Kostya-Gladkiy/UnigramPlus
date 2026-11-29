@@ -282,7 +282,8 @@ class UnigramPlusSettings(SettingsPanel):
 		# Selecting an interface language
 		# self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in Unigram:"), wx.Choice, choices=[listLanguages[item] for item in listLanguages])
 		self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in Unigram:"), wx.Choice, choices=list(listLanguages.values()))
-		self.lang.SetStringSelection(listLanguages[conf.get("lang")])
+		# cnf maps old saved values onto the list; English if one still slips through.
+		self.lang.SetStringSelection(listLanguages.get(conf.get("lang"), listLanguages["en"]))
 		# Move focus to the chat list after Unigram's main UI finishes loading
 		self.autoFocusChatList = settingsSizerHelper.addItem(
 			wx.CheckBox(self, label=_("Automatically move focus to the chat list when Unigram starts"))

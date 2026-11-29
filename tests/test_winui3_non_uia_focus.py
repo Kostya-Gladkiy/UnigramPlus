@@ -152,6 +152,7 @@ def test_show_name_and_hide_events_tolerate_objects_that_are_not_uia():
 		app = StrictApp(
 			isUnigramWindow=True,
 			_remember_messages_button=lambda obj: False,
+			_mute_record_mode_switch=lambda obj, event: False,
 			_voiceRecordingButton=None,
 		)
 		calls, next_handler = _calls()

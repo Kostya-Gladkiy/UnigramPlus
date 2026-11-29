@@ -127,7 +127,7 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **ALT+W** | UnigramPlus | Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information. |
 | **ALT+[** | UnigramPlus | Comută anunțarea anteturilor mesajelor înainte sau după conținutul mesajului |
 | **NVDA+Ctrl+0-9** | UnigramPlus | Review one of the ten most recent messages; 1 is the newest and 0 is the tenth newest |
-| **Ctrl+Shift+A** | UnigramPlus | Apasă butonul de atașare |
+| **ALT+Shift+A** | UnigramPlus | Apasă butonul de atașare |
 | **Ctrl+Shift+E** | Unigram (nedocumentat) | Deschide selectorul de emoji |
 | **Ctrl+Shift+G** | Unigram (nedocumentat) | Deschide selectorul de GIF-uri |
 | **Ctrl+Shift+S** | Unigram (nedocumentat) | Deschide selectorul de stickere |
@@ -142,9 +142,11 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 
 | Scurtătură | Categorie | Acțiune |
 |---|---|---|
-| **ALT+P** | UnigramPlus | Pune pe pauză sau reia mesajul vocal care se redă acum |
+| **Ctrl+Shift+Space** | Unigram (nedocumentat) | Pune pe pauză sau reia mesajul vocal care se redă acum |
 | **ALT+S** | UnigramPlus | Mărește sau micșorează viteza de redare a mesajelor vocale |
-| **ALT+E** | UnigramPlus | Închide playerul audio |
+| **Ctrl+Shift+W** | Unigram (nedocumentat) | Închide playerul audio |
+| **Ctrl+Shift+A** | Unigram (nedocumentat) | Redă mesajul vocal sau melodia anterioară din playerul audio |
+| **Ctrl+Shift+D** | Unigram (nedocumentat) | Redă mesajul vocal sau melodia următoare din playerul audio |
 | **NVDA+ALT+R** | UnigramPlus | Convertește acest mesaj în text |
 | **Ctrl+ALT+Right Arrow** | UnigramPlus | Avansarea rapidă a unui mesaj vocal |
 | **Ctrl+ALT+Left Arrow** | UnigramPlus | Derulare înapoi a mesajului vocal |
@@ -157,6 +159,7 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+R (again)** | Unigram | Send recorded |
 | **Ctrl+D** | Unigram | Stop recording |
 | **Space (while recording) / Ctrl+P** | Unigram | Pause recording |
+| **Ctrl+Shift+R** | UnigramPlus | Comută între înregistrarea mesajelor vocale și a mesajelor video |
 
 ### Apeluri
 
@@ -181,7 +184,6 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 | **Ctrl+W** | Unigram | Close current window |
 | **Ctrl+Q** | Unigram | Close Unigram (main window only) |
 | **Ctrl+Shift+Y** | Unigram | Change status |
-| **Ctrl+Shift+W** | Unigram (nedocumentat) | Oprește redarea media |
 | **Ctrl+F4** | Unigram (nedocumentat) | Close current window |
 | **Ctrl+L** | Unigram (nedocumentat) | Blochează Unigram |
 | **Ctrl+M** | Unigram (nedocumentat) | Minimizează Unigram |
@@ -199,6 +201,15 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 <!-- shortcut-table-end -->
 
 ##Lista de modificări:
+
+### Versiunea 5.8.7
+
+* A fost adăugată scurtătura Ctrl+Shift+R, care comută butonul de înregistrare între mesaje vocale și mesaje video, la fel ca în UnigramPlusRussianMod. Unigram nu are nicio comandă pentru asta, așa că UnigramPlus apasă scurt butonul de înregistrare și apoi readuce focusul unde era. Unigram 12.10 și versiunile ulterioare anunță singure noul mod; în versiunile mai vechi îl anunță UnigramPlus. Butonul de înregistrare apare doar cât timp câmpul de mesaj este gol; altfel UnigramPlus anunță "Buton negăsit". În timpul unei înregistrări, Ctrl+Shift+R doar anunță înregistrarea, deoarece apăsarea butonului de înregistrare ar trimite-o.
+* Au fost eliminate Alt+P și Alt+E, deoarece Unigram are propriile scurtături pentru ele, care funcționează oriunde în Unigram: Ctrl+Shift+Space redă sau pune pe pauză mesajul vocal sau melodia din playerul audio în Unigram 13.0 și versiunile ulterioare, iar Ctrl+Shift+W închide playerul audio în Unigram 11.14.1 și versiunile ulterioare.
+* Scurtătura pentru atașarea unui fișier s-a mutat de pe Ctrl+Shift+A pe Alt+Shift+A. Unigram 13.0 și versiunile ulterioare folosesc Ctrl+Shift+A pentru a reda mesajul vocal sau melodia anterioară din playerul audio și Ctrl+Shift+D pentru a o reda pe următoarea. Propria scurtătură Ctrl+O a Unigram deschide selectorul de fișiere pentru trimiterea unui document.
+* Lista de scurtături include acum scurtăturile Unigram Ctrl+Shift+Space, Ctrl+Shift+W, Ctrl+Shift+A și Ctrl+Shift+D.
+* Lista „Limba interfeței în Unigram” din setările UnigramPlus are acum Portugheză (Brazilia) și Portugheză (Portugalia) în loc de o singură Portugheză; ambele recunosc frazele în portugheză ale Unigram, iar o alegere a limbii portugheze salvată anterior se păstrează. A fost adăugată Nepaleză, Slovacă este acum aleasă implicit când NVDA însuși este în slovacă, iar toate numele de limbi din listă sunt acum traduse.
+* Au fost actualizate traducerile în poloneză și vietnameză.
 
 ### Versiunea 5.8.6
 

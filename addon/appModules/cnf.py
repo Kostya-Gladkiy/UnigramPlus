@@ -6,16 +6,19 @@ import languageHandler
 import addonHandler
 addonHandler.initTranslation()
 
+# The language Unigram's interface is in, which picks the phrases in data.py that
+# UnigramPlus looks for in Unigram's text. In alphabetical order of the English names.
 listLanguages = {
 	"ar": _("Arabic"),
+	"be": _("Belarusian"),
 	"my": _("Burmese"),
-	"cs": _("Czech"),
-	"zh_TW": _("Chinese (Traditional)"),
 	"zh_CN": _("Chinese (Simplified)"),
+	"zh_TW": _("Chinese (Traditional)"),
 	"hr": _("Croatian"),
+	"cs": _("Czech"),
 	"en": _("English"),
-	"fr": _("French"),
 	"fi": _("Finnish"),
+	"fr": _("French"),
 	"de": _("German"),
 	"it": _("Italian"),
 	"ne": _("Nepali"),
@@ -27,10 +30,18 @@ listLanguages = {
 	"ro": _("Romanian"),
 	"ru": _("Russian"),
 	"sr": _("Serbian"),
+	"sk": _("Slovak"),
 	"es": _("Spanish"),
 	"tr": _("Turkish"),
 	"uk": _("Ukrainian"),
 	"vi": _("Vietnamese"),
+}
+
+# Keys that older versions saved and the list no longer has: Chinese was once a
+# single "zh", and Slovak was stored under "sl", which is Slovenian's code, until 5.8.7.
+_RENAMED_LANGUAGES = {
+	"zh": "zh_TW",
+	"sl": "sk",
 }
 
 def getDefaultLang():
@@ -39,6 +50,24 @@ def getDefaultLang():
 		return lang
 	baseLang = lang.split("_")[0]
 	return baseLang if baseLang in listLanguages else "en"
+
+def migrateLanguage(saved, default):
+	"""Map a saved interface language onto the current list.
+
+	Portuguese was a single "pt" until 5.8.7. Both Portuguese entries use its
+	phrases, so a saved "pt" becomes the variant NVDA itself uses, else Brazil's.
+	Anything else the list does not have falls back to the default, so the
+	settings panel can always show the saved choice.
+	"""
+	if saved in listLanguages:
+		return saved
+	if saved == "pt":
+		return default if default in ("pt_BR", "pt_PT") else "pt_BR"
+	renamed = _RENAMED_LANGUAGES.get(saved)
+	if renamed in listLanguages:
+		return renamed
+	return default if default in listLanguages else "en"
+
 lang = getDefaultLang()
 
 spec = (
@@ -95,8 +124,7 @@ class cnf:
 		self.conf = ConfigObj(self.path, configspec=spec )
 		validator = Validator()
 		self.conf.validate(validator, copy=True)
-		if self.conf.get("lang") == "zh":
-			self.conf["lang"] = "zh_TW"
+		self.conf["lang"] = migrateLanguage(self.conf.get("lang"), getDefaultLang())
 		self.conf.write()
 	def get(self, key):
 		return self.conf[key]

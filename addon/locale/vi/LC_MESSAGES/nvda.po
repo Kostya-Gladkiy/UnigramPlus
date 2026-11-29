@@ -6,7 +6,7 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus 5.8.6\n"
+"Project-Id-Version: UnigramPlus 5.8.7\n"
 "Report-Msgid-Bugs-To: 'nvda-translations@groups.io'\n"
 "POT-Creation-Date: 2026-11-07 13:28+0700\n"
 "PO-Revision-Date: 2026-11-09 11:05+0700\n"
@@ -592,6 +592,10 @@ msgstr "Đang ghi tin nhắn thoại"
 msgid "Record a video message"
 msgstr "Ghi tin nhắn video"
 
+#: addon\appModules\unigram.py:3181
+msgid "Switch between recording voice and video messages"
+msgstr "Chuyển đổi giữa ghi tin nhắn thoại và tin nhắn video"
+
 #: addon\appModules\unigram.py:3749
 msgid "Record a voice message"
 msgstr "Ghi tin nhắn thoại"
@@ -927,6 +931,14 @@ msgstr ""
 msgid "Interface language in Unigram:"
 msgstr "Ngôn ngữ giao diện trong Unigram:"
 
+#: addon\appModules\cnf.py:13
+msgid "Belarusian"
+msgstr "Tiếng Belarus"
+
+#: addon\appModules\cnf.py:33
+msgid "Slovak"
+msgstr "Tiếng Slovak"
+
 #: addon\GlobalPlugins\UnigramPlus\__init__.py:288
 msgid "Automatically move focus to the chat list when Unigram starts"
 msgstr ""
@@ -1135,6 +1147,19 @@ msgstr ""
 
 #: changelog.py:5
 msgid ""
+"- Ctrl+Shift+R is a new shortcut that switches the record button between voice and video messages and keeps the focus where it is.\n"
+"- Removed Alt+P and Alt+E: use Unigram's own Ctrl+Shift+Space to play or pause the audio player in Unigram 13.0 and later, and Ctrl+Shift+W to close it in Unigram 11.14.1 and later.\n"
+"- The \"Attach file\" shortcut is now Alt+Shift+A, because Unigram 13.0 and later use Ctrl+Shift+A to play the previous voice message or song in the audio player.\n"
+"- The \"Interface language in Unigram\" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.\n"
+"- Updated the Polish and Vietnamese translations."
+msgstr ""
+"- Ctrl+Shift+R là phím tắt mới, chuyển nút ghi âm giữa tin nhắn thoại và tin nhắn video mà vẫn giữ tiêu điểm tại chỗ.\n"
+"- Đã gỡ bỏ Alt+P và Alt+E: hãy dùng phím tắt riêng của Unigram, Ctrl+Shift+Space để phát hoặc tạm dừng trình phát âm thanh trong Unigram 13.0 trở lên, và Ctrl+Shift+W để đóng nó trong Unigram 11.14.1 trở lên.\n"
+"- Phím tắt \"Đính kèm tệp\" giờ là Alt+Shift+A, vì Unigram 13.0 trở lên dùng Ctrl+Shift+A để phát tin nhắn thoại hoặc bài hát trước đó trong trình phát âm thanh.\n"
+"- Danh sách \"Ngôn ngữ giao diện trong Unigram\" giờ có Tiếng Bồ Đào Nha (Brazil), Tiếng Bồ Đào Nha (Bồ Đào Nha) và Tiếng Nepal, và lựa chọn tiếng Bồ Đào Nha đã lưu trước đó vẫn được giữ.\n"
+"- Đã cập nhật bản dịch tiếng Ba Lan và tiếng Việt."
+
+msgid ""
 "- Space plays, opens and downloads the media of a message again in Unigram "
 "13.0 and later, including voice messages.\n"
 "- Space no longer opens stickers or link previews in Unigram 13.0.1 and "
@@ -1161,9 +1186,6 @@ msgstr ""
 
 #~ msgid "Belarus"
 #~ msgstr "Tiếng Belarus"
-
-#~ msgid "Slovak"
-#~ msgstr "Tiếng Slovak"
 
 #~ msgid ""
 #~ "- Alt+M opens the navigation menu again in Unigram 13.1 and later, where "
