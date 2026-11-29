@@ -198,7 +198,7 @@ UnigramPlus 的音效檔案位於附加元件的 `appModules\media` 資料夾。
 
 ### 版本 5.8.7
 
-* 新增 Ctrl+Shift+R，可將錄製按鈕在語音訊息與視訊訊息之間切換，與 UnigramPlusRussianMod 相同。Unigram 沒有執行此動作的指令，因此 UnigramPlus 會輕按一下錄製按鈕，然後把焦點移回原本的位置。Unigram 12.10 以上版本會自行讀出新的模式；在較舊的版本中，則由 UnigramPlus 讀出。只有訊息輸入欄位為空時才會顯示錄製按鈕，否則 UnigramPlus 會讀出「找不到按鈕」。錄製期間，Ctrl+Shift+R 只會讀出正在錄製，因為此時按下錄製按鈕會傳送錄音。
+* 新增 Ctrl+Shift+R，可將錄製按鈕在語音訊息與視訊訊息之間切換，與 UnigramPlusRussianMod 相同。Unigram 沒有執行此動作的指令，因此 UnigramPlus 會把焦點移到錄製按鈕上並輕按一下。焦點會停留在該按鈕上，待 Unigram 切換完成後會讀出按鈕的新模式；Unigram 12.10 以上版本也會自行讀出新的模式。只有訊息輸入欄位為空時才會顯示錄製按鈕，否則 UnigramPlus 會讀出「找不到按鈕」。錄製期間，Ctrl+Shift+R 只會讀出正在錄製，因為此時按下錄製按鈕會傳送錄音。
 * 移除 Alt+P 與 Alt+E，因為 Unigram 已有自己的對應快速鍵，可在 Unigram 中任何位置使用：在 Unigram 13.0 以上版本中，Ctrl+Shift+Space 播放或暫停音訊播放器中的語音訊息或歌曲；在 Unigram 11.14.1 以上版本中，Ctrl+Shift+W 關閉音訊播放器。
 * 「附加檔案」快速鍵已從 Ctrl+Shift+A 改為 Alt+Shift+A。Unigram 13.0 以上版本使用 Ctrl+Shift+A 播放音訊播放器中的上一則語音訊息或歌曲，使用 Ctrl+Shift+D 播放下一則。Unigram 內建的 Ctrl+O 會開啟檔案選擇器以傳送文件。
 * 快速鍵清單現在包含 Unigram 的 Ctrl+Shift+Space、Ctrl+Shift+W、Ctrl+Shift+A 與 Ctrl+Shift+D。

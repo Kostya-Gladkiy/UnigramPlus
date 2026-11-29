@@ -16,6 +16,7 @@ import textInfos
 import editableText
 addonHandler.initTranslation()
 import speech
+import eventHandler
 import threading
 import time
 import winsound
@@ -100,14 +101,13 @@ _SETTINGS_FOCUS_POLL_DELAY_MS = 100
 _SETTINGS_FOCUS_POLL_LIMIT = 10
 # Ctrl+Shift+R taps Unigram's record button, which switches between voice and
 # video when it is released within 300 ms of being pressed. The poll waits up to
-# a second for the switch, and the record button's own announcements stay muted
-# a little longer than that, until the focus is back where it was.
+# a second for the switch before the button is announced. Its own focus, name
+# and state events stay muted until then and a little after, since Unigram can
+# still be raising them when the poll sees the new mode.
 _RECORD_MODE_POLL_DELAY_MS = 50
 _RECORD_MODE_POLL_LIMIT = 20
 _RECORD_MODE_MUTE_SECONDS = 2.0
-# Unigram 12.10 announces its "Hold to record video. Tap to switch to audio."
-# toast (Improve toasts accessibility, 30abc2ed5), which already names the mode.
-_UNIGRAM_ANNOUNCES_TOASTS_VERSION = "12.10.0.0"
+_RECORD_MODE_MUTE_TAIL_SECONDS = 0.5
 # Chat rows are almost always direct children of ChatsList. This bounds the walk
 # up to it, as _is_chat_list_item does.
 _CHAT_LIST_ANCESTOR_DEPTH = 8
@@ -3186,9 +3186,8 @@ class AppModule(appModuleHandler.AppModule):
 		nothing, and only a press released within 300 ms switches the mode
 		(ChatRecordButton.OnRelease); a longer press records. So, as
 		UnigramPlusRussianMod does, the focus goes to the button for a Space
-		tap. Here it then goes back where it was once Unigram has switched, as
-		Ctrl+R keeps it in place. A tap during a recording would send it, so
-		then the recording is only announced.
+		tap and stays there. A tap during a recording would send it, so then
+		the recording is only announced.
 		"""
 		button = self._get_record_mode_button()
 		is_video = _is_video_record_mode(button) if button is not None else None
@@ -3199,24 +3198,22 @@ class AppModule(appModuleHandler.AppModule):
 		if recording_button_state(button):
 			message(_("Recording a video message") if is_video else _("Recording a voice message"))
 			return
-		focus = api.getFocusObject()
-		previous = getattr(self, "_record_mode_switch", None)
-		if self._same_uia_element(focus, button):
-			# Pressed again before the focus went back: go back to where the first press was.
-			focus = previous["focus"] if previous else None
 		pending = {
 			"button": button,
 			"video": is_video,
-			"focus": focus,
 			"polls": 0,
-			"restoring": False,
+			"announcing": None,
 			"until": time.monotonic() + _RECORD_MODE_MUTE_SECONDS,
 		}
 		self._record_mode_switch = pending
 		try:
 			button.setFocus()
-			# The user still holds Ctrl+Shift, and Ctrl+Shift+Space is Unigram's play/pause.
-			self._send_key_without_held_modifiers("space")
+			# The user still holds Ctrl+Shift, and Ctrl+Shift+Space is Unigram's
+			# play/pause. They stay lifted afterwards, as in UnigramPlusRussianMod.
+			# Pressed back, they were released with no other key in between when
+			# the user let go, which Windows can take as its Ctrl+Shift keyboard
+			# layout switch, and NVDA read the injected Shift as "pause speech".
+			self._send_key_without_held_modifiers("space", press_back=False)
 		except Exception:
 			log.debug("Could not tap Unigram's record button", exc_info=True)
 			self._record_mode_switch = None
@@ -3231,19 +3228,15 @@ class AppModule(appModuleHandler.AppModule):
 				return item
 		return None
 
-	def _unigram_announces_toasts(self):
-		try:
-			return not is_version_greater(_UNIGRAM_ANNOUNCES_TOASTS_VERSION, self.productVersion)
-		except Exception:
-			return True
-
 	def _finish_record_mode_switch(self, pending):
-		"""Put the focus back once Unigram has switched the record button's mode.
+		"""Announce the record button, where the focus stays, once Unigram has switched it.
 
-		The switch happens when Unigram handles the release of Space, so moving
-		the focus away any earlier could leave the press unreleased, and
-		Unigram would start recording 300 ms later. If the user has moved the
-		focus off the button in the meantime, it stays where they put it.
+		The switch happens when Unigram handles the release of Space. The
+		button's focus was muted until then, since it would have named the old
+		mode, so NVDA gets the focus again from a fresh object, which carries
+		the new mode in its label and pressed state; that also brings braille
+		up to date. If the user has moved the focus in the meantime, the mute
+		has already ended and nothing is announced here.
 		"""
 		if getattr(self, "_record_mode_switch", None) is not pending:
 			return
@@ -3255,31 +3248,23 @@ class AppModule(appModuleHandler.AppModule):
 			if pending["polls"] < _RECORD_MODE_POLL_LIMIT:
 				core.callLater(_RECORD_MODE_POLL_DELAY_MS, self._finish_record_mode_switch, pending)
 				return
-			if recording_button_state(button):
-				# The release never arrived and Unigram started recording. Leave the
-				# focus on the button, where Ctrl+D or Space ends it.
-				self._record_mode_switch = None
-				return
-		previous = pending["focus"]
+		pending["until"] = min(pending["until"], time.monotonic() + _RECORD_MODE_MUTE_TAIL_SECONDS)
 		if not self._same_uia_element(api.getFocusObject(), button):
-			# The user moved the focus while Unigram was switching: leave it there, unmuted.
-			self._record_mode_switch = None
-		elif _is_on_screen(previous) and not self._same_uia_element(previous, button):
-			pending["restoring"] = True
-			try:
-				previous.setFocus()
-			except Exception:
-				log.debug("Could not put the focus back after Ctrl+Shift+R", exc_info=True)
-				self._record_mode_switch = None
-		if switched and not self._unigram_announces_toasts():
-			message(_("Record a video message") if is_video else _("Record a voice message"))
+			return
+		fresh = self._get_record_mode_button()
+		if fresh is None:
+			return
+		pending["announcing"] = fresh
+		eventHandler.queueEvent("gainFocus", fresh)
 
 	def _mute_record_mode_switch(self, obj, event):
-		"""Keep Ctrl+Shift+R quiet while it taps the record button and puts the focus back.
+		"""Keep the record button quiet while Ctrl+Shift+R taps it.
 
-		The button's focus, its new name and its pressed state would otherwise
-		be announced on the way, and the old focus again on the way back.
-		Unigram 12.10 and later announce the new mode in their own words.
+		Its focus, its new name and its pressed state would otherwise be
+		announced on the way, the focus with the old mode. The focus that
+		_finish_record_mode_switch hands NVDA afterwards goes through. Unigram
+		12.10 and later also announce the new mode in their own words. A focus
+		anywhere else ends the mute.
 		"""
 		pending = getattr(self, "_record_mode_switch", None)
 		if pending is None:
@@ -3287,11 +3272,13 @@ class AppModule(appModuleHandler.AppModule):
 		if time.monotonic() > pending["until"]:
 			self._record_mode_switch = None
 			return False
+		if event == "gainFocus" and obj is pending["announcing"]:
+			return False
 		if is_recording_button(obj):
 			return True
-		if event == "gainFocus" and pending["restoring"] and self._same_uia_element(obj, pending["focus"]):
+		if event == "gainFocus":
+			# The user moved on, so what they reach is announced as usual.
 			self._record_mode_switch = None
-			return True
 		return False
 
 	def _announceVoiceRecordingTransition(self, transition):
@@ -4516,7 +4503,7 @@ class AppModule(appModuleHandler.AppModule):
 
 	_MODIFIER_KEYS = ("VK_CONTROL", "VK_MENU", "VK_SHIFT", "VK_LWIN", "VK_RWIN")
 
-	def _send_key_without_held_modifiers(self, key_name):
+	def _send_key_without_held_modifiers(self, key_name, press_back=True):
 		"""Send a bare key while the user still holds the shortcut's modifiers.
 
 		NVDA's gesture send() presses only the modifiers the gesture itself
@@ -4524,6 +4511,11 @@ class AppModule(appModuleHandler.AppModule):
 		slider therefore received Ctrl+Alt+Left instead of Left and ignored it,
 		which is why seeking did nothing. Lift those modifiers around the key and
 		put back only the ones the user is still holding afterwards.
+
+		A shortcut that is not meant to repeat passes press_back=False, which
+		leaves them lifted, as UnigramPlusRussianMod's send() does. Pressed
+		back, they are released by the user's own key-up without any other key
+		in between, which Windows can take as a modifier-only hotkey.
 		"""
 		held = []
 		for name in self._MODIFIER_KEYS:
@@ -4544,11 +4536,11 @@ class AppModule(appModuleHandler.AppModule):
 		try:
 			KeyboardInputGesture.fromName(key_name).send()
 		finally:
-			# Press back exactly what was lifted, unconditionally. Skipping this
-			# leaves the modifiers released while the user is still holding them,
-			# so the next arrow arrives without them and the shortcut stops
-			# repeating until the user lets go and presses it again.
-			for code in held:
+			# Press back exactly what was lifted. Skipping this leaves the
+			# modifiers released while the user is still holding them, so the
+			# next arrow arrives without them and the shortcut stops repeating
+			# until the user lets go and presses it again.
+			for code in (held if press_back else ()):
 				try: winUser.keybd_event(code, 0, 0, 0)
 				except Exception: pass
 

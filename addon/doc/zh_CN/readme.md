@@ -198,7 +198,7 @@ UnigramPlus 的声音文件位于插件的 `appModules\media` 文件夹。请打
 
 ### 版本 5.8.7
 
-* 新增 Ctrl+Shift+R，可将录制按钮在语音消息和视频消息之间切换，与 UnigramPlusRussianMod 相同。Unigram 没有执行此操作的命令，因此 UnigramPlus 会轻按一下录制按钮，然后把焦点移回原来的位置。Unigram 12.10 及以上版本会自行读出新的模式；在更早的版本中，由 UnigramPlus 读出。只有消息输入框为空时才会显示录制按钮，否则 UnigramPlus 会读出“未找到按钮”。录制过程中，Ctrl+Shift+R 只会读出正在录制，因为此时按下录制按钮会发送录音。
+* 新增 Ctrl+Shift+R，可将录制按钮在语音消息和视频消息之间切换，与 UnigramPlusRussianMod 相同。Unigram 没有执行此操作的命令，因此 UnigramPlus 会把焦点移到录制按钮上并轻按一下。焦点会停留在该按钮上，Unigram 切换完成后会读出按钮的新模式；Unigram 12.10 及以上版本也会自行读出新的模式。只有消息输入框为空时才会显示录制按钮，否则 UnigramPlus 会读出“未找到按钮”。录制过程中，Ctrl+Shift+R 只会读出正在录制，因为此时按下录制按钮会发送录音。
 * 移除 Alt+P 和 Alt+E，因为 Unigram 已有自己的对应快捷键，可在 Unigram 中任何位置使用：在 Unigram 13.0 及以上版本中，Ctrl+Shift+Space 播放或暂停音频播放器中的语音消息或歌曲；在 Unigram 11.14.1 及以上版本中，Ctrl+Shift+W 关闭音频播放器。
 * “附加文件”快捷键已从 Ctrl+Shift+A 改为 Alt+Shift+A。Unigram 13.0 及以上版本使用 Ctrl+Shift+A 播放音频播放器中的上一条语音消息或歌曲，使用 Ctrl+Shift+D 播放下一条。Unigram 自带的 Ctrl+O 会打开文件选择器以发送文档。
 * 快捷键清单现在包含 Unigram 的 Ctrl+Shift+Space、Ctrl+Shift+W、Ctrl+Shift+A 和 Ctrl+Shift+D。
