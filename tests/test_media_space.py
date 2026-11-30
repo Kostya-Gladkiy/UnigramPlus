@@ -81,13 +81,19 @@ def _message(*children):
 	return obj
 
 
-def _press_space(message_item, selection_mode=False, unigram_version="13.1.1.0"):
+def _press_space(message_item, selection_mode=False, unigram_version="13.1.1.0", watched=None):
 	sent = []
+	tracker = SimpleNamespace(
+		_read_fresh_value=lambda obj: getattr(obj, "value", "100%"),
+		_parse_percentage=lambda value: int(value.rstrip("%")) if value else None,
+		watch=lambda button, message: watched.append((button, message)) if watched is not None else None,
+	)
 	namespace = {
 		"Role": SimpleNamespace(LINK="link", BUTTON="button", LISTITEM="listitem"),
 		"api": SimpleNamespace(getFocusObject=lambda: message_item),
 		"log": SimpleNamespace(debug=lambda *args, **kwargs: None),
 		"_is_file_button": lambda obj: obj.is_file_button,
+		"File_transfer_progress_tracking": tracker,
 	}
 	_load_functions(["is_version_greater"], namespace)
 	are_links, is_media_button, opens_viewer, find_button, handler = _load_app_methods(
@@ -179,6 +185,36 @@ def test_space_downloads_or_opens_a_file_and_keeps_the_focus_on_the_message():
 	assert document.pressed == 1
 	assert message_item.focused == 1
 	assert instance.is_exit_from_media is False
+
+
+def test_space_that_starts_a_download_follows_its_progress_from_the_message():
+	# FileButton's Value is 0% before a download and 100% once the file is there.
+	for value, follows in (("0%", True), ("100%", False), ("40%", False)):
+		document = _node(
+			"Button",
+			width=320,
+			file_button=True,
+			children=[_node("Title", role="text", name="report.pdf"), _node("Subtitle", role="text")],
+		)
+		document.value = value
+		message_item = _message(document)
+		watched = []
+
+		_press_space(message_item, watched=watched)
+
+		assert document.pressed == 1
+		assert watched == ([(document, message_item)] if follows else []), value
+
+
+def test_space_that_opens_the_viewer_follows_nothing():
+	photo = _node("Button", width=320, file_button=True)
+	photo.value = "0%"
+	watched = []
+
+	instance, _ = _press_space(_message(photo), watched=watched)
+
+	assert instance.is_exit_from_media is True
+	assert watched == []
 
 
 def test_space_plays_music_with_the_song_itself_not_its_download_button():

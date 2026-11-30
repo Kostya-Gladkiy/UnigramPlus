@@ -117,6 +117,20 @@ _MESSAGE_SELECTION_BAR_AUTOMATION_IDS = ("ButtonForward", "ButtonReport")
 _MAIN_WINDOW_AUTOMATION_IDS = frozenset(("ChatsList", "Messages", "TextField", "Navigation"))
 _CALL_WINDOW_AUTOMATION_IDS = frozenset(("ActiveButtons", "BottomRoot"))
 _WINDOW_SURFACE_AUTOMATION_IDS = _MAIN_WINDOW_AUTOMATION_IDS | _CALL_WINDOW_AUTOMATION_IDS
+# What a file, song, GIF or video message shows under its title while Unigram
+# downloads or uploads it, written by FileSizeConverter with invariant numbers
+# and units that are never translated: "5.0 / 50.0 MB", "512 / 900 B". A video
+# puts its duration on a line before it, and a song shows where it is playing
+# the same way, "1:23 / 3:45". The group is the total, which Unigram's own name
+# for the message gives too.
+_TRANSFER_PROGRESS_RE = re.compile(r"(?<![\d.])\d+(?:\.\d+)?\s*/\s*(\d+(?:\.\d+)?\s*[KMG]?B)(?![A-Za-z])")
+_PLAYBACK_POSITION_RE = re.compile(r"(?<![\d:])\d+(?::\d\d){1,2}\s*/\s*(\d+(?::\d\d){1,2})(?![\d:])")
+# Since Unigram 13.0 a file, song, photo, video or GIF message's content is
+# itself a FileButton named "Button". A song can hold a "Download" FileButton
+# and a video an "Overlay" one, which carry the download while the content
+# button plays.
+_MESSAGE_FILE_BUTTON_IDS = ("Button", "Download")
+_INNER_FILE_BUTTON_IDS = ("Overlay", "Download")
 # NVDA 2026.1 moved winUser.KEYEVENTF_KEYUP to winBindings.user32 and logs a
 # deprecation warning on every read of the old name. The Win32 value never changes.
 _KEYEVENTF_KEYUP = 0x0002
@@ -834,6 +848,123 @@ def _is_file_button(obj):
 	return available is True
 
 
+def _is_message_file_button(obj):
+	"""Tell whether a child of a message is the FileButton of its content."""
+	try:
+		return obj.role == Role.BUTTON and (obj.UIAAutomationId or "") in _MESSAGE_FILE_BUTTON_IDS
+	except Exception:
+		return False
+
+
+def _subtitle_progress(text):
+	"""Read a transfer or playback position from a media message's Subtitle.
+
+	Returns the progress as Unigram shows it and its total, or None. Runs of
+	spaces are collapsed, since Unigram pads the done part of a KB transfer.
+	"""
+	if not text:
+		return None
+	text = str(text)
+	match = _TRANSFER_PROGRESS_RE.search(text) or _PLAYBACK_POSITION_RE.search(text)
+	if not match:
+		return None
+	return " ".join(match.group(0).split()), " ".join(match.group(1).split())
+
+
+def _transfer_percentage(button):
+	"""Return how far a FileButton's transfer is, or None when none is running.
+
+	Its UIA Value is 0% before a download and 100% once the file is there.
+	While a transfer runs Unigram keeps it at 5% or more.
+	"""
+	percentage = File_transfer_progress_tracking._parse_percentage(
+		File_transfer_progress_tracking._read_fresh_value(button)
+	)
+	if percentage is None or not 0 < percentage < 100:
+		return None
+	return percentage
+
+
+def _file_button_progress(buttons):
+	"""Find what a message's FileButtons show about a transfer.
+
+	Unigram 12.x put a file's Subtitle beside its button, so it was a child of
+	the message. Since 13.0 it is inside the content's FileButton, and inside
+	the "Overlay" FileButton for a video, so only those buttons are opened,
+	never the rest of the message. Returns the progress, its total and the
+	button that is transferring. Where Unigram shows no sizes, as for a photo
+	or a video it streams, the progress is that button's percentage. A song's
+	playback position comes with no button.
+	"""
+	progress = None
+	inner_buttons = []
+	for button in buttons:
+		try: children = tuple(button.children or ())
+		except Exception: children = ()
+		for child in children:
+			automation_id = _relative(child, "UIAAutomationId")
+			if automation_id == "Subtitle":
+				progress = progress or _subtitle_progress(_relative(child, "name"))
+			elif automation_id in _INNER_FILE_BUTTON_IDS and _relative(child, "role") == Role.BUTTON:
+				inner_buttons.append(child)
+	for button in inner_buttons:
+		if progress:
+			break
+		try: children = tuple(button.children or ())
+		except Exception: children = ()
+		for child in children:
+			if _relative(child, "UIAAutomationId") == "Subtitle":
+				progress = _subtitle_progress(_relative(child, "name"))
+				if progress:
+					break
+	# An inner button carries the download of a video or of a streamed song.
+	for button in inner_buttons + list(buttons):
+		percentage = _transfer_percentage(button)
+		if percentage is not None:
+			if not progress:
+				progress = (_("%d percent") % percentage, None)
+			return progress[0], progress[1], button
+	if not progress:
+		return None, None, None
+	return progress[0], progress[1], None
+
+
+def _drop_transfer_total(name, total, end=0):
+	"""Remove Unigram's own copy of a transfer's total from a message's name.
+
+	Unigram names a file, song or video message "file name, caption, size, "
+	(Automation.GetSummary), a song's duration coming before its size, and then
+	adds when it was sent. The total is the last field of its own before that
+	(``end``, where the add-on found "Sent at" or "Received at"), so the same
+	text in a file name, a title or a caption stays. Returns the name and how
+	many characters went, to move ``end`` by.
+	"""
+	if not name or not total:
+		return name, 0
+	limit = end if 0 < end <= len(name) else len(name)
+	matches = list(re.finditer(r"(?:^|(?<=, ))" + re.escape(total) + r"(?=, |$)", name[:limit]))
+	if not matches:
+		return name, 0
+	begin, stop = matches[-1].span()
+	if name.startswith(", ", stop): stop += 2
+	elif name[:begin].endswith(", "): begin -= 2
+	return name[:begin] + name[stop:], stop - begin
+
+
+def _put_transfer_progress_first(name, progress, after=""):
+	"""Say a file's transfer progress before the rest of a message.
+
+	The sender's name the add-on can put first (``after``) stays first, as
+	before. Calling it again on the result changes nothing.
+	"""
+	if not name or not progress:
+		return name
+	start = len(after) if after and name.startswith(after) else 0
+	if name.startswith(progress, start):
+		return name
+	return name[:start] + progress + ", " + name[start:]
+
+
 def _is_message_selection_bar_shown(messages):
 	"""Tell whether Unigram shows its selection bar below this message list.
 
@@ -1000,6 +1131,8 @@ class File_transfer_progress_tracking:
 	_step = 10
 	_last_value = {}  # key -> (percentage, fresh_val_str)
 	_last_logged_id = None
+	# A transfer button inside the focused message, with that message.
+	_watched = None
 	_candidate_automation_ids = ("Button", "Download", "Overlay")
 	_candidate_roles = (Role.LINK, Role.BUTTON)
 
@@ -1109,11 +1242,13 @@ class File_transfer_progress_tracking:
 		return max(1, min(100, step))
 
 	@classmethod
-	def handle_progress(cls, obj, speak_first=False):
+	def handle_progress(cls, obj, speak_first=False, known_transfer_button=False):
 		if conf.get("voicingPerformanceIndicators") == "none": return False
 		if not cls._is_unigram_object(obj): return False
 		if not cls._is_in_foreground(obj): return False
-		if not cls._is_transfer_button(obj): return False
+		# A watched button was checked once in watch(): the check walks UIA
+		# parents on every call, which a recurring poll must not repeat.
+		if not known_transfer_button and not cls._is_transfer_button(obj): return False
 		val = cls._read_fresh_value(obj)
 		percentage = cls._parse_percentage(val)
 		if percentage is None: return False
@@ -1123,10 +1258,15 @@ class File_transfer_progress_tracking:
 		should_speak = False
 		if last_pct is None:
 			should_speak = speak_first and percentage > 0
-		elif percentage != last_pct:
+		elif percentage != last_pct and percentage > 0:
+			# Back to 0% is a canceled transfer, which Unigram says itself by
+			# renaming the button to Download.
 			if percentage == 100 or last_pct == 0 or abs(percentage - last_pct) >= cls._get_step():
 				should_speak = True
-		cls._last_value[key] = (percentage, val)
+		if last_pct is None or should_speak or percentage == 0:
+			# The step counts from the last percentage said, not the last one
+			# read, or a transfer read every 0.35 s would never get a full step.
+			cls._last_value[key] = (percentage, val)
 		if len(cls._last_value) > 128:
 			cls._last_value.pop(next(iter(cls._last_value)), None)
 		if should_speak:
@@ -1157,7 +1297,9 @@ class File_transfer_progress_tracking:
 			# several seconds to answer those tree requests. A transfer control is
 			# focusable, so polling the focus itself preserves the user-facing path
 			# without touching unrelated UIA objects.
-			if not cls._is_transfer_button(obj) or not cls._is_visible(obj): return
+			if not cls._is_transfer_button(obj) or not cls._is_visible(obj):
+				cls._poll_watched(obj)
+				return
 			# Log once per focused object so we can verify detection without spam.
 			obj_id = id(obj)
 			if cls._last_logged_id != obj_id:
@@ -1174,6 +1316,38 @@ class File_transfer_progress_tracking:
 			except: pass
 		finally:
 			cls._schedule_next()
+
+	@classmethod
+	def watch(cls, button, message):
+		"""Follow a transfer shown in a message while the focus stays on it.
+
+		Since Unigram 13.0 a message's content is its FileButton, and Space
+		downloads a file while the focus stays on the message, so the tick never
+		sees a focused transfer button. It reads this one known button instead,
+		and still never searches a message's tree.
+		"""
+		if button is None or message is None:
+			return
+		if conf.get("voicingPerformanceIndicators") == "none":
+			return
+		# Checked here once, so that the poll only reads the button's value.
+		if not cls._is_transfer_button(button):
+			return
+		cls._watched = (button, message)
+		cls.start()
+
+	@classmethod
+	def _poll_watched(cls, focus):
+		watched = cls._watched
+		if watched is None:
+			return
+		button, message = watched
+		if cls._get_key(focus) != cls._get_key(message):
+			# The focus moved on. Coming back to the message watches it again.
+			cls._watched = None
+			return
+		# The first reading is kept quiet: the message already said its progress.
+		cls.handle_progress(button, known_transfer_button=True)
 
 	@classmethod
 	def _scheduled_tick(cls, generation):
@@ -1219,6 +1393,7 @@ class File_transfer_progress_tracking:
 		_BackgroundPoller.cancel("File_transfer_progress_tracking")
 		cls._last_value = {}
 		cls._last_logged_id = None
+		cls._watched = None
 
 
 class File_transfer_progress_button:
@@ -1262,6 +1437,8 @@ class Message_list_item(ListItem):
 	scriptCategory = "UnigramPlus"
 	last_part_in_message = None
 	index_last_part_in_message = 0
+	# The FileButton downloading or uploading this message's file, found on focus.
+	transfer_button = None
 
 	@script(description=_("Announce the original message, the message that was replied to"), gesture="kb:leftArrow")
 	def script_voice_answer(self, gesture):
@@ -2561,9 +2738,16 @@ class AppModule(appModuleHandler.AppModule):
 		# would select the message instead of playing its media. That selection
 		# also changed the message state, which is what made the previous handler
 		# give up before it ever pressed this button.
+		# At 0% the file is not downloaded yet, so pressing it starts the download,
+		# and with the focus staying on the message its progress is followed there.
+		starts_download = is_save_focus and File_transfer_progress_tracking._parse_percentage(
+			File_transfer_progress_tracking._read_fresh_value(targetButton)
+		) == 0
 		targetButton.doAction()
 		if is_save_focus:
 			obj.setFocus()
+			if starts_download:
+				File_transfer_progress_tracking.watch(targetButton, obj)
 		else:
 			self.is_exit_from_media = True
 
@@ -3438,6 +3622,8 @@ class AppModule(appModuleHandler.AppModule):
 		admin_label = ""
 		reactions = []
 		sender_message = self.sender_message or ""
+		transfer = None
+		file_buttons = []
 		item = obj.firstChild
 		while item:
 			if item.UIAAutomationId in ("Question", "QuestionText"):
@@ -3460,12 +3646,25 @@ class AppModule(appModuleHandler.AppModule):
 				description = description.replace("\\", "").replace("http:\\", "\\\\")
 				obj.name =re.sub(r"[.,]?{}|{}".format(keywords[3], keywords[2]), r". \n{}\g<0>".format(description), obj.name)
 				obj.name =re.sub(r"(https?://\S+)\?[^\s,]+", r"\g<1>", obj.name)
-			elif item.UIAAutomationId == "Subtitle" and len(item.name) < 15 and " / " in item.name:
-				# Checking if a message is a voice message
-				obj.name = item.name+", "+obj.name.replace(item.name[-5:], "")
+			elif item.UIAAutomationId == "Subtitle":
+				# Before Unigram 13.0 a file's Subtitle, where it shows "5.0 / 50.0 MB"
+				# while downloading, was a child of the message.
+				transfer = transfer or _subtitle_progress(item.name)
 			elif item.UIAAutomationId == "HeaderLabel": header = item
+			elif _is_message_file_button(item): file_buttons.append(item)
 			item = item.next
-		
+		# The transfer button is watched while this message keeps the focus.
+		obj.transfer_button = None
+		if file_buttons:
+			progress, total, obj.transfer_button = _file_button_progress(file_buttons)
+			if not transfer and progress: transfer = (progress, total)
+		if transfer and transfer[0] not in (obj.name or ""):
+			# The progress says the total, so Unigram's own copy goes. Done before
+			# anything else changes the name, while the index of the time it was
+			# sent still marks where the content ends.
+			obj.name, removed = _drop_transfer_total(obj.name, transfer[1], obj.index_last_part_in_message)
+			if obj.index_last_part_in_message: obj.index_last_part_in_message -= removed
+
 
 		# Checking Whether to Add a Message Sender Name
 		profile_name = self.saved_items.get("profile name")
@@ -3514,6 +3713,10 @@ class AppModule(appModuleHandler.AppModule):
 			content_anchor = extract_message_text(obj)
 			if content_anchor:
 				obj.name = move_message_header_after_content(obj.name, content_anchor)
+		if transfer:
+			# How far a download or upload is goes in front, after the header has
+			# moved, so that the progress does not move along with it.
+			obj.name = _put_transfer_progress_first(obj.name, transfer[0], sender)
 		# Check if a message is selected
 		selected_prefix = _("Selected")+". "
 		if State.SELECTED in obj.states and not obj.name.startswith(selected_prefix): obj.name = selected_prefix+obj.name
@@ -3759,6 +3962,9 @@ class AppModule(appModuleHandler.AppModule):
 			if self.is_message_object(obj):
 				self.saved_items.save("last focus object", obj)
 				obj.name = self.action_message_focus(obj)
+				transfer_button = getattr(obj, "transfer_button", None)
+				if transfer_button is not None:
+					File_transfer_progress_tracking.watch(transfer_button, obj)
 			elif _is_chat_list_item(obj):
 				self.saved_items.save("last focused chat", obj)
 				obj.name = self.actionChatElementInFocus(obj)

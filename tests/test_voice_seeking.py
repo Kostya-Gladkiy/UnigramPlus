@@ -355,6 +355,12 @@ def _load_space_handler(namespace_extra=None):
 		"api": SimpleNamespace(getFocusObject=lambda: namespace["_focus"]),
 		"log": SimpleNamespace(debug=lambda *args, **kwargs: None),
 		"_is_file_button": lambda obj: getattr(obj, "is_file_button", False),
+		# The buttons here are downloaded, so Space does not start a download.
+		"File_transfer_progress_tracking": SimpleNamespace(
+			_read_fresh_value=lambda obj: "100%",
+			_parse_percentage=lambda value: 100,
+			watch=lambda button, message: None,
+		),
 	}
 	namespace.update(namespace_extra or {})
 	is_media_button, opens_viewer, find_button, handler = _load_methods(
