@@ -30,7 +30,6 @@ listLanguages = {
 	"ro": _("Romanian"),
 	"ru": _("Russian"),
 	"sr": _("Serbian"),
-	"sk": _("Slovak"),
 	"es": _("Spanish"),
 	"tr": _("Turkish"),
 	"uk": _("Ukrainian"),
