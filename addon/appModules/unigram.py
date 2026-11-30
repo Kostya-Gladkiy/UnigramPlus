@@ -99,6 +99,9 @@ _SELECTION_POLL_LIMIT = 10
 # Alt+Shift+M waits up to a second for the page before moving the focus there.
 _SETTINGS_FOCUS_POLL_DELAY_MS = 100
 _SETTINGS_FOCUS_POLL_LIMIT = 10
+# Since Unigram 13.3 the window holds the main page's element, which holds the
+# open chat's or the detail page's. This bounds how many such levels are opened.
+_PAGE_ELEMENT_DEPTH_LIMIT = 4
 # Ctrl+Shift+R taps Unigram's record button, which switches between voice and
 # video when it is released within 300 ms of being pressed. The poll waits up to
 # a second for the switch before the button is announced. Its own focus, name
@@ -254,6 +257,42 @@ def _relative(obj, *steps):
 		except Exception:
 			return None
 	return obj
+
+
+def _is_page_element(obj):
+	"""Whether obj is the UIA element of one of Unigram's pages, such as the main page or a chat.
+
+	Unigram 13.3 (commit 7c2185cdb, "Replace Frame with NavigationFrame,
+	NavigationPage and a single navigation history") gave every page an
+	automation peer of its own, NavigationPageAutomationPeer. Before that a page,
+	like the Frame showing it, had none, so its controls were children of the
+	window. The peer is a Custom control, which NVDA reports with an unknown
+	role, and no page sets a name or an automation id.
+	"""
+	try:
+		return obj.role == Role.UNKNOWN and not obj.UIAAutomationId and not obj.name
+	except Exception:
+		return False
+
+
+def _expand_page_elements(elements, depth=0):
+	"""Put the controls of each page element where the element is, as before Unigram 13.3.
+
+	The main page's element holds the open chat's, so pages within pages are
+	opened too, keeping the order of the elements.
+	"""
+	result = []
+	for item in elements:
+		if depth < _PAGE_ELEMENT_DEPTH_LIMIT and _is_page_element(item):
+			try:
+				children = item.children
+			except Exception:
+				# Unigram can release a page while it is read; it is leaving anyway.
+				children = []
+			result.extend(_expand_page_elements(children, depth + 1))
+		else:
+			result.append(item)
+	return result
 
 
 def _is_on_screen(obj):
@@ -2232,14 +2271,9 @@ class AppModule(appModuleHandler.AppModule):
 	def getMessagesElement(self):
 		obj = self.saved_items.get("messages")
 		if not obj or not obj.location or not obj.location.width:
-			# obj = next((item for item in self.getElements() if item.UIAAutomationId == "Messages"), False)
-			obj = None
-			item = self.get_first_item()
-			while item:
-				if item.UIAAutomationId == "Messages":
-					obj = item
-					item = None
-				else: item = item.next
+			# Walking the window's children one by one stops at the open chat's
+			# page element in Unigram 13.3, so search the opened-up list instead.
+			obj = next((item for item in self.getElements() if item.UIAAutomationId == "Messages"), None)
 			if obj: self.saved_items.save("messages", obj)
 		return obj
 
@@ -2267,12 +2301,15 @@ class AppModule(appModuleHandler.AppModule):
 		return targetList
 
 	def getElements(self):
-		try: return api.getForegroundObject().lastChild.previous.children
-		except: return []
-	
-	def get_first_item(self):
-		try: return api.getForegroundObject().lastChild.previous.firstChild
-		except: return []
+		"""Return the controls of Unigram's window, the open chat's among them.
+
+		Since Unigram 13.3 they are inside the elements of the pages that show
+		them (see _is_page_element), so open those up: the add-on looks for its
+		buttons and lists in this flat list, as it was before.
+		"""
+		try: elements = api.getForegroundObject().lastChild.previous.children
+		except Exception: return []
+		return _expand_page_elements(elements)
 
 
 	def get_settings_panel(self):

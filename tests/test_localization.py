@@ -30,6 +30,7 @@ RELEASE_CHANGELOG = (
 - The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.
 - In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.
 - The message edit field is now announced with the chat or forum topic the message will be sent to, such as "Message to Alice"; this can be turned off in the UnigramPlus settings.
+- Alt+M (navigation menu), Alt+Shift+M (Unigram settings), Alt+1 in the settings and other shortcuts that look for Unigram's buttons, such as Ctrl+Shift+R and Alt+Shift+A, now also work in Unigram 13.3 and later.
 - Updated the Polish and Vietnamese translations."""
 )
 INTERFACE_LANGUAGE_LABEL = "Interface language in Unigram:"
@@ -225,7 +226,7 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
 	assert namespace["value"] == RELEASE_CHANGELOG
-	for marker in ("Ctrl+Shift+R", "Alt+P", "Alt+E", "Ctrl+Shift+Space", "Unigram 13.0", "Ctrl+Shift+W", "Unigram 11.14.1", "Alt+Shift+A", "Ctrl+Shift+A", "Unigram 13.3", "Message to Alice", "Polish and Vietnamese"):
+	for marker in ("Ctrl+Shift+R", "Alt+P", "Alt+E", "Ctrl+Shift+Space", "Unigram 13.0", "Ctrl+Shift+W", "Unigram 11.14.1", "Alt+Shift+A", "Ctrl+Shift+A", "Unigram 13.3", "Message to Alice", "Alt+M", "Alt+Shift+M", "Alt+1", "Polish and Vietnamese"):
 		assert marker in changelog, marker
 
 
@@ -233,8 +234,11 @@ def test_every_catalog_translates_the_current_release_changelog():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		entries = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po")
 		assert entries.get(RELEASE_CHANGELOG), locale_dir.name
-		assert entries[RELEASE_CHANGELOG].count("\n") == 8, locale_dir.name
-		first, second, third, fourth, fifth, sixth, seventh, eighth, _ninth = entries[RELEASE_CHANGELOG].split("\n")
+		assert entries[RELEASE_CHANGELOG].count("\n") == 9, locale_dir.name
+		first, second, third, fourth, fifth, sixth, seventh, eighth, ninth, _tenth = entries[RELEASE_CHANGELOG].split("\n")
+		# Unigram 13.3 (7c2185cdb) put each page's controls in an element of the page.
+		for marker in ("13.3", "Alt+M", "Alt+Shift+M", "Alt+1", "Ctrl+Shift+R"):
+			assert marker in ninth, (locale_dir.name, marker)
 		# The message field line quotes the field's name as the catalog translates it.
 		assert entries[MESSAGE_TO] % "Alice" in eighth, locale_dir.name
 		assert "UnigramPlus" in eighth, locale_dir.name
@@ -273,8 +277,10 @@ def test_the_english_manual_carries_the_current_release():
 		text = manual.read_text(encoding="utf-8")
 		version_587 = text.index("5.8.7")
 		section_587 = text[version_587:text.index("5.8.6", version_587)]
-		assert section_587.count("\n* ") == 10, manual
+		assert section_587.count("\n* ") == 11, manual
 		assert "UnigramPlusRussianMod" in section_587, manual
+		assert "Alt+1 in the settings and other shortcuts that look for Unigram's buttons" in section_587, manual
+		assert "now also work in Unigram 13.3 and later, where they did nothing" in section_587, manual
 		assert '"Message to Alice", as the LINE MR add-on does in LINE' in section_587, manual
 		assert "In a forum topic it names the topic" in section_587, manual
 		assert 'While replying it says "Reply to Alice" instead' in section_587, manual
@@ -394,11 +400,14 @@ def test_every_localized_manual_has_587_586_585_584_583_582_581_and_580_changelo
 			entries = _parse_po(catalog)
 		version_587 = text.index("5.8.7")
 		section_587 = text[version_587:text.index("5.8.6", version_587)]
-		assert section_587.count("\n* ") == 10, manual
+		assert section_587.count("\n* ") == 11, manual
 		(
 			record_note, removed_note, attach_note, list_note, language_note, transfer_note, space_note,
-			unigram_space_note, message_field_note,
-		) = section_587.split("\n* ")[1:10]
+			unigram_space_note, message_field_note, pages_note,
+		) = section_587.split("\n* ")[1:11]
+		# Unigram 13.3 (7c2185cdb) put each page's controls in an element of the page.
+		for marker in ("13.3", "Alt+M", "Alt+Shift+M", "Alt+1", "Ctrl+Shift+R", "Alt+Shift+A", "UnigramPlus"):
+			assert marker in pages_note, (manual, marker)
 		# The message field note quotes the field's names and "Editing" as the
 		# catalog translates them, and credits LINE MR.
 		for marker in (entries[MESSAGE_TO] % "Alice", entries[REPLY_TO] % "Alice", entries["Editing"], "LINE MR", "5.4"):
