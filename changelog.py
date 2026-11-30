@@ -9,5 +9,6 @@ value = _(
 - In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as "5.0 / 50.0 MB", or with a percentage for photos and streamed videos.
 - The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.
 - In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.
+- The message edit field is now announced with the chat or forum topic the message will be sent to, such as "Message to Alice"; this can be turned off in the UnigramPlus settings.
 - Updated the Polish and Vietnamese translations."""
 )

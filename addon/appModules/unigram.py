@@ -134,6 +134,8 @@ _INNER_FILE_BUTTON_IDS = ("Overlay", "Download")
 # NVDA 2026.1 moved winUser.KEYEVENTF_KEYUP to winBindings.user32 and logs a
 # deprecation warning on every read of the old name. The Win32 value never changes.
 _KEYEVENTF_KEYUP = 0x0002
+# Unigram's icon glyphs come from the Private Use Area.
+_PRIVATE_USE_GLYPHS_RE = re.compile(r"[\ue000-\uf8ff]")
 
 
 class _BackgroundPoller:
@@ -1027,6 +1029,33 @@ def _is_chat_selected(chat):
 	if not selected:
 		return selected
 	return _is_chat_list_selection_mode(chat)
+
+
+def _chat_title_text(text):
+	"""Return a chat header's title as it is said, without Unigram's glyphs.
+
+	A secret chat's title starts with a lock glyph and a no-break space
+	(ChatView.UpdateChatTitle, Icons.LockClosedFilled14).
+	"""
+	try: text = text or ""
+	except Exception: text = ""
+	return _PRIVATE_USE_GLYPHS_RE.sub("", str(text)).strip()
+
+
+def _message_field_name(chat, state=""):
+	"""Name the message field after where its message goes, as LINE MR does.
+
+	``state`` is "reply" or "edit" while the composer replies to or edits a
+	message. A reply names the chat with "Reply to"; "Editing" comes first.
+	"""
+	if state == "reply":
+		# Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+		return _("Reply to %s") % chat if chat else _("Reply")
+	parts = [_("Editing")] if state == "edit" else []
+	if chat:
+		# Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+		parts.append(_("Message to %s") % chat)
+	return ", ".join(parts)
 
 
 def _announce_call_state_later(text, delay_ms=150):
@@ -2940,6 +2969,33 @@ class AppModule(appModuleHandler.AppModule):
 			except: pass
 		return False
 
+	def _get_message_field_chat(self, field):
+		"""Return the name the chat header shows above this message field, or "".
+
+		ChatView's header is its "Profile" button, whose "Title" text is the
+		chat's name, or the topic's name while a forum topic is open
+		(ChatView.UpdateChatTitle). The header and the message field are both
+		children of the chat's container, so a header elsewhere, such as that of
+		the chat behind the stories window's reply field, is not used.
+		"""
+		container = _relative(field, "parent")
+		if container is None:
+			return ""
+		profile = self.saved_items.get("profile name")
+		if not _is_on_screen(profile) or _relative(profile, "parent") != container:
+			try:
+				profile = next(
+					(item for item in container.children if item.role == Role.BUTTON and item.UIAAutomationId == "Profile"),
+					None,
+				)
+			except Exception:
+				return ""
+			if profile is None:
+				return ""
+			self.saved_items.save("profile name", profile)
+		title = self._find_descendant(profile, automation_id="Title", max_depth=2)
+		return _chat_title_text(getattr(title, "name", "")) if title else ""
+
 	def _find_deletion_primary_button(self, obj):
 		"""Return the confirmation button from this delete popup only.
 
@@ -4053,6 +4109,7 @@ class AppModule(appModuleHandler.AppModule):
 				obj.name = self._format_forum_topic_name(obj)
 		elif obj.role == Role.EDITABLETEXT:
 			try:
+				state = ""
 				# If this message input field has a composer header attached (reply or edit),
 				# announce "Reply"/"Editing" instead of the usual "type a message" prompt.
 				if obj.UIAAutomationId == "TextField" and conf.get("announceComposerState"):
@@ -4068,8 +4125,18 @@ class AppModule(appModuleHandler.AppModule):
 						for step in range(3):
 							if not glyph or glyph.name in ("\uea4a", "\uea4b"): break
 							glyph = glyph.previous
-						if glyph and glyph.name == "\uea4b": obj.name = _("Editing")
-						elif glyph and glyph.name == "\uea4a": obj.name = _("Reply")
+						if glyph and glyph.name == "\uea4b": state = "edit"
+						elif glyph and glyph.name == "\uea4a": state = "reply"
+				# Say where the message goes, "Message to <chat>", as LINE MR does (5.8.7).
+				chat = ""
+				if obj.UIAAutomationId == "TextField" and conf.get("announceMessageFieldChat"):
+					chat = self._get_message_field_chat(obj)
+				if chat:
+					# Unigram's own prompt, such as "Broadcast" in a channel, is then said after
+					# the field. Unigram 13.3's own editor already gives it as the description.
+					prompt = obj.name
+					if prompt and not obj.description: obj.description = prompt
+				if state or chat: obj.name = _message_field_name(chat, state)
 			except: pass
 		elif obj.role == Role.LINK:
 			try:

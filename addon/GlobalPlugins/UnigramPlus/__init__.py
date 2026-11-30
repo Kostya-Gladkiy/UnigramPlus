@@ -390,6 +390,12 @@ class UnigramPlusSettings(SettingsPanel):
 				"replied to or edited. When unchecked, version 5.4 behavior is used and the usual "
 				"message prompt is announced instead")))
 		self.announceComposerState.SetValue(conf.get("announceComposerState"))
+		# Name the message field after the chat it sends to (added in 5.8.7)
+		self.announceMessageFieldChat = newFeaturesHelper.addItem(wx.CheckBox(
+			newFeaturesBox, label=_(
+				"Announce the chat or topic a message will be sent to in the message edit field. "
+				"When unchecked, version 5.4 behavior is used and the field is announced without it")))
+		self.announceMessageFieldChat.SetValue(conf.get("announceMessageFieldChat"))
 		# Suppress the transient "list" announcement before a message (added in 5.6.3)
 		self.suppressMessagesListAnnouncement = newFeaturesHelper.addItem(wx.CheckBox(
 			newFeaturesBox, label=_(
@@ -451,6 +457,7 @@ class UnigramPlusSettings(SettingsPanel):
 		conf.set("richMessageSupport", self.richMessageSupport.IsChecked())
 		conf.set("labelProfileIdentityButton", self.labelProfileIdentityButton.IsChecked())
 		conf.set("announceComposerState", self.announceComposerState.IsChecked())
+		conf.set("announceMessageFieldChat", self.announceMessageFieldChat.IsChecked())
 		conf.set("suppressMessagesListAnnouncement", self.suppressMessagesListAnnouncement.IsChecked())
 		conf.set("announceCallControlState", self.announceCallControlState.IsChecked())
 		conf.set("announceFolderUnreadCount", self.announceFolderUnreadCount.IsChecked())

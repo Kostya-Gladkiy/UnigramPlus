@@ -26,6 +26,7 @@ msgid ""
 "- In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or with a percentage for photos and streamed videos.\n"
 "- The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.\n"
 "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
+"- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
 "- Updated the Polish and Vietnamese translations."
 msgstr ""
 "- Ctrl+Shift+R es un nuevo atajo que mueve el foco al botón de grabación y lo alterna entre mensajes de voz y de video.\n"
@@ -35,6 +36,7 @@ msgstr ""
 "- En Unigram 13.0 y versiones posteriores, un mensaje cuyo archivo se está descargando o subiendo vuelve a empezar por su progreso, como \"5.0 / 50.0 MB\", o por un porcentaje en las fotos y los vídeos que se reproducen en streaming.\n"
 "- El progreso de una descarga iniciada con la barra espaciadora se anuncia mientras el foco permanece en el mensaje, y el intervalo de anuncio del progreso de transferencia de archivos ahora cuenta desde el último porcentaje anunciado.\n"
 "- En Unigram 13.3 y versiones posteriores, la barra espaciadora sobre un mensaje pasa a Unigram, que reproduce o abre su contenido multimedia por sí mismo y abre el enlace de una vista previa de enlace; UnigramPlus sigue encargándose de la barra espaciadora en los álbumes y los mensajes de vídeo redondos.\n"
+"- El campo de edición de mensajes ahora se anuncia con el chat o el tema del foro al que se enviará el mensaje, como \"Mensaje para Alice\"; se puede desactivar en la configuración de UnigramPlus.\n"
 "- Se actualizaron las traducciones al polaco y al vietnamita."
 
 msgid ""
@@ -1181,3 +1183,19 @@ msgstr "Se restauraron los anuncios al cambiar de carpeta con un recuento de men
 
 msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
 msgstr "Se actualizaron las listas de atajos a partir del código fuente actual de Unigram y se identificaron los atajos integrados que aún no aparecen en el archivo Shortcuts.md oficial de Unigram."
+
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1057
+#, python-format
+msgid "Message to %s"
+msgstr "Mensaje para %s"
+
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1053
+#, python-format
+msgid "Reply to %s"
+msgstr "Responder a %s"
+
+#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgstr "Anunciar en el campo de edición de mensajes el chat o el tema al que se enviará el mensaje. Si se desmarca, se usa el comportamiento de la versión 5.4 y el campo se anuncia sin esa información"

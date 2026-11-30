@@ -23,6 +23,7 @@ NEW_FEATURE_SETTINGS = {
 	"suppressMessagesListAnnouncement": "True",
 	"announceCallControlState": "True",
 	"announceFolderUnreadCount": "True",
+	"announceMessageFieldChat": "True",
 }
 
 

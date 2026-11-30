@@ -23,6 +23,7 @@ msgid ""
 "- In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or with a percentage for photos and streamed videos.\n"
 "- The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.\n"
 "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
+"- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
 "- Updated the Polish and Vietnamese translations."
 msgstr ""
 "- 新增快捷键 Ctrl+Shift+R：将焦点移到录制按钮，并将其在语音消息和视频消息之间切换。\n"
@@ -32,6 +33,7 @@ msgstr ""
 "- 在 Unigram 13.0 及更高版本中，文件正在下载或上传的消息又会先读出进度，例如“5.0 / 50.0 MB”；照片和流式播放的视频则先读出百分比。\n"
 "- 用空格键开始下载后，焦点停留在消息上时也会读出下载进度；“文件传输进度读出间隔”现在从上一次读出的百分比开始计算。\n"
 "- 在 Unigram 13.3 及更高版本中，消息上的空格键交给 Unigram 处理，由它自己播放或打开媒体，并打开链接预览的链接；相册和圆形视频消息上的空格键仍由 UnigramPlus 处理。\n"
+"- 消息输入框现在会读出消息将发送到的聊天或论坛话题，例如“发消息给 Alice”；可在 UnigramPlus 设置中关闭。\n"
 "- 更新了波兰语和越南语翻译。"
 
 msgid ""
@@ -1173,3 +1175,19 @@ msgstr "恢复了切换文件夹时播报非零未读数的功能，同时保留
 
 msgid "- Updated the shortcut lists from the current Unigram source and identified built-in shortcuts not yet listed in Unigram's official Shortcuts.md."
 msgstr "已根据当前 Unigram 源代码更新快捷键列表，并标识出尚未列入 Unigram 官方 Shortcuts.md 的内置快捷键。"
+
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1057
+#, python-format
+msgid "Message to %s"
+msgstr "发消息给 %s"
+
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1053
+#, python-format
+msgid "Reply to %s"
+msgstr "回复 %s"
+
+#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgstr "在消息输入框中读出消息将发送到的聊天或话题。取消勾选时使用 5.4 版的行为，读出输入框时不包含此信息"

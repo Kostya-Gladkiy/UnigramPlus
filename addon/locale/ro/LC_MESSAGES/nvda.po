@@ -27,6 +27,7 @@ msgid ""
 "- In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or with a percentage for photos and streamed videos.\n"
 "- The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.\n"
 "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
+"- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
 "- Updated the Polish and Vietnamese translations."
 msgstr ""
 "- Ctrl+Shift+R este o scurtătură nouă care mută focusul pe butonul de înregistrare și îl comută între mesaje vocale și mesaje video.\n"
@@ -36,6 +37,7 @@ msgstr ""
 "- În Unigram 13.0 și versiunile ulterioare, un mesaj al cărui fișier se descarcă sau se încarcă începe din nou cu progresul, de exemplu „5.0 / 50.0 MB”, sau cu un procent pentru fotografii și videoclipurile redate în flux.\n"
 "- Progresul unei descărcări pornite cu tasta Spațiu este anunțat cât timp focusul rămâne pe mesaj, iar intervalul de anunțare a progresului transferului de fișiere se numără acum de la ultimul procent anunțat.\n"
 "- În Unigram 13.3 și versiunile ulterioare, tasta Spațiu pe un mesaj este lăsată în seama Unigram, care redă sau deschide singur conținutul media și deschide linkul unei previzualizări de link; UnigramPlus se ocupă în continuare de tasta Spațiu în albume și în mesajele video rotunde.\n"
+"- Câmpul de editare a mesajului este acum anunțat împreună cu conversația sau subiectul de forum către care va fi trimis mesajul, de exemplu „Mesaj către Alice”; acest lucru poate fi dezactivat în setările UnigramPlus.\n"
 "- Au fost actualizate traducerile în poloneză și vietnameză."
 
 msgid ""
@@ -1005,6 +1007,22 @@ msgstr "%d la sută"
 #: addon/GlobalPlugins/UnigramPlus/__init__.py:250
 msgid "File transfer progress announcement interval (percent):"
 msgstr "Intervalul de anunțare a progresului transferului de fișiere (procent):"
+
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1057
+#, python-format
+msgid "Message to %s"
+msgstr "Mesaj către %s"
+
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1053
+#, python-format
+msgid "Reply to %s"
+msgstr "Răspuns către %s"
+
+#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgstr "Anunță în câmpul de editare a mesajului conversația sau subiectul către care va fi trimis mesajul. Când este debifat, se folosește comportamentul versiunii 5.4, iar câmpul este anunțat fără această informație"
 
 #~ msgid "Premium"
 #~ msgstr "Premium"

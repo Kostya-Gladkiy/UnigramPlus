@@ -114,7 +114,9 @@ spec = (
 	# Announce the live state of the call Mute and Camera toggles (5.5.8).
 	"announceCallControlState = boolean(default=True)",
 	# Append the unread count when switching chat folders (5.7.0).
-	"announceFolderUnreadCount = boolean(default=True)"
+	"announceFolderUnreadCount = boolean(default=True)",
+	# Name the message field after the chat it sends to, as LINE MR does (5.8.7).
+	"announceMessageFieldChat = boolean(default=True)"
 )
 
 class cnf:

@@ -1155,6 +1155,7 @@ msgid ""
 "stays on the message, and the file transfer progress interval now counts "
 "from the last percentage announced.\n"
 "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
+"- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
 "- Updated the Polish and Vietnamese translations."
 msgstr ""
 "- Ctrl+Shift+R là phím tắt mới, đưa tiêu điểm đến nút ghi âm và chuyển nút "
@@ -1175,7 +1176,24 @@ msgstr ""
 "điểm vẫn ở trên tin nhắn, và khoảng thông báo tiến trình truyền tệp giờ được "
 "tính từ phần trăm được thông báo gần nhất.\n"
 "- Trong Unigram 13.3 trở lên, phím Space trên tin nhắn được để cho Unigram, vốn tự phát hoặc mở phương tiện của tin nhắn và mở liên kết của bản xem trước liên kết; UnigramPlus vẫn xử lý phím Space trên album và tin nhắn video tròn.\n"
+"- Ô soạn tin nhắn giờ được thông báo kèm cuộc trò chuyện hoặc chủ đề diễn đàn mà tin nhắn sẽ được gửi đến, chẳng hạn \"Nhắn tin cho Alice\"; có thể tắt tính năng này trong cài đặt UnigramPlus.\n"
 "- Đã cập nhật bản dịch tiếng Ba Lan và tiếng Việt."
+
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1057
+#, python-format
+msgid "Message to %s"
+msgstr "Nhắn tin cho %s"
+
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1053
+#, python-format
+msgid "Reply to %s"
+msgstr "Trả lời %s"
+
+#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgstr "Thông báo cuộc trò chuyện hoặc chủ đề mà tin nhắn sẽ được gửi đến trong ô soạn tin nhắn. Khi bỏ chọn, hành vi của phiên bản 5.4 được sử dụng và ô được thông báo mà không có thông tin này"
 
 #~ msgid "Close audio player"
 #~ msgstr "Đóng trình phát âm thanh"

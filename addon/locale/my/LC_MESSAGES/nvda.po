@@ -1013,6 +1013,7 @@ msgid ""
 "- In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as \"5.0 / 50.0 MB\", or with a percentage for photos and streamed videos.\n"
 "- The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.\n"
 "- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.\n"
+"- The message edit field is now announced with the chat or forum topic the message will be sent to, such as \"Message to Alice\"; this can be turned off in the UnigramPlus settings.\n"
 "- Updated the Polish and Vietnamese translations."
 msgstr ""
 "- Ctrl+Shift+R သည် focus ကို မှတ်တမ်းတင်ခလုတ်သို့ ရွှေ့ပြီး ၎င်းကို အသံမက်ဆေ့ဂျ်နှင့် ဗီဒီယိုမက်ဆေ့ဂျ်ကြား ပြောင်းပေးသော shortcut အသစ်ဖြစ်သည်။\n"
@@ -1022,6 +1023,7 @@ msgstr ""
 "- Unigram 13.0 နှင့်အထက်တွင် ဖိုင်ကို ဒေါင်းလုဒ် သို့မဟုတ် အပ်လုဒ် လုပ်နေသော မက်ဆေ့ဂျ်သည် \"5.0 / 50.0 MB\" ကဲ့သို့ တိုးတက်မှုဖြင့် ပြန်လည်စတင်ပြီး ဓာတ်ပုံများနှင့် stream လုပ်သော ဗီဒီယိုများအတွက် ရာခိုင်နှုန်းဖြင့် စတင်သည်။\n"
 "- Space ဖြင့် စတင်သော ဒေါင်းလုဒ်၏ တိုးတက်မှုကို focus သည် မက်ဆေ့ဂျ်ပေါ်တွင် ရှိနေသရွေ့ ကြေညာပြီး ဖိုင်လွှဲပြောင်းမှု တိုးတက်မှု ကြေညာချက်ကြားကာလကို ယခု နောက်ဆုံးကြေညာခဲ့သော ရာခိုင်နှုန်းမှ စတင်ရေတွက်သည်။\n"
 "- Unigram 13.3 နှင့်အထက်တွင် မက်ဆေ့ဂျ်ပေါ်ရှိ Space ကို Unigram သို့ လွှဲပေးပြီး Unigram ကိုယ်တိုင် မီဒီယာကို ဖွင့်ခြင်း သို့မဟုတ် ပြသခြင်း ပြုလုပ်ကာ လင့်ခ်အစမ်းကြည့်ရှုမှု၏ လင့်ခ်ကို ဖွင့်ပေးသည်။ အယ်လ်ဘမ်များနှင့် အဝိုင်းပုံ ဗီဒီယိုမက်ဆေ့ဂျ်များတွင် Space ကို UnigramPlus က ဆက်လက် ကိုင်တွယ်သည်။\n"
+"- မက်ဆေ့ဂျ် တည်းဖြတ်အကွက်ကို ယခု \"Alice သို့ မက်ဆေ့ဂျ်\" ကဲ့သို့ မက်ဆေ့ဂျ်ပို့မည့် ချတ် သို့မဟုတ် ဖိုရမ်ခေါင်းစဉ်နှင့်အတူ ကြေညာသည်။ UnigramPlus ဆက်တင်များတွင် ၎င်းကို ပိတ်နိုင်သည်။\n"
 "- ပိုလန်နှင့် ဗီယက်နမ် ဘာသာပြန်များကို အပ်ဒိတ်လုပ်ထားသည်။"
 
 msgid ""
@@ -1088,3 +1090,19 @@ msgstr ""
 
 msgid "- NVDA+Alt+V displays the UnigramPlus version on a new line."
 msgstr "- NVDA+Alt+V သည် UnigramPlus ဗားရှင်းကို လိုင်းအသစ်တွင် ပြသသည်။"
+
+#. Translators: the name of the message edit field. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1057
+#, python-format
+msgid "Message to %s"
+msgstr "%s သို့ မက်ဆေ့ဂျ်"
+
+#. Translators: the name of the message edit field while replying to a message. %s is the open chat's name, or the topic's name in a forum topic.
+#: addon\appModules\unigram.py:1053
+#, python-format
+msgid "Reply to %s"
+msgstr "%s ကို အကြောင်းပြန်ရန်"
+
+#: addon\GlobalPlugins\UnigramPlus\__init__.py:395
+msgid "Announce the chat or topic a message will be sent to in the message edit field. When unchecked, version 5.4 behavior is used and the field is announced without it"
+msgstr "မက်ဆေ့ဂျ် တည်းဖြတ်အကွက်တွင် မက်ဆေ့ဂျ်ပို့မည့် ချတ် သို့မဟုတ် ခေါင်းစဉ်ကို ကြေညာပါ။ အမှတ်ခြစ်ဖြုတ်ထားပါက ဗားရှင်း 5.4 ၏ အပြုအမူကို အသုံးပြုပြီး အကွက်ကို ထိုအချက်မပါဘဲ ကြေညာသည်"
