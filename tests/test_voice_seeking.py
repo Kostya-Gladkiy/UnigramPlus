@@ -382,6 +382,8 @@ def _space_instance(namespace, methods, is_message=True, selection_mode=False, l
 		is_message_object=lambda obj: is_message,
 		_is_message_selection_mode=lambda obj: selection_mode,
 		_media_buttons_are_links=lambda: links,
+		# These stand for Unigram before 13.3, which has no Space action of its own.
+		_unigram_presses_content_on_space=lambda: False,
 		_MEDIA_BUTTON_AUTOMATION_IDS=("Button", "Download"),
 		is_exit_from_media=False,
 	)

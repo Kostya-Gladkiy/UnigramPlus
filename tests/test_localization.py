@@ -20,6 +20,7 @@ RELEASE_CHANGELOG = (
 - The "Interface language in Unigram" list now has Portuguese (Brazil), Portuguese (Portugal) and Nepali, and a Portuguese choice saved before carries over.
 - In Unigram 13.0 and later, a message whose file is downloading or uploading again starts with how far it is, such as "5.0 / 50.0 MB", or with a percentage for photos and streamed videos.
 - The progress of a download started with Space is announced while the focus stays on the message, and the file transfer progress interval now counts from the last percentage announced.
+- In Unigram 13.3 and later, Space on a message goes to Unigram, which plays or opens its media itself and opens the link of a link preview; UnigramPlus still handles Space on albums and round video messages.
 - Updated the Polish and Vietnamese translations."""
 )
 INTERFACE_LANGUAGE_LABEL = "Interface language in Unigram:"
@@ -212,7 +213,7 @@ def test_current_release_changelog_comes_from_the_changelog_source():
 	exec(compile(changelog, "changelog.py", "exec"), namespace)
 
 	assert namespace["value"] == RELEASE_CHANGELOG
-	for marker in ("Ctrl+Shift+R", "Alt+P", "Alt+E", "Ctrl+Shift+Space", "Unigram 13.0", "Ctrl+Shift+W", "Unigram 11.14.1", "Alt+Shift+A", "Ctrl+Shift+A", "Polish and Vietnamese"):
+	for marker in ("Ctrl+Shift+R", "Alt+P", "Alt+E", "Ctrl+Shift+Space", "Unigram 13.0", "Ctrl+Shift+W", "Unigram 11.14.1", "Alt+Shift+A", "Ctrl+Shift+A", "Unigram 13.3", "Polish and Vietnamese"):
 		assert marker in changelog, marker
 
 
@@ -220,14 +221,16 @@ def test_every_catalog_translates_the_current_release_changelog():
 	for locale_dir in sorted(path for path in LOCALE_DIR.iterdir() if path.is_dir()):
 		entries = _parse_po(locale_dir / "LC_MESSAGES" / "nvda.po")
 		assert entries.get(RELEASE_CHANGELOG), locale_dir.name
-		assert entries[RELEASE_CHANGELOG].count("\n") == 6, locale_dir.name
-		first, second, third, fourth, fifth, sixth, _seventh = entries[RELEASE_CHANGELOG].split("\n")
+		assert entries[RELEASE_CHANGELOG].count("\n") == 7, locale_dir.name
+		first, second, third, fourth, fifth, sixth, seventh, _eighth = entries[RELEASE_CHANGELOG].split("\n")
 		# The language list line quotes the setting as the catalog names it.
 		assert _quoted_label(entries) in fourth, locale_dir.name
 		# Unigram 13.0 moved the "5.0 / 50.0 MB" Subtitle inside the file's button.
 		for marker in ("13.0", "5.0 / 50.0 MB"):
 			assert marker in fifth, (locale_dir.name, marker)
 		assert "5.0 / 50.0 MB" not in sixth and "13.0" not in sixth, locale_dir.name
+		# Unigram 13.3 (e52878f8f) presses a message's content on Space itself.
+		assert "13.3" in seventh and "UnigramPlus" in seventh, locale_dir.name
 		# Ctrl+Shift+R is new and needs no particular Unigram version.
 		assert "Ctrl+Shift+R" in first and "13." not in first, locale_dir.name
 		# Unigram's own replacements and the versions that have them, from its source:
@@ -255,7 +258,7 @@ def test_the_english_manual_carries_the_current_release():
 		text = manual.read_text(encoding="utf-8")
 		version_587 = text.index("5.8.7")
 		section_587 = text[version_587:text.index("5.8.6", version_587)]
-		assert section_587.count("\n* ") == 8, manual
+		assert section_587.count("\n* ") == 9, manual
 		assert "UnigramPlusRussianMod" in section_587, manual
 		assert '"5.0 / 50.0 MB"' in section_587 and '"1:23 / 3:45"' in section_587, manual
 		assert f'"{TRANSFER_INTERVAL_LABEL.rstrip(":")}" setting' in section_587, manual
@@ -271,6 +274,9 @@ def test_the_english_manual_carries_the_current_release():
 		assert "from Ctrl+Shift+A to Alt+Shift+A" in section_587, manual
 		assert "Ctrl+Shift+D" in section_587, manual
 		assert "Ctrl+O" in section_587, manual
+		assert "In Unigram 13.3 and later, Space on a message goes to Unigram" in section_587, manual
+		assert "link preview now opens the link" in section_587, manual
+		assert "album or a round video message" in section_587, manual
 		assert "Polish and Vietnamese" in section_587, manual
 		version_586 = text.index("5.8.6")
 		section_586 = text[version_586:text.index("5.8.5", version_586)]
@@ -366,10 +372,15 @@ def test_every_localized_manual_has_587_586_585_584_583_582_581_and_580_changelo
 			entries = _parse_po(catalog)
 		version_587 = text.index("5.8.7")
 		section_587 = text[version_587:text.index("5.8.6", version_587)]
-		assert section_587.count("\n* ") == 8, manual
-		record_note, removed_note, attach_note, list_note, language_note, transfer_note, space_note = (
-			section_587.split("\n* ")[1:8]
+		assert section_587.count("\n* ") == 9, manual
+		record_note, removed_note, attach_note, list_note, language_note, transfer_note, space_note, unigram_space_note = (
+			section_587.split("\n* ")[1:9]
 		)
+		# Unigram 13.3 (e52878f8f) presses a message's content on Space itself;
+		# the add-on keeps albums and round video messages.
+		for marker in ("13.3", "GIF", "UnigramPlus", "Escape" if language != "fr" else "Échap"):
+			marker = "Esc" if language in ("zh_CN", "zh_TW") and marker == "Escape" else marker
+			assert marker in unigram_space_note, (manual, marker)
 		# Unigram 13.0 moved the progress inside the file's button.
 		for marker in ("13.0", "5.0 / 50.0 MB", "1:23 / 3:45", "UnigramPlus"):
 			assert marker in transfer_note, (manual, marker)

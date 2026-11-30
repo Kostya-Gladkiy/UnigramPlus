@@ -2621,14 +2621,25 @@ class AppModule(appModuleHandler.AppModule):
 	# Playing and opening media with the space bar
 	# Since Unigram 13.0 the content of a photo, video, GIF, file or music message
 	# is itself the FileButton that opens, plays or downloads it, and 13.0.1 named
-	# it "Button" again. Music keeps a separate "Download" FileButton inside it,
-	# and a round video message keeps its "Button" inside the video. A voice
-	# message's own FileButton has no AutomationId: the "Button" inside it is the
-	# voice-to-text toggle. Stickers and link previews are named "Button" too,
-	# but they are hyperlinks, so Space leaves them to Unigram. Before Unigram
-	# 11.5.3 every FileButton was a hyperlink, and nothing else in a message
-	# was named like one, so links count there.
+	# it "Button" again. Music keeps a separate "Download" FileButton inside it.
+	# A voice message's own FileButton has no AutomationId: the "Button" inside
+	# it is the voice-to-text toggle. Stickers and link previews are named
+	# "Button" too, but they are hyperlinks, so Space leaves them to Unigram.
+	# Before Unigram 11.5.3 every FileButton was a hyperlink, and nothing else in
+	# a message was named like one, so links count there.
 	_MEDIA_BUTTON_AUTOMATION_IDS = ("Button", "Download")
+	# Unigram 13.3 (e52878f8f, MessageSelector.OnKeyDown) clicks a message's
+	# content on Space itself, outside selection mode, when that content is an
+	# enabled button: the FileButton of a photo, video, GIF, file, song or voice
+	# message, or the hyperlink of a link preview, sticker or contact. Space then
+	# goes to Unigram. It does nothing for content that only holds a button, such
+	# as an album, a round video message or a call, and the add-on still presses
+	# those. Such content has no UIA element of its own, so its texts sit beside
+	# its button in the message: a round video message's "Subtitle" (duration)
+	# and a call's "TitleLabel" and "DateLabel". A content that is a button holds
+	# its texts inside.
+	_UNIGRAM_SPACE_VERSION = "13.3.0.0"
+	_TEXT_BESIDE_CONTENT_BUTTON_IDS = ("Subtitle", "TitleLabel", "DateLabel")
 
 	def _media_buttons_are_links(self):
 		"""Tell whether this Unigram predates FileButton's UIA Button role (11.5.3)."""
@@ -2636,6 +2647,13 @@ class AppModule(appModuleHandler.AppModule):
 			return is_version_greater("11.5.3.0", self.productVersion)
 		except Exception:
 			return False
+
+	def _unigram_presses_content_on_space(self):
+		"""Tell whether this Unigram clicks a message's content on Space (13.3)."""
+		try:
+			return not is_version_greater(self._UNIGRAM_SPACE_VERSION, self.productVersion)
+		except Exception:
+			return True
 
 	def _is_media_button(self, obj):
 		try:
@@ -2682,41 +2700,80 @@ class AppModule(appModuleHandler.AppModule):
 				pass
 		return True
 
+	def _is_content_button(self, button):
+		"""Tell whether a media button is the message's content itself.
+
+		That is a FileButton with Unigram's content name "Button", or a voice
+		message's FileButton without a name. A "Download" button sits inside a
+		song, and a plain Button such as a paid media's is not a FileButton.
+		"""
+		try:
+			automation_id = button.UIAAutomationId or ""
+		except Exception:
+			return False
+		return automation_id in ("Button", "") and _is_file_button(button)
+
 	def _find_media_button_in_message(self, obj):
-		"""Return the play or download button of a message, and whether to keep focus."""
+		"""Return the play or download button of a message, whether to keep focus,
+		and whether Unigram presses it on Space itself.
+
+		With no button and Unigram pressing, the content is a hyperlink, such as
+		a link preview, whose own click Unigram runs instead.
+		"""
+		by_unigram = self._unigram_presses_content_on_space()
 		try:
 			media = getattr(obj, "media", None)
 		except Exception:
 			media = None
 		if media:
 			# An album item chosen with the arrows holds its content's button.
+			# Unigram's Space does nothing for an album, so the add-on presses it.
 			try: children = tuple(media.children or ())
 			except Exception: children = ()
 			targetButton = next((item for item in children if self._is_media_button(item)), None)
 			if not targetButton:
-				return None, True
-			return targetButton, not self._media_button_opens_viewer(targetButton, media)
+				return None, True, False
+			return targetButton, not self._media_button_opens_viewer(targetButton, media), False
 		# Direct children first, which is where Unigram puts a message's content.
+		# For Unigram's own Space the rest of them tells whether the button is the
+		# content itself or sits beside the content's texts.
+		targetButton = None
+		text_beside = False
 		item = obj.firstChild
 		while item:
-			if self._is_media_button(item):
-				return item, not self._media_button_opens_viewer(item)
+			if targetButton is None and self._is_media_button(item):
+				targetButton = item
+				if not by_unigram:
+					break
+			elif by_unigram:
+				try: text_beside = text_beside or item.UIAAutomationId in self._TEXT_BESIDE_CONTENT_BUTTON_IDS
+				except Exception: pass
 			try: item = item.next
 			except Exception: break
-		# An album item, a link preview or a round video message holds it one
-		# level deeper. Album items are list items and can be narrow.
+		if targetButton:
+			by_unigram = by_unigram and not text_beside and self._is_content_button(targetButton)
+			return targetButton, not self._media_button_opens_viewer(targetButton), by_unigram
+		# An album item or a link preview holds it one level deeper. Album items
+		# are list items and can be narrow.
 		item = obj.firstChild
 		while item:
+			try:
+				is_hyperlink_content = by_unigram and item.role == Role.LINK and item.UIAAutomationId == "Button"
+			except Exception:
+				is_hyperlink_content = False
+			if is_hyperlink_content:
+				# Unigram 13.3 opens the link preview itself rather than its photo.
+				return None, True, True
 			try: children = tuple(item.children or ())
 			except Exception: children = ()
 			for child in children:
 				if self._is_media_button(child):
 					try: album_item = item if item.role == Role.LISTITEM else None
 					except Exception: album_item = None
-					return child, not self._media_button_opens_viewer(child, album_item)
+					return child, not self._media_button_opens_viewer(child, album_item), False
 			try: item = item.next
 			except Exception: break
-		return None, True
+		return None, True, False
 
 	def script_actionMediaInMessage(self, gesture):
 		obj = api.getFocusObject()
@@ -2728,28 +2785,33 @@ class AppModule(appModuleHandler.AppModule):
 			# Unigram, even when it has media.
 			self._toggle_selection(obj)
 			return
-		targetButton, is_save_focus = self._find_media_button_in_message(obj)
+		targetButton, is_save_focus, by_unigram = self._find_media_button_in_message(obj)
 		if not targetButton:
-			# Nothing to play here, so leave Space to Unigram.
+			# Nothing to play here, or a link preview Unigram opens, so leave
+			# Space to Unigram.
 			log.debug("UnigramPlus: no media button in the focused message")
 			gesture.send()
 			return
-		# Current Unigram exposes a message as a ToggleButton, so passing Space on
-		# would select the message instead of playing its media. That selection
-		# also changed the message state, which is what made the previous handler
-		# give up before it ever pressed this button.
 		# At 0% the file is not downloaded yet, so pressing it starts the download,
 		# and with the focus staying on the message its progress is followed there.
 		starts_download = is_save_focus and File_transfer_progress_tracking._parse_percentage(
 			File_transfer_progress_tracking._read_fresh_value(targetButton)
 		) == 0
-		targetButton.doAction()
-		if is_save_focus:
-			obj.setFocus()
-			if starts_download:
-				File_transfer_progress_tracking.watch(targetButton, obj)
+		if by_unigram:
+			# Unigram 13.3 and later press the content on Space themselves, and
+			# the focus stays on the message.
+			gesture.send()
 		else:
+			# Before 13.3 Space on a message at most selects it, the message being
+			# a ToggleButton, so the add-on presses the button. Album items and
+			# buttons beside the content still need this in 13.3.
+			targetButton.doAction()
+			if is_save_focus:
+				obj.setFocus()
+		if not is_save_focus:
 			self.is_exit_from_media = True
+		elif starts_download:
+			File_transfer_progress_tracking.watch(targetButton, obj)
 
 	# Go to chat list
 	@script(description=_("Move focus to chat list"), gesture="kb:ALT+1")
