@@ -1,6 +1,6 @@
 # Unigram Plus
 
-* Author: Kostya Gladkiy (Ukrain)
+* Author: Kostya Gladkiy (Ukraine)
 * [Telegram channel](https://t.me/unigramPlus)
 * Telegram: @unigramPlus
 * donation link: [https://unigramplus.diaka.ua/donate](https://unigramplus.diaka.ua/donate)
@@ -47,7 +47,7 @@ And remember that everyone who read this line thought that someone will definite
 * control+R: Start/stop voice message recording;
 * control+D: If pressed once, cancels the recording of a voice message. If pressed twice, changes the notification type when starting, sending, or canceling a voice message recording;
 * ALT+U: Toggle progress bar announcements;
-* control+P: Open current chat profile;
+* ALT+shift+P: Open current chat profile;
 * delete: Delete a message or chat;
 * shift+delete: Delete message or chat from both sides;
 * control+ALT+C: Open comments;
@@ -60,7 +60,7 @@ And remember that everyone who read this line thought that someone will definite
 * ALT+C: Show message text in popup window.
 * NVDA+ALT+U: Open UnigramPlus settings window
 * ALT+4: Move focus to list of chat folders.
-* control+shift+A: Press "Attach file" button.
+* alt+shift+A: Press "Attach file" button.
 * control+N: Press "New chat" button.
 * Unassigned: Pin a message or chat.
 * ALT+5: Move focus to open profile.
@@ -70,10 +70,59 @@ And remember that everyone who read this line thought that someone will definite
 * ALT+6: Move focus to the list of group threads.
 * ALT+H: Show a list of all UnigramPlus shortcuts.
 * ALT+I: Open a list of chat search results.
-* ALT+J: Go to the previous search result in the chat.
-* ALT+K: Go to the next search result in the chat.
+* shift+F3: Go to the previous search result in the chat.
+* F3: Go to the next search result in the chat.
+* ALT+W: Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information.
 
 ## List of changes:
+
+### Version 6.0.0
+
+* Ensured compatibility with NVDA 2026.1.
+* Added add-on settings to control whether items such as Premium off, pinned, Premium account, verified, and online are announced in the chat list.
+* Added support for downloading and opening files directly from the file list using the Space key.
+* Fixed the script for copying messages.
+* Fixed the pronunciation of the Administrator and Owner roles.
+* Fixed fast-forwarding and rewinding of voice messages.
+* NVDA now returns focus to the original message after closing comments for a channel message.
+* NVDA no longer unnecessarily announces not selected or selected in the chat list.
+* NVDA now correctly reads Telegram Premium subscription items.
+* NVDA now announces chat names when navigating between them using Alt+Up Arrow and Alt+Down Arrow.
+* Added Bosnian language.
+* Restored compatibility with Unigram 13.3, where the add-on could not find the chat list, the messages and other elements.
+* Updates are now downloaded from the GitHub releases of UnigramPlus over a secure connection and checked before installation. Downloading an update no longer freezes NVDA.
+* Automatic reading of new messages and chat activity tracking no longer slow down NVDA.
+* Less work is done on every move through the chat list and the settings, so NVDA responds faster.
+* In Unigram 13.3 the Space key on a message is handled by Unigram, which opens or plays its media. UnigramPlus still opens album items chosen with the Left and Right Arrow keys, round video messages and calls, and Escape returns the focus to the message after the media viewer is closed.
+* Enter (reply), Backspace (edit), ALT+F, ALT+Shift+R and Control+Shift+C work again in current Unigram versions.
+* In selection mode, Enter, Space and Control+Space select or unselect the message, and "Selected" is announced before a selected message.
+* Shift+Delete deletes a message using Unigram's own delete dialog. UnigramPlus no longer reports a deleted message when nothing was deleted.
+* ALT+C and Control+C now work with polls and with voice messages converted to text, and include all the text of a message.
+* ALT+M opens the navigation menu again in Unigram 13.1 and later.
+* ALT+1 in Unigram settings moves the focus to the open settings category. Enter and Space are no longer intercepted in the settings categories, the Emoji, GIFs and Stickers tabs and the Chats and Settings bar.
+* ALT+E closes the audio player again.
+* ALT+A, ALT+V and ALT+N work again during calls in current Unigram versions.
+* The "Attach file" shortcut has moved from Control+Shift+A to ALT+Shift+A, because Unigram 13 uses Control+Shift+A to play the previous track.
+* ALT+End, ALT+I and ALT+6 work again in current Unigram versions.
+* Polls announce their answer options again, and forum topics are announced again.
+* Saved Messages topics are no longer treated as messages.
+* Album items are announced as a photo, a video or a file name again instead of "Media".
+* The call duration and "Recording canceled" are no longer announced twice.
+* Many shortcuts no longer stop working silently when Unigram rebuilds its interface.
+* Removed the ALT+7 shortcut for switching profiles, which no longer worked.
+* Updated translations.
+
+### Version 5.3.0
+
+* Added a keyboard shortcut that announces the sending time or receiving time of a message and reactions in the message. This is useful when you want to hear the sending or receiving time of a message without re-listening to the full text of the message beforehand. By default, this is the ALT W key combination. Double-clicking toggles the mode of announcing this information.
+* Fixed all the issues that have accumulated recently as a result of changes in the Unigram interface.
+* Changed the keyboard shortcut for opening a user profile to ALT shift P.
+* Changed the keyboard shortcuts for navigating to the next and previous search results to F3 and shift F3, as in most applications.
+* Added compatibility with NVDA 2024.4.
+
+### Version 5.2.5
+
+* Compatibility of the add-on with the latest version of Unigram has been implemented.
 
 ### Version 5.2.0
 
@@ -338,4 +387,3 @@ This update adds a hotkey that clicks the "Instant View" button in a message if 
 ### Version 1.1.7
 
 Added Turkish localization.
-

@@ -46,7 +46,7 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 * kontrol + D-sesli mesaj kaydını iptal edin. Çift  basıldığında bildirim türünü değiştirir, standart, sesli ve yazılı.
 * sil -Mesajı veya sohbeti kaldır
 * Şift+sil -Her iki taraf için  mesajı veya sohbeti kaldır
-* kontrol+p -Mevcut sohbetin profilini aç
+* ALT+shift+P: Mevcut sohbetin profilini aç
 * control + alt + C-yorumları aç.
 * Giriş: Mesajı yanıtla;
 * alt+f - Mesajı ilet
@@ -57,7 +57,7 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 * ALT+C: Açılır pencerede mesaj metnini göster.
 * NVDA+ alt+U - UnigramPlus ayarları penceresini aç.
 * Alt+4: Odağı klasör listesine taşıyın.
-* Control+ Shift+A: "Dosya Ekle" düğmesine basın.
+* alt+shift+A: "Dosya Ekle" düğmesine basın.
 * Control+N: "Yeni Sohbet" düğmesine basın.
 * Atanmamış: Mesajı veya sohbeti sabitleyin.
 * ALT+5: Odağı açık profile taşı.
@@ -67,10 +67,24 @@ Bu eklentiyi çok seviyorsanız ve geliştiriciyi maddi olarak desteklemek ve b�
 * ALT+6: Odağı grup konuları listesine taşıyın.
 * ALT + H: Tüm UnigramPlus kısayollarının bir listesini gösterir.
 * ALT + I: Sohbetteki arama sonuçlarının bir listesini açın.
-* ALT + J: Sohbetteki bir  önceki arama sonucuna gidin.
-* ALT + K: Sohbetteki bir sonraki arama sonucuna gidin.
+* shift+F3: Sohbette önceki arama sonucuna git.
+* F3: Sohbette bir sonraki arama sonucuna git.
+* ALT+W: Bir mesajın gönderildiğini veya alındığını ve tepkilerin  sayısını    seslendirir . Çift tıklamak bu bilginin  seslendirme modunu değiştirir.
+
 
 ##Değişiklik listesi:
+
+### Sürüm 5.3.0
+
+* Bir mesajın gönderim veya alım zamanını ve mesajdaki tepkileri duyuran bir klavye kısayolu eklendi. Bu, bir mesajın tam metnini yeniden dinlemeden, gönderim veya alım zamanını duymak istediğinizde faydalıdır. Varsayılan olarak, bu ALT W tuş kombinasyonudur. Çift tıklama, bu bilginin duyurulma modunu değiştirir.
+* Unigram arayüzündeki değişiklikler sonucunda son zamanlarda biriken tüm sorunlar  aradan kaldırıldı..
+* Kullanıcı profilini açmak için kullanılan klavye kısayolu ALT shift P olarak değiştirildi.
+* Çoğu uygulamada olduğu gibi, sonraki ve önceki arama sonuçlarına gitmek için klavye kısayolları F3 ve shift F3 olarak  deiştirildi..
+* NVDA 2024.4 ile uyumluluk eklendi.
+
+### Sürüm 5.2.5
+
+* Eklentinin Unigram'ın en son sürümüyle uyumluluğu sağlandı.
 
 ### Sürüm 5.2.0
 

@@ -63,7 +63,7 @@ Dacă îți place cu adevărat acest add-on și ai dorința și, cel mai importa
 * ALT+C: Afișează textul mesajului într-o fereastră popup.
 * NVDA+control+U: Deschide fereastra de setări UnigramPlus
 * ALT+4: Mută focalizarea pe lista de dosare de chat.
-* control+shift+A: Atașează un fișier.
+* alt+shift+A: Atașează un fișier.
 * control+N: Începe un chat nou.
 * Nealocat: Fixează un mesaj sau un chat.
 * ALT+T: Anunță numele și starea unui chat deschis.

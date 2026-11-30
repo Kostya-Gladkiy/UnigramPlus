@@ -60,7 +60,7 @@ Y recuerde que todos los que leyeron esta línea pensaron alguien definitivament
 * ALT+C: Mostrar mensaje en una ventana emergente.
 * NVDA+control+U: Abrir la ventana de configuraciones de UnigramPlus.
 * ALT+4: Mueve el foco a la lista de carpetas de chat;
-* control+shift+A: Presiona el botón "adjuntar archivo".
+* alt+shift+A: Presiona el botón "adjuntar archivo".
 * control+N: Presiona el botón "Nuevo chat".
 * Sin asignar: Fijar/anclar un mensaje o chat.
 * ALT+5: Mueve el foco a la opción abrir el perfil.

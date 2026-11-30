@@ -1,12 +1,33 @@
-* Added the ability to select files attached to messages with horizontal arrows and open the selected file with the space bar.
-* Now links in messages will not be read in full, but only up to the question mark.
-* Now, when you close the photo or video viewer, UnigramPlus will try to set the focus on the message you were viewing.
-* The keyboard shortcut to open UnigramPlus settings has been changed. Now this function is assigned to the combination NVDA+ALT+U.
-* Code optimisation has been done, resulting in significantly improved response time when navigating the chat list and message list. This is especially noticeable on messages that contain many nested elements.
-* Many minor issues have been fixed.
-* A lot of outdated code has been removed.
-
-If you have the desire, and most importantly the opportunity, to support the developer of this add-on, you can do so using the following details:
-* PayPal: gladkiy.kostya@gmail.com.
-* Ukrainian donation system: https://unigramplus.diaka.ua/donate.
-* Card number: 5169360009004502 (Gladkiy Constantine).
+* Ensured compatibility with NVDA 2026.1.
+* Added add-on settings to control whether items such as Premium off, pinned, Premium account, verified, and online are announced in the chat list.
+* Added support for downloading and opening files directly from the file list using the Space key.
+* Fixed the script for copying messages.
+* Fixed the pronunciation of the Administrator and Owner roles.
+* Fixed fast-forwarding and rewinding of voice messages.
+* NVDA now returns focus to the original message after closing comments for a channel message.
+* NVDA no longer unnecessarily announces not selected or selected in the chat list.
+* NVDA now correctly reads Telegram Premium subscription items.
+* NVDA now announces chat names when navigating between them using Alt+Up Arrow and Alt+Down Arrow.
+* Added Bosnian language.
+* Restored compatibility with Unigram 13.3, where the add-on could not find the chat list, the messages and other elements.
+* Updates are now downloaded from the GitHub releases of UnigramPlus over a secure connection and checked before installation. Downloading an update no longer freezes NVDA.
+* Automatic reading of new messages and chat activity tracking no longer slow down NVDA.
+* Less work is done on every move through the chat list and the settings, so NVDA responds faster.
+* In Unigram 13.3 the Space key on a message is handled by Unigram, which opens or plays its media. UnigramPlus still opens album items chosen with the Left and Right Arrow keys, round video messages and calls, and Escape returns the focus to the message after the media viewer is closed.
+* Enter (reply), Backspace (edit), ALT+F, ALT+Shift+R and Control+Shift+C work again in current Unigram versions.
+* In selection mode, Enter, Space and Control+Space select or unselect the message, and "Selected" is announced before a selected message.
+* Shift+Delete deletes a message using Unigram's own delete dialog. UnigramPlus no longer reports a deleted message when nothing was deleted.
+* ALT+C and Control+C now work with polls and with voice messages converted to text, and include all the text of a message.
+* ALT+M opens the navigation menu again in Unigram 13.1 and later.
+* ALT+1 in Unigram settings moves the focus to the open settings category. Enter and Space are no longer intercepted in the settings categories, the Emoji, GIFs and Stickers tabs and the Chats and Settings bar.
+* ALT+E closes the audio player again.
+* ALT+A, ALT+V and ALT+N work again during calls in current Unigram versions.
+* The "Attach file" shortcut has moved from Control+Shift+A to ALT+Shift+A, because Unigram 13 uses Control+Shift+A to play the previous track.
+* ALT+End, ALT+I and ALT+6 work again in current Unigram versions.
+* Polls announce their answer options again, and forum topics are announced again.
+* Saved Messages topics are no longer treated as messages.
+* Album items are announced as a photo, a video or a file name again instead of "Media".
+* The call duration and "Recording canceled" are no longer announced twice.
+* Many shortcuts no longer stop working silently when Unigram rebuilds its interface.
+* Removed the ALT+7 shortcut for switching profiles, which no longer worked.
+* Updated translations.
