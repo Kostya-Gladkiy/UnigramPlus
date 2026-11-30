@@ -140,7 +140,6 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def script_answeringCall(self, gesture):
 		gesture.send()
 		desctop = api.getDesktopObject()
-		# notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "PriorityToastView"), False)
 		notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "ToastCenterScrollViewer"), False)
 		if not notification:
 			return
@@ -152,15 +151,15 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 	def script_callCancellation(self, gesture):
 		gesture.send()
 		desctop = api.getDesktopObject()
-		# notification = next((item.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "PriorityToastView"), False)
 		notification = next((item.firstChild.firstChild for item in desctop.children if item.firstChild and hasattr(item.firstChild, "UIAAutomationId") and item.firstChild.UIAAutomationId == "ToastCenterScrollViewer"), False)
-		button = None
-		if notification:
-			button = next((item.next for item in notification.children if item.UIAAutomationId == "VerbButton"), None)
+		if not notification:
+			AppModule.script_callCancellation(AppModule, gesture)
+			return
+		button = next((item.next for item in notification.children if item.UIAAutomationId == "VerbButton"), None)
 		if button:
 			button.doAction()
 			return
-		AppModule.script_callCancellation(AppModule, gesture)
+		
 
 
 class UnigramPlusSettings(SettingsPanel):
@@ -177,6 +176,11 @@ class UnigramPlusSettings(SettingsPanel):
 	}
 	listVoicingPerformanceIndicators = {
 		"all": _("Announce all progress bars"),
+		"every_3": _("Announce downloads every 3%"),
+		"every_5": _("Announce downloads every 5%"),
+		"every_10": _("Announce downloads every 10%"),
+		"every_15": _("Announce downloads every 15%"),
+		"every_20": _("Announce downloads every 20%"),
 		"none": _("Do not announce any progress bars"),
 		# "normal": _("Announce some progress bars")
 	}
