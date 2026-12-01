@@ -2,8 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-01-22 13:37+0100\n"
-"PO-Revision-Date: 2026-11-30 21:33+0200\n"
+"POT-Creation-Date: 2026-12-01 18:39+0200\n"
+"PO-Revision-Date: 2026-12-01 18:41+0200\n"
 "Last-Translator: \n"
 "Language-Team: TecWindow <AhmedBakr593@gmail.com>\n"
 "Language: ar\n"
@@ -17,809 +17,20 @@ msgstr ""
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
 
-#: appModules\cnf.py:12
-msgid "Arabic"
-msgstr "العربية"
-
-#: appModules\cnf.py:13
-msgid "Belarus"
-msgstr "بيلاروسيا"
-
-#: appModules\cnf.py:14
-msgid "Czech"
-msgstr "التشيكية"
-
-#: appModules\cnf.py:15
-msgid "English"
-msgstr "الإنجليزية"
-
-#: appModules\cnf.py:16
-msgid "French"
-msgstr "الفرنسية"
-
-#: appModules\cnf.py:17
-msgid "Finnish"
-msgstr "الفنلندية"
-
-#: appModules\cnf.py:18
-msgid "Slovak"
-msgstr "السلوفاكية"
-
-#: appModules\cnf.py:19
-msgid "Norwegian"
-msgstr "النرويجية"
-
-#: appModules\cnf.py:20
-msgid "German"
-msgstr "الألمانية"
-
-#: appModules\cnf.py:21
-msgid "Italian"
-msgstr "الإيطالية"
-
-#: appModules\cnf.py:22
-msgid "Persian"
-msgstr "الفارسية"
-
-#: appModules\cnf.py:23
-msgid "Polish"
-msgstr "البولندية"
-
-#: appModules\cnf.py:24
-msgid "Portuguese"
-msgstr "البرتغالية"
-
-#: appModules\cnf.py:25
-msgid "Russian"
-msgstr "الروسية"
-
-#: appModules\cnf.py:26
-msgid "Spanish"
-msgstr "الإسبانية"
-
-#: appModules\cnf.py:27
-msgid "Turkish"
-msgstr "التُّرْكِيَة"
-
-#: appModules\cnf.py:28
-msgid "Ukrainian"
-msgstr "الأوكرانية"
-
-#: appModules\cnf.py:29
-msgid "Croatian"
-msgstr "الكرواتية"
-
-#: appModules\cnf.py:30
-msgid "Serbian"
-msgstr "الصِرْبَّية"
-
-#: appModules\cnf.py:31
-msgid "Chinese (Traditional)"
-msgstr "الصينية التقليدية"
-
-#: appModules\cnf.py:32
-msgid "Romanian"
-msgstr "الرومانية"
-
-#: appModules\data.py:45
-msgid "Back"
-msgstr "عودة"
-
-#: appModules\data.py:46
-msgid "Menu"
-msgstr "القائمة"
-
-#: appModules\data.py:47
-msgid "Attach"
-msgstr "إِرْفَاق"
-
-#: appModules\data.py:48
-msgid "Edit"
-msgstr "تحرير"
-
-#. TRANSLATORS: Label for photo media type
-#: appModules\data.py:49 appModules\unigram.py:147
-msgid "Photo"
-msgstr "صورة"
-
-#. TRANSLATORS: Label for image media type
-#: appModules\data.py:50 appModules\unigram.py:1531
-msgid "Image"
-msgstr "صورة"
-
-#: appModules\data.py:51
-msgid "Invite link"
-msgstr "رابط دعوة"
-
-#: appModules\data.py:52
-msgid "Choose time"
-msgstr "حدد الوقت"
-
-#: appModules\data.py:53
-msgid "Title field"
-msgstr "حقل العنوان"
-
-#: appModules\data.py:57
-msgid "Go to next reaction"
-msgstr "الذهاب إلى التفاعل التالي"
-
-#: appModules\data.py:58
-msgid "Insert emojis"
-msgstr "إدراج الرموز التعبيرية"
-
-#: appModules\data.py:59
-msgid "Done"
-msgstr "تَمَّ"
-
-#: appModules\data.py:60
-msgid "Next"
-msgstr "التالي"
-
-#: appModules\data.py:61
-msgid "Merge files"
-msgstr "دمج الملفات"
-
-#: appModules\data.py:62
-msgid "Search"
-msgstr "بحث"
-
-#: appModules\data.py:63
-msgid "Delete"
-msgstr "حَذْف"
-
-#: appModules\data.py:64
-msgid "Close"
-msgstr "إغلاق"
-
-#: appModules\data.py:65 appModules\unigram.py:1225
-msgid "Muted"
-msgstr "مكتوم"
-
-#. TRANSLATORS: Label for online status in chat list
-#: appModules\data.py:92
-msgid "online"
-msgstr "متصل"
-
-#. TRANSLATORS: Status message when camera is turned on
-#: appModules\unigram.py:43 appModules\unigram.py:844
-msgid "Camera on"
-msgstr "الكاميرا مشغلة"
-
-#. TRANSLATORS: Status message when camera is turned off
-#: appModules\unigram.py:43 appModules\unigram.py:847
-msgid "Camera off"
-msgstr "الكاميرا معطلة"
-
-#. TRANSLATORS: Input help message for announcing the original message that was replied to
-#: appModules\unigram.py:62
-msgid "Announce the original message, the message that was replied to"
-msgstr "قراءة الرسالة الأصلية التي تم الرد عليها"
-
-#. TRANSLATORS: Input help message for showing message text in a popup window
-#: appModules\unigram.py:77
-msgid "Show message text in popup window"
-msgstr "إظهار نص الرسالة في نافذة منبثقة"
-
-#. TRANSLATORS: Message spoken when a message doesn't contain text
-#. TRANSLATORS: Message spoken when message doesn't contain text
-#: appModules\unigram.py:85 appModules\unigram.py:880
-msgid "This message does not contain text"
-msgstr "هذه الرسالة لا تحتوي على نص"
-
-#. TRANSLATORS: Title for popup window showing message text
-#: appModules\unigram.py:94
-msgid "message text"
-msgstr "رسالة نصية"
-
-#. TRANSLATORS: Input help message for opening comments
-#: appModules\unigram.py:98
-msgid "Open comments"
-msgstr "فتح التعليقات"
-
-#. TRANSLATORS: Message spoken when button to open comments is not found
-#: appModules\unigram.py:112
-msgid "Button to open comments not found"
-msgstr "لم يتم العثور على زر فتح التعليقات"
-
-#. TRANSLATORS: Input help message for editing a message
-#: appModules\unigram.py:116
-msgid "Edit message"
-msgstr "تعديلُ الرسالة"
-
-#. TRANSLATORS: Input help message for replying to a message
-#: appModules\unigram.py:124
-msgid "Reply to message"
-msgstr "الرَدُّ على الرسالة"
-
-#. TRANSLATORS: Label for video media type
-#. TRANSLATORS: Status message for video recording
-#: appModules\unigram.py:150 appModules\unigram.py:1041
-msgid "Video"
-msgstr "رسالة مرئية"
-
-#. TRANSLATORS: Generic label for media without specific type
-#: appModules\unigram.py:153
-msgid "Media"
-msgstr "الوسائط"
-
-#. TRANSLATORS: Input help message for announcing message time and reactions
-#: appModules\unigram.py:159
-msgid ""
-"Announces the time a message was sent or received, as well as a list of "
-"reactions. Double-clicking toggles the announcement mode for this information."
-msgstr ""
-"يُعلن عن وقت إرسال أو استلام الرسالة، بالإضافة إلى قائمة التفاعلات. النقر "
-"المزدوج يُبدّل وضع الإعلان لهذه المعلومات."
-
-#. TRANSLATORS: Message spoken when announcement of message time and reactions is enabled
-#: appModules\unigram.py:169
-msgid "Announcement of message time and reactions is enabled."
-msgstr "تم تفعيل الإعلان عن وقت الرسالة والتفاعلات عليها."
-
-#. TRANSLATORS: Message spoken when announcement of message time and reactions is disabled
-#: appModules\unigram.py:172
-msgid "Announcement of message time and reactions is disabled."
-msgstr "تم تعطيل الإعلان عن وقت الرسالة والتفاعلات عليها."
-
-#. TRANSLATORS: Input help message for changing voice message playback speed
-#: appModules\unigram.py:467
-msgid "Increase/decrease the playback speed of voice messages"
-msgstr "زيادة / تقليل سرعة تشغيل الرسائل الصوتية"
-
-#. TRANSLATORS: Message spoken when nothing is playing
-#: appModules\unigram.py:478 appModules\unigram.py:501 appModules\unigram.py:516
-#: appModules\unigram.py:2028
-msgid "Nothing is playing right now"
-msgstr "لا يُوجَد شيء يَتِمُّ تشغيله الآن"
-
-#. TRANSLATORS: Input help message for closing audio player
-#: appModules\unigram.py:487
-msgid "Close audio player"
-msgstr "إغلاق مُشَغِّل الصوتيات"
-
-#. TRANSLATORS: Message spoken when audio player is closed
-#: appModules\unigram.py:498
-msgid "The audio player has been closed"
-msgstr "تم إغلاق مُشَغِّل الصوتيات"
-
-#. TRANSLATORS: Input help message for pausing voice messages
-#: appModules\unigram.py:505
-msgid "Play/pause the voice message currently playing"
-msgstr "قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا"
-
-#. TRANSLATORS: Input help message for moving focus to chat list
-#: appModules\unigram.py:538
-msgid "Move focus to chat list"
-msgstr "نقل التركيز إلى قائمة الدردشات"
-
-#. TRANSLATORS: Message spoken when chat list is not found
-#: appModules\unigram.py:557
-msgid "Chat list not found"
-msgstr "قائمة الدردشات غير موجودة"
-
-#. TRANSLATORS: Message spoken when chat list is empty
-#: appModules\unigram.py:567
-msgid "Chat list is empty"
-msgstr "قائمة الدردشات فارغة"
-
-#. TRANSLATORS: Input help message for moving focus to last message
-#: appModules\unigram.py:571
-msgid "Move focus to the last message in an open chat"
-msgstr "نقل التركيز إلى الرسالة الأخيرة في الدردشة"
-
-#. TRANSLATORS: Message spoken when chat is empty
-#: appModules\unigram.py:587 appModules\unigram.py:725
-#: appModules\unigram.py:1306 appModules\unigram.py:1320
-msgid "This chat is empty"
-msgstr "هذه الدردشة فارغة"
-
-#. TRANSLATORS: Message spoken when no open chat is found
-#: appModules\unigram.py:602 appModules\unigram.py:709 appModules\unigram.py:722
-#: appModules\unigram.py:1004 appModules\unigram.py:1301
-msgid "No open chat"
-msgstr "لا توجد محادثة مفتوحة"
-
-#. TRANSLATORS: Input help message for moving focus to chat folders list
-#: appModules\unigram.py:606
-msgid "Move focus to list of chat folders"
-msgstr "الإنتقال إلى مجلد قائمة المحادثات"
-
-#. TRANSLATORS: Message spoken when chat folder list is not found
-#: appModules\unigram.py:616 appModules\unigram.py:626 appModules\unigram.py:629
-msgid "Chat folder list not found"
-msgstr "مجلد قائمة المحادثات غير موجود"
-
-#. TRANSLATORS: Input help message for moving focus to threads list
-#: appModules\unigram.py:639
-msgid "Move focus to the list of group threads"
-msgstr "نقل التركيز إلى قائمة مواضيع المجموعة"
-
-#. TRANSLATORS: Message spoken when no list with threads is found
-#: appModules\unigram.py:647
-msgid "No list with threads was found"
-msgstr "لم يتم العثور على قائمة المواضيع"
-
-#. TRANSLATORS: Input help message for moving focus to open profile
-#: appModules\unigram.py:669
-msgid "Move focus to open profile"
-msgstr "نقل التركيز لفتح الملف الشخصي"
-
-#. TRANSLATORS: Message spoken when there is no open profile
-#: appModules\unigram.py:677
-msgid "There is no open profile"
-msgstr "لا يوجد ملف تعريف مفتوح"
-
-#. TRANSLATORS: Input help message for announcing profile name and status
-#: appModules\unigram.py:681
-msgid "Announce the name and status of an open chat"
-msgstr "الإعلان عن اسم وحالة الدردشة المفتوحة حاليًّا"
-
-#. TRANSLATORS: Message spoken when chat activity tracking is enabled
-#: appModules\unigram.py:688
-msgid "Chat activity tracking is enabled"
-msgstr "تم تفعيل تتبع نشاط الدردشة"
-
-#. TRANSLATORS: Message spoken when chat activity tracking is disabled
-#: appModules\unigram.py:691
-msgid "Chat activity tracking is disabled"
-msgstr "تم تعطيل تتبع نشاط الدردشة"
-
-#. TRANSLATORS: Input help message for moving focus to unread messages label
-#: appModules\unigram.py:713
-msgid "Move focus to 'unread messages' label"
-msgstr "نقل التركيز إلى تصنيف \"الرسائل غير المقروءة\""
-
-#. TRANSLATORS: Message spoken when there are no unread messages in chat
-#: appModules\unigram.py:736
-msgid "There are no unread messages in this chat"
-msgstr "لا توجد رسائل غير مقروءة في هذه الدردشة"
-
-#. TRANSLATORS: Input help message for making calls
-#: appModules\unigram.py:740
-msgid "Call if it's a contact, or enter a voice chat if it's a group"
-msgstr ""
-"الاتصال إذا كانت جهة اتصال، أو الدخول إلى الدردشة الصوتية إذا كانت مجموعة"
-
-#. TRANSLATORS: Message spoken when call is unavailable
-#: appModules\unigram.py:749
-msgid "Call unavailable"
-msgstr "Call unavailable"
-
-#. TRANSLATORS: Input help message for making video calls
-#: appModules\unigram.py:753
-msgid "Press the video call button"
-msgstr "الضغط على زر مكالمة مرئية"
-
-#. TRANSLATORS: Message spoken when video call is not available
-#: appModules\unigram.py:761
-msgid "Video call not available"
-msgstr "Video call unavailable"
-
-#. TRANSLATORS: Input help message for opening instant view
-#: appModules\unigram.py:765
-msgid "Press \"Instant view\" button, if it is included in the current message"
-msgstr "الضغط على زر \"استعراض فوري\" إذا كان موجودًا في الرسالة الحالية"
-
-#. TRANSLATORS: Message spoken when button is not found
-#: appModules\unigram.py:780 appModules\unigram.py:921 appModules\unigram.py:958
-#: appModules\unigram.py:970 appModules\unigram.py:2125
-#: appModules\unigram.py:2173 appModules\unigram.py:2187
-#: appModules\unigram.py:2203 appModules\unigram.py:2219
-msgid "Button not found"
-msgstr "لم يتم العثور على الزر"
-
-#. TRANSLATORS: Input help message for muting/unmuting microphone
-#: appModules\unigram.py:793
-msgid "Press \"Mute/unmute microphone\" button"
-msgstr "الضغط على زر \"كتم / إلغاء كتم المايكروفون\""
-
-#. TRANSLATORS: Input help message for enabling/disabling camera
-#: appModules\unigram.py:822
-msgid "Press \"Enable/disable camera\" button"
-msgstr "اضغط على زر \"تفعيل / تعطيل الكاميرا\""
-
-#. TRANSLATORS: Input help message for copying messages or links
-#: appModules\unigram.py:858
-msgid ""
-"Copy the message if it contains text. If the focus is on a link, the link "
-"will be copied"
-msgstr ""
-"نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط"
-
-#. TRANSLATORS: Message spoken when link is copied
-#: appModules\unigram.py:869
-msgid "Link copied"
-msgstr "تم نَسْخُ الرابط"
-
-#. TRANSLATORS: Message spoken when message is copied
-#: appModules\unigram.py:894
-msgid "Message copied"
-msgstr "تم نَسْخُ الرسالة"
-
-#. TRANSLATORS: Input help message for copying messages with formatting
-#: appModules\unigram.py:903
-msgid "Copy messages with formatting preserved"
-msgstr "نسخ الرسائل مع الحفاظ على التنسيق"
-
-#. TRANSLATORS: Input help message for opening more options
-#: appModules\unigram.py:912
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
-msgstr ""
-"اضغط على زر \"المزيد من الخيارات\" في نافذة الدردشة المفتوحة أو الدردشة "
-"الصوتية أو المكالمة"
-
-#. TRANSLATORS: Input help message for moving focus to message input field
-#: appModules\unigram.py:925
-msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
-msgstr ""
-"نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا "
-"الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا"
-
-#. TRANSLATORS: Message spoken when message input field is not found
-#: appModules\unigram.py:946
-msgid "Message input field not found"
-msgstr "حقل إدخال الرسالة غير موجود"
-
-#. TRANSLATORS: Input help message for attaching files
-#: appModules\unigram.py:950
-msgid "Press \"Attach file\" button"
-msgstr "الضغط على زر \"إرفاق ملف\""
-
-#. TRANSLATORS: Input help message for starting new conversation
-#: appModules\unigram.py:962
-msgid "Press \"New conversation\" button"
-msgstr "الضغط على زر \"محادثة جديدة\""
-
-#. TRANSLATORS: Input help message for opening navigation menu
-#: appModules\unigram.py:974
-msgid "Open navigation menu"
-msgstr "فتح قائمة التنقل"
-
-#. TRANSLATORS: Message spoken when navigation menu is not available
-#: appModules\unigram.py:984
-msgid "Navigation menu not available"
-msgstr "قائمة التنقل غير موجودة"
-
-#. TRANSLATORS: Input help message for opening current chat profile
-#: appModules\unigram.py:988
-msgid "Open current chat profile"
-msgstr "فتح ملف تعريف الدردشة الحالية"
-
-#. TRANSLATORS: Message spoken when voice message recording is not available
-#: appModules\unigram.py:1023
-msgid ""
-"Recording a voice message will not be available until the edit field is empty"
-msgstr ""
-"في حال كان مربع كتابة الرسالة يحتوي على محتوى, فإن زر تسجيل رسالة سيكون معطلا"
-
-#. TRANSLATORS: Message spoken when voice message recording is sent
-#: appModules\unigram.py:1032
-msgid "Record sent"
-msgstr "تم إرسال التسجيل"
-
-#. TRANSLATORS: Status message for audio recording
-#: appModules\unigram.py:1044
-msgid "Audio"
-msgstr "رسالة صوتية"
-
-#. TRANSLATORS: Message spoken when voice recording notifications are set to text
-#: appModules\unigram.py:1060
-msgid "Voice recording notifications set to text"
-msgstr "تم ضبط إشعارات تسجيل الرسائل الصوتية على نص"
-
-#. TRANSLATORS: Message spoken when voice recording notifications are set to sounds
-#: appModules\unigram.py:1064
-msgid "Voice recording notifications set to sounds"
-msgstr "تم ضبط إشعارات تسجيل الرسائل الصوتية على صوت"
-
-#. TRANSLATORS: Message spoken when voice message recording has standard behavior
-#: appModules\unigram.py:1068
-msgid "Recording voice messages has standard behavior"
-msgstr "تم ضبط تسجيل الرسائل الصوتية على سلوك قياسي"
-
-#. TRANSLATORS: Message spoken when reply is canceled
-#: appModules\unigram.py:1080
-msgid "Reply canceled"
-msgstr "إلغاء الرد على الرسالة"
-
-#. TRANSLATORS: Message spoken when edit is canceled
-#: appModules\unigram.py:1083
-msgid "Edit canceled"
-msgstr "إلغاء التعديل"
-
-#. TRANSLATORS: Message spoken when recording is canceled
-#: appModules\unigram.py:1088
-msgid "Recording canceled"
-msgstr "تم إلغاء التسجيل"
-
-#. TRANSLATORS: Label for answer options in surveys
-#: appModules\unigram.py:1113
-msgid "Answer options"
-msgstr "خيارات الإجابة"
-
-#. TRANSLATORS: Label for sender when message is sent by user
-#: appModules\unigram.py:1145
-msgid "You"
-msgstr "أنت"
-
-#. TRANSLATORS: Label for selected message
-#: appModules\unigram.py:1180
-msgid "Selected"
-msgstr "مُحَدَّد"
-
-#: appModules\unigram.py:1209 GlobalPlugins\UnigramPlus\__init__.py:234
-msgid "Premium account"
-msgstr "حساب برينيوم"
-
-#: appModules\unigram.py:1217 GlobalPlugins\UnigramPlus\__init__.py:235
-msgid "Verified account"
-msgstr "حساب تم التحقق منه"
-
-#: appModules\unigram.py:1245 appModules\unigram.py:1254
-#: appModules\unigram.py:1256 appModules\unigram.py:1259
-msgid "Pinned"
-msgstr "مثبت"
-
-#. TRANSLATORS: Input help message for toggling progress bar announcements
-#: appModules\unigram.py:1281
-msgid "Toggle progress bar announcements"
-msgstr "تبديل إعلانات شريط التقدم"
-
-#. TRANSLATORS: Message spoken when all progress bars are announced
-#: appModules\unigram.py:1288 GlobalPlugins\UnigramPlus\__init__.py:199
-msgid "Announce all progress bars"
-msgstr "الإعلان عن جميع أشرطة التقدم"
-
-#. TRANSLATORS: Message spoken when no progress bars are announced
-#: appModules\unigram.py:1292 GlobalPlugins\UnigramPlus\__init__.py:200
-msgid "Do not announce any progress bars"
-msgstr "لا تُعلن عن أي أشرطة تقدم"
-
-#. TRANSLATORS: Button label for repeat in scheduled messages dialog
-#: appModules\unigram.py:1442
-msgid "Repeat"
-msgstr "تكرار"
-
-#. TRANSLATORS: Label for editing mode in message input field
-#: appModules\unigram.py:1544
-msgid "Editing"
-msgstr "جارٍ التعديل"
-
-#. TRANSLATORS: Label for reply mode in message input field
-#: appModules\unigram.py:1547
-msgid "Reply"
-msgstr "رد"
-
-#. TRANSLATORS: Label for duration of media file
-#: appModules\unigram.py:1558
-msgid "Duration"
-msgstr "المدة"
-
-#. TRANSLATORS: Label for size of media file
-#: appModules\unigram.py:1561
-msgid "Size"
-msgstr "الحجم"
-
-#. TRANSLATORS: Button label for enabling video
-#: appModules\unigram.py:1575
-msgid "Enable video"
-msgstr "تمكين الفيديو"
-
-#. TRANSLATORS: Button label for disabling video
-#: appModules\unigram.py:1578
-msgid "Disable video"
-msgstr "تعطيل الفيديو"
-
-#. TRANSLATORS: Input help message for deleting messages or chats
-#: appModules\unigram.py:1741
-msgid "Delete a message or chat"
-msgstr "حذف الرسالة أو الدردشة"
-
-#. TRANSLATORS: Input help message for deleting messages from both sides
-#: appModules\unigram.py:1749
-msgid "Delete message or chat from both sides"
-msgstr "حذف الرسالة أو الدردشة على كلا الجانبين"
-
-#. TRANSLATORS: Input help message for switching to selection mode
-#: appModules\unigram.py:1757
-msgid "Switch to selection mode"
-msgstr "التبديل إلى وضع التحديد"
-
-#. TRANSLATORS: Input help message for forwarding messages
-#: appModules\unigram.py:1765
-msgid "Forward message"
-msgstr "تحويل الرسالة"
-
-#. TRANSLATORS: Input help message for marking chats as read
-#: appModules\unigram.py:1773
-msgid "Mark a chat as read"
-msgstr "تعليم الدردشة كمقروءة"
-
-#. TRANSLATORS: Input help message for saving files
-#: appModules\unigram.py:1781
-msgid "Saves file"
-msgstr "الملفات المحفوظة"
-
-#. TRANSLATORS: Input help message for pinning messages or chats
-#: appModules\unigram.py:1886
-msgid "Pin a message or chat"
-msgstr "تثبيت رسالة أو دردشة"
-
-#. TRANSLATORS: Message spoken when message is deleted on both sides
-#: appModules\unigram.py:1927
-msgid "Message deleted on both sides"
-msgstr "تم حذف الرسالة من كلا الجانبين"
-
-#. TRANSLATORS: Message spoken when message is deleted
-#: appModules\unigram.py:1930
-msgid "Message deleted"
-msgstr "تم حذف الرسالة"
-
-#. TRANSLATORS: Message spoken when user leaves a group
-#: appModules\unigram.py:1935
-msgid "You left the group"
-msgstr "لقد غادرت المجموعة"
-
-#. TRANSLATORS: Message spoken when user leaves a channel
-#: appModules\unigram.py:1938
-msgid "You left the channel"
-msgstr "لقد غادرت القناة"
-
-#. TRANSLATORS: Message spoken when bot is removed and blocked
-#: appModules\unigram.py:1941
-msgid "Bot removed and blocked"
-msgstr "تمت إزالة البُوت وحظره"
-
-#. TRANSLATORS: Message spoken when bot is removed
-#: appModules\unigram.py:1944
-msgid "Bot removed"
-msgstr "تمت إزالة البُوت"
-
-#. TRANSLATORS: Message spoken when chat is deleted on both sides
-#: appModules\unigram.py:1947
-msgid "Chat deleted on both sides"
-msgstr "تم حذف الدردشة من كلا الجانبين"
-
-#. TRANSLATORS: Message spoken when chat is deleted
-#: appModules\unigram.py:1950
-msgid "Chat deleted"
-msgstr "تم حذف الدردشة"
-
-#. TRANSLATORS: Input help message for copying broadcast data
-#: appModules\unigram.py:1984
-msgid "Copy data for broadcasting to the clipboard"
-msgstr "نَسْخُ بيانات إجراء البث إلى الحافظة"
-
-#. TRANSLATORS: Message spoken when broadcast window is not found
-#: appModules\unigram.py:1991 appModules\unigram.py:1996
-msgid "Broadcast window not found"
-msgstr "لم يتم العثور على نافذة البث"
-
-#. TRANSLATORS: Message template for copying URL and key to clipboard
-#: appModules\unigram.py:2003
-msgid "%url and %key copied to clipboard"
-msgstr "تم نسخ %url و %key إلى الحافظة"
-
-#. TRANSLATORS: Input help message for fast forwarding voice messages
-#: appModules\unigram.py:2042
-msgid "Fast forward a voice message"
-msgstr "تقديم الرسالة الصوتية"
-
-#. TRANSLATORS: Input help message for rewinding voice messages
-#: appModules\unigram.py:2050
-msgid "Rewind voice message"
-msgstr "إرجاع الرسائل الصوتية"
-
-#. TRANSLATORS: Input help message for rewinding voice messages
-#: appModules\unigram.py:2058
-msgid "Rewinds voice message"
-msgstr "إرجاع الرسالة الصوتية إلى الخلف"
-
-#. TRANSLATORS: Input help message for fast forwarding voice messages
-#: appModules\unigram.py:2066
-msgid "Fast forwards voice message"
-msgstr "التقديم السريع للرسالة الصوتية"
-
-#. TRANSLATORS: Label for correct answer in surveys
-#: appModules\unigram.py:2079 appModules\unigram.py:2080
-msgid "Right answer"
-msgstr "الإجابة الصحيحة"
-
-#. TRANSLATORS: Input help message for converting voice messages to text
-#: appModules\unigram.py:2103
-msgid "Convert voice message to text"
-msgstr "تحويل الرسالة الصوتية إلى نص"
-
-#. TRANSLATORS: Message spoken when voice message is already converted to text
-#: appModules\unigram.py:2113
-msgid "This voice message is already converted to text"
-msgstr "هذه الرسالة تم تحويلها إلى نص بالفعل"
-
-#. TRANSLATORS: Message spoken when voice message conversion is in process
-#: appModules\unigram.py:2116
-msgid "Converting this voice message is already in process"
-msgstr "جارٍ تحويل هذه الرسالة الصوتية بالفعل"
-
-#. TRANSLATORS: Input help message for toggling automatic message reading
-#: appModules\unigram.py:2130
-msgid "Enable automatic reading of new messages in the current chat"
-msgstr "تمكين القراءة التلقائية للرسائل الجديدة في الدردشة الحالية"
-
-#. TRANSLATORS: Message spoken when automatic reading of messages is enabled
-#: appModules\unigram.py:2136
-msgid "Automatic reading of messages is enabled"
-msgstr "تم تمكين القراءة التلقائية للرسائل"
-
-#. TRANSLATORS: Message spoken when automatic reading of new messages is disabled
-#: appModules\unigram.py:2139
-msgid "Automatic reading of new messages is disabled"
-msgstr "تم تعطيل القراءة التلقائية للرسائل"
-
-#. TRANSLATORS: Input help message for showing help with shortcuts
-#: appModules\unigram.py:2143
-msgid "Show a list of all UnigramPlus shortcuts"
-msgstr "عرض قائمة بجميع اختصارات UnigramPlus"
-
-#. TRANSLATORS: Title for shortcuts list window
-#: appModules\unigram.py:2160
-msgid "List of shortcuts"
-msgstr "قائمة الاختصارات"
-
-#. TRANSLATORS: Input help message for going to the end of chat
-#: appModules\unigram.py:2165
-msgid "Go to the end"
-msgstr "الذهاب إلى التفاعل التالي"
-
-#. TRANSLATORS: Input help message for going to search results list
-#: appModules\unigram.py:2177
-msgid "Go to the list with search results"
-msgstr "الانتقال إلى القائمة التي تحتوي على نتائج البحث"
-
-#. TRANSLATORS: Input help message for going to next search result
-#: appModules\unigram.py:2191
-msgid "Go to the next search result"
-msgstr "الانتقال إلى نتيجة البحث التالية"
-
-#. TRANSLATORS: Message spoken when there is no next search result
-#: appModules\unigram.py:2200
-msgid "No next search result"
-msgstr "لا توجد نتيجة بحث تالية"
-
-#. TRANSLATORS: Input help message for going to previous search result
-#: appModules\unigram.py:2207
-msgid "Go to the previous search result"
-msgstr "الانتقال إلى نتيجة البحث السابقة"
-
-#. TRANSLATORS: Message spoken when there is no previous search result
-#: appModules\unigram.py:2216
-msgid "No previous search result"
-msgstr "انتقل إلى نتيجة البحث السابقة"
-
-#. TRANSLATORS: Input help message for navigating to next chat
-#: appModules\unigram.py:2223
-msgid "Navigate to next chat in the list"
-msgstr "الانتقال إلى المحادثة التالية في القائمة"
-
-#. TRANSLATORS: Input help message for navigating to previous chat
-#: appModules\unigram.py:2248
-msgid "Navigate to previous chat in the list"
-msgstr "الانتقال إلى المحادثة السابقة في القائمة"
-
-#: GlobalPlugins\UnigramPlus\__init__.py:29
+#. TRANSLATORS: Title for dialog when no updates are available
+#: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
 msgstr "لا توجد أية تحديثات متوفرة"
 
 #. TRANSLATORS: Title for update dialog
-#: GlobalPlugins\UnigramPlus\__init__.py:30
-#: GlobalPlugins\UnigramPlus\__init__.py:57
+#: GlobalPlugins/UnigramPlus/__init__.py:50
+#: GlobalPlugins/UnigramPlus/__init__.py:109
+#: GlobalPlugins/UnigramPlus/__init__.py:192
 msgid "UnigramPlus update"
 msgstr "تحديث UnigramPlus"
 
 #. TRANSLATORS: Text in update dialog asking if user wants to update
-#: GlobalPlugins\UnigramPlus\__init__.py:59
+#: GlobalPlugins/UnigramPlus/__init__.py:111
 msgid ""
 "A new version of the add-on is available. Do you want to update UnigramPlus "
 "to version %version?"
@@ -827,43 +38,52 @@ msgstr ""
 "يتوفّرُ إصدار جديد من الإضافة. هل تريد تحديث إضافة UnigramPlus إلى الإصدار "
 "%version؟"
 
-#. TRANSLATORS: Button label for confirming update
-#: GlobalPlugins\UnigramPlus\__init__.py:70
-msgid "Yes, update"
-msgstr "نعم، تحديث"
-
-#. TRANSLATORS: Button label for declining update
-#: GlobalPlugins\UnigramPlus\__init__.py:72
-msgid "No, not now"
-msgstr "لا، ليس الآن"
-
-#. TRANSLATORS: Download progress message
-#: GlobalPlugins\UnigramPlus\__init__.py:88
-msgid "Download in progress"
-msgstr "التنزيل قيد التقدم"
-
 #. TRANSLATORS: Label for changes section in update dialog
-#: GlobalPlugins\UnigramPlus\__init__.py:116
+#: GlobalPlugins/UnigramPlus/__init__.py:114
 msgid "Changes in this version:"
 msgstr "التغييرات في هذا الإصدار:"
 
 #. TRANSLATORS: Message when no update information is available
-#: GlobalPlugins\UnigramPlus\__init__.py:119
+#: GlobalPlugins/UnigramPlus/__init__.py:117
 msgid "No update information"
 msgstr "لا توجد معلومات حول التحديث"
 
+#. TRANSLATORS: Button label for confirming update
+#: GlobalPlugins/UnigramPlus/__init__.py:128
+msgid "Yes, update"
+msgstr "نعم، تحديث"
+
+#. TRANSLATORS: Button label for declining update
+#: GlobalPlugins/UnigramPlus/__init__.py:130
+msgid "No, not now"
+msgstr "لا، ليس الآن"
+
+#. TRANSLATORS: Download progress message
+#: GlobalPlugins/UnigramPlus/__init__.py:145
+msgid "Download in progress"
+msgstr "التنزيل قيد التقدم"
+
+#. TRANSLATORS: Message when the new version of the add-on requires a newer NVDA
+#: GlobalPlugins/UnigramPlus/__init__.py:191
+msgid ""
+"The new version of UnigramPlus is not compatible with this version of NVDA. "
+"Please update NVDA first."
+msgstr ""
+"الإصدار الجديد من UnigramPlus غير متوافق مع هذا الإصدار من NVDA. يُرجى تحديث "
+"NVDA أولًا."
+
 #. TRANSLATORS: Input help message for opening settings window
-#: GlobalPlugins\UnigramPlus\__init__.py:146
+#: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
 msgstr "فتح نافذة إعدادات UnigramPlus"
 
 #. TRANSLATORS: Input help message for accepting calls
-#: GlobalPlugins\UnigramPlus\__init__.py:155
+#: GlobalPlugins/UnigramPlus/__init__.py:232
 msgid "Accept call"
 msgstr "قبول المكالمة"
 
 #. TRANSLATORS: Input help message for declining/ending calls
-#: GlobalPlugins\UnigramPlus\__init__.py:170
+#: GlobalPlugins/UnigramPlus/__init__.py:247
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
@@ -871,100 +91,118 @@ msgstr ""
 "اضغط على زر \"رفض المكالمة\" إذا كانت هناك مكالمة واردة أو زر \"إنهاء "
 "المكالمة\" إذا كانت هناك مكالمة جارية أو اترك الدردشة الصوتية إذا كانت نشطة."
 
-#: GlobalPlugins\UnigramPlus\__init__.py:189
+#: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
 msgstr "قبل اسم الدردشة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:190
+#: GlobalPlugins/UnigramPlus/__init__.py:270
 msgid "After chat name"
 msgstr "بعد اسم الدردشة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:191
+#: GlobalPlugins/UnigramPlus/__init__.py:271
 msgid "Do not speak chat type"
 msgstr "لم يتم نُطْقِ  نوع الدردشة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:194
+#: GlobalPlugins/UnigramPlus/__init__.py:274
 msgid "Revert to standard voice message recording behavior"
 msgstr "العودة إلى الوضع الافتراضي لتسجيل الرسائل الصوتية"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:195
+#: GlobalPlugins/UnigramPlus/__init__.py:275
 msgid "Text notification"
 msgstr "تنبيه نصي"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:196
+#: GlobalPlugins/UnigramPlus/__init__.py:276
 msgid "sound notification"
 msgstr "تنبيه صوتي"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:203
+#. TRANSLATORS: Message spoken when all progress bars are announced
+#: GlobalPlugins/UnigramPlus/__init__.py:279 appModules/unigram.py:2080
+msgid "Announce all progress bars"
+msgstr "الإعلان عن جميع أشرطة التقدم"
+
+#. TRANSLATORS: Message spoken when no progress bars are announced
+#: GlobalPlugins/UnigramPlus/__init__.py:280 appModules/unigram.py:2084
+msgid "Do not announce any progress bars"
+msgstr "لا تُعلن عن أي أشرطة تقدم"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:283
 msgid "Do not say at all"
 msgstr "عدم النُطْقِ مُطلقًا"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:204
+#: GlobalPlugins/UnigramPlus/__init__.py:284
 msgid "Only in sent messages"
 msgstr "فقط في الرسائل المرسلة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:205
+#: GlobalPlugins/UnigramPlus/__init__.py:285
 msgid "Only in received messages"
 msgstr "فقط في الرسائل المستلمة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:206
+#: GlobalPlugins/UnigramPlus/__init__.py:286
 msgid "In all messages"
 msgstr "في جميع الرسائل"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:209
+#: GlobalPlugins/UnigramPlus/__init__.py:289
 msgid "Do nothing"
 msgstr "لا تفعل شيئا"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:210
+#: GlobalPlugins/UnigramPlus/__init__.py:290
 msgid "Activate editing of last sent message"
 msgstr "تنشيط تحرير آخر رسالة مرسلة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:211
+#: GlobalPlugins/UnigramPlus/__init__.py:291
 msgid "Move focus to the last message in a chat"
 msgstr "نقل التركيز إلى الرسالة الأخيرة في الدردشة"
 
 #. TRANSLATORS: Label for language selection combo box in settings
-#: GlobalPlugins\UnigramPlus\__init__.py:217
+#: GlobalPlugins/UnigramPlus/__init__.py:297
 msgid "Interface language in Unigram:"
 msgstr "لغة واجهة Unigram:"
 
 #. TRANSLATORS: Label for chat type announcement combo box in settings
-#: GlobalPlugins\UnigramPlus\__init__.py:220
+#: GlobalPlugins/UnigramPlus/__init__.py:300
 msgid "Speak the type of chat in the chat list:"
 msgstr "نُطْقِ نوع الدردشة في قائمة الدردشات:"
 
 #. TRANSLATORS: Label for the list of chat list announcements in settings
-#: GlobalPlugins\UnigramPlus\__init__.py:224
+#: GlobalPlugins/UnigramPlus/__init__.py:304
 msgid "Announce on chat list:"
 msgstr "الإعلان عن العناصر التالية في قائمة المحادثات:"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:232
+#: GlobalPlugins/UnigramPlus/__init__.py:312
 msgid "Muted chat"
 msgstr "المحادثات المكتومة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:233
+#: GlobalPlugins/UnigramPlus/__init__.py:313
 msgid "Pinned chat"
 msgstr "المحادثات المثبتة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:236
+#: GlobalPlugins/UnigramPlus/__init__.py:314 appModules/unigram.py:2010
+msgid "Premium account"
+msgstr "حساب برينيوم"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:315 appModules/unigram.py:2018
+msgid "Verified account"
+msgstr "حساب تم التحقق منه"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:316
 msgid "Online status"
 msgstr "حالة الإتصال"
 
 #. TRANSLATORS: Label for message sender announcement combo box in settings
-#: GlobalPlugins\UnigramPlus\__init__.py:249
+#: GlobalPlugins/UnigramPlus/__init__.py:329
 msgid "Say the sender's name in:"
 msgstr "نُطْقِ اسم المرسل في:"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:253
+#: GlobalPlugins/UnigramPlus/__init__.py:333
 msgid "Action when pressing the up arrow in the message edit field"
 msgstr "الإجراء عند الضغط على السهم لأعلى في حقل تحرير الرسالة"
 
 #. TRANSLATORS: Checkbox for announcing "Not seen" before message content
-#: GlobalPlugins\UnigramPlus\__init__.py:256
+#: GlobalPlugins/UnigramPlus/__init__.py:336
 msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "نطق \"لم تتم رؤيتها\" قبل قراءة محتويات الرسالة"
 
-#: GlobalPlugins\UnigramPlus\__init__.py:260
+#: GlobalPlugins/UnigramPlus/__init__.py:340
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
@@ -973,47 +211,47 @@ msgstr ""
 "المجتمع"
 
 #. TRANSLATORS: Checkbox for announcing folder names when switching
-#: GlobalPlugins\UnigramPlus\__init__.py:264
+#: GlobalPlugins/UnigramPlus/__init__.py:344
 msgid "Speak folder names when switching between them"
 msgstr "نطق أسماء المجلدات عند التبديل بينها"
 
 #. TRANSLATORS: Checkbox for sound notification when deleting
-#: GlobalPlugins\UnigramPlus\__init__.py:267
+#: GlobalPlugins/UnigramPlus/__init__.py:347
 msgid "Notify about deleting a message and chat with a sound"
 msgstr "تنبيهات حول حذف رسالة أو الدردشة بالصوت"
 
 #. TRANSLATORS: Checkbox for confirmation dialog when deleting
-#: GlobalPlugins\UnigramPlus\__init__.py:270
+#: GlobalPlugins/UnigramPlus/__init__.py:350
 msgid "Display confirmation dialog when deleting messages and chats"
 msgstr "عرض مربع حوار تأكيد عند حذف الرسائل والمحادثات"
 
 #. TRANSLATORS: Label for voice message recording notification combo box
-#: GlobalPlugins\UnigramPlus\__init__.py:273
+#: GlobalPlugins/UnigramPlus/__init__.py:353
 msgid "Set voice message recording notification method as:"
 msgstr "طريقة إشعار تسجيل الرسائل الصوتية:"
 
 #. TRANSLATORS: Label for progress bar announcement combo box
-#: GlobalPlugins\UnigramPlus\__init__.py:276
+#: GlobalPlugins/UnigramPlus/__init__.py:356
 msgid "Select the progress bar notification level:"
 msgstr "تحديد مستوى إعلام أشرطة التقدم:"
 
 #. TRANSLATORS: Checkbox for reading URL descriptions
-#: GlobalPlugins\UnigramPlus\__init__.py:279
+#: GlobalPlugins/UnigramPlus/__init__.py:359
 msgid "Read description of URLs attached to messages"
 msgstr "قِرَاءة وصف عناوين URL المرفقة بالرسائل"
 
 #. TRANSLATORS: Checkbox for reading full YouTube descriptions
-#: GlobalPlugins\UnigramPlus\__init__.py:282
+#: GlobalPlugins/UnigramPlus/__init__.py:362
 msgid "Read full video description in YouTube URLs"
 msgstr "قِرَاءة الوصف الكامل لمقاطع الفيديو في روابط YouTube"
 
 #. TRANSLATORS: Checkbox for announcing message reactions
-#: GlobalPlugins\UnigramPlus\__init__.py:285
+#: GlobalPlugins/UnigramPlus/__init__.py:365
 msgid "Announce if the message contains a reaction"
 msgstr "الإعلان عما إذا كانت الرسالة تحتوي على رد فعل"
 
 #. TRANSLATORS: Checkbox for fixing toggle button issues
-#: GlobalPlugins\UnigramPlus\__init__.py:289
+#: GlobalPlugins/UnigramPlus/__init__.py:369
 msgid ""
 "Check this box if the voice message recording function or the voice message "
 "playback speed change function does not work properly"
@@ -1021,20 +259,813 @@ msgstr ""
 "حدد هذا المربع إذا كانت وظيفة تسجيل الرسائل الصوتية أو وظيفة تغيير سرعة تشغيل "
 "الرسائل الصوتية لا تعمل بشكل صحيح"
 
+#. TRANSLATORS: Checkbox for playing a sound while the other side is typing in the open chat
+#: GlobalPlugins/UnigramPlus/__init__.py:372
+msgid "Play a sound while the other side is typing in the open chat"
+msgstr "تشغيل صوت أثناء كتابة الطرف الآخر في المحادثة المفتوحة"
+
 #. TRANSLATORS: Checkbox for automatic update checking
-#: GlobalPlugins\UnigramPlus\__init__.py:292
+#: GlobalPlugins/UnigramPlus/__init__.py:375
 msgid "Check for UnigramPlus updates on NVDA startup"
 msgstr "التحقق من وجود تحديثات لإضافة  UnigramPlus  عند بدء تشغيل  NVDA"
 
 #. TRANSLATORS: Button to manually check for updates
-#: GlobalPlugins\UnigramPlus\__init__.py:295
+#: GlobalPlugins/UnigramPlus/__init__.py:378
 msgid "Check for &updates"
 msgstr "التحقق من وجود &تحديثات"
 
-#, fuzzy
-#~| msgid "No next search result"
-#~ msgid "No search results"
-#~ msgstr "لا توجد نتيجة بحث تالية"
+#: appModules/cnf.py:12
+msgid "Arabic"
+msgstr "العربية"
+
+#: appModules/cnf.py:13
+msgid "Belarus"
+msgstr "بيلاروسيا"
+
+#: appModules/cnf.py:14
+msgid "Czech"
+msgstr "التشيكية"
+
+#: appModules/cnf.py:15
+msgid "English"
+msgstr "الإنجليزية"
+
+#: appModules/cnf.py:16
+msgid "French"
+msgstr "الفرنسية"
+
+#: appModules/cnf.py:17
+msgid "Finnish"
+msgstr "الفنلندية"
+
+#: appModules/cnf.py:18
+msgid "Slovak"
+msgstr "السلوفاكية"
+
+#: appModules/cnf.py:19
+msgid "Norwegian"
+msgstr "النرويجية"
+
+#: appModules/cnf.py:20
+msgid "German"
+msgstr "الألمانية"
+
+#: appModules/cnf.py:21
+msgid "Italian"
+msgstr "الإيطالية"
+
+#: appModules/cnf.py:22
+msgid "Persian"
+msgstr "الفارسية"
+
+#: appModules/cnf.py:23
+msgid "Polish"
+msgstr "البولندية"
+
+#: appModules/cnf.py:24
+msgid "Portuguese"
+msgstr "البرتغالية"
+
+#: appModules/cnf.py:25
+msgid "Russian"
+msgstr "الروسية"
+
+#: appModules/cnf.py:26
+msgid "Spanish"
+msgstr "الإسبانية"
+
+#: appModules/cnf.py:27
+msgid "Turkish"
+msgstr "التُّرْكِيَة"
+
+#: appModules/cnf.py:28
+msgid "Ukrainian"
+msgstr "الأوكرانية"
+
+#: appModules/cnf.py:29
+msgid "Croatian"
+msgstr "الكرواتية"
+
+#: appModules/cnf.py:30
+msgid "Serbian"
+msgstr "الصِرْبَّية"
+
+#: appModules/cnf.py:31
+msgid "Chinese (Traditional)"
+msgstr "الصينية التقليدية"
+
+#: appModules/cnf.py:32
+msgid "Romanian"
+msgstr "الرومانية"
+
+#: appModules/data.py:51
+msgid "Back"
+msgstr "عودة"
+
+#: appModules/data.py:52
+msgid "Menu"
+msgstr "القائمة"
+
+#: appModules/data.py:53
+msgid "Attach"
+msgstr "إِرْفَاق"
+
+#: appModules/data.py:54
+msgid "Edit"
+msgstr "تحرير"
+
+#. TRANSLATORS: Label for photo media type
+#: appModules/data.py:55 appModules/unigram.py:488 appModules/unigram.py:501
+msgid "Photo"
+msgstr "صورة"
+
+#. TRANSLATORS: Label for image media type
+#: appModules/data.py:56 appModules/unigram.py:2324
+msgid "Image"
+msgstr "صورة"
+
+#: appModules/data.py:57
+msgid "Invite link"
+msgstr "رابط دعوة"
+
+#: appModules/data.py:58
+msgid "Choose time"
+msgstr "حدد الوقت"
+
+#: appModules/data.py:59
+msgid "Title field"
+msgstr "حقل العنوان"
+
+#: appModules/data.py:63
+msgid "Go to next reaction"
+msgstr "الذهاب إلى التفاعل التالي"
+
+#: appModules/data.py:64
+msgid "Insert emojis"
+msgstr "إدراج الرموز التعبيرية"
+
+#: appModules/data.py:65
+msgid "Done"
+msgstr "تَمَّ"
+
+#: appModules/data.py:66
+msgid "Next"
+msgstr "التالي"
+
+#: appModules/data.py:67
+msgid "Merge files"
+msgstr "دمج الملفات"
+
+#: appModules/data.py:68
+msgid "Search"
+msgstr "بحث"
+
+#: appModules/data.py:69
+msgid "Delete"
+msgstr "حَذْف"
+
+#: appModules/data.py:70
+msgid "Close"
+msgstr "إغلاق"
+
+#: appModules/data.py:71 appModules/unigram.py:2026
+msgid "Muted"
+msgstr "مكتوم"
+
+#. TRANSLATORS: Label for online status in chat list
+#: appModules/data.py:144
+msgid "online"
+msgstr "متصل"
+
+#: appModules/telegramDesctop.py:29
+msgid "Перейти до чатів"
+msgstr "الانتقال إلى المحادثات"
+
+#: appModules/telegramDesctop.py:43
+msgid "Перейти до повідомлень"
+msgstr "الانتقال إلى الرسائل"
+
+#: appModules/telegramDesctop.py:58
+msgid "Перейти до поля вводу повідомлень"
+msgstr "الانتقال إلى حقل كتابة الرسائل"
+
+#. TRANSLATORS: Status message when camera is turned on
+#: appModules/unigram.py:382 appModules/unigram.py:1648
+msgid "Camera on"
+msgstr "الكاميرا مشغلة"
+
+#. TRANSLATORS: Status message when camera is turned off
+#: appModules/unigram.py:382 appModules/unigram.py:1651
+msgid "Camera off"
+msgstr "الكاميرا معطلة"
+
+#. TRANSLATORS: Input help message for announcing the original message that was replied to
+#: appModules/unigram.py:401
+msgid "Announce the original message, the message that was replied to"
+msgstr "قراءة الرسالة الأصلية التي تم الرد عليها"
+
+#. TRANSLATORS: Input help message for showing message text in a popup window
+#: appModules/unigram.py:416
+msgid "Show message text in popup window"
+msgstr "إظهار نص الرسالة في نافذة منبثقة"
+
+#. TRANSLATORS: Message spoken when a message doesn't contain text
+#. TRANSLATORS: Message spoken when message doesn't contain text
+#: appModules/unigram.py:423 appModules/unigram.py:1679
+msgid "This message does not contain text"
+msgstr "هذه الرسالة لا تحتوي على نص"
+
+#. TRANSLATORS: Title for popup window showing message text
+#: appModules/unigram.py:426
+msgid "message text"
+msgstr "رسالة نصية"
+
+#. TRANSLATORS: Input help message for opening comments
+#: appModules/unigram.py:430
+msgid "Open comments"
+msgstr "فتح التعليقات"
+
+#. TRANSLATORS: Message spoken when button to open comments is not found
+#: appModules/unigram.py:444
+msgid "Button to open comments not found"
+msgstr "لم يتم العثور على زر فتح التعليقات"
+
+#. TRANSLATORS: Input help message for editing a message
+#: appModules/unigram.py:448
+msgid "Edit message"
+msgstr "تعديلُ الرسالة"
+
+#. TRANSLATORS: Input help message for replying to a message
+#: appModules/unigram.py:460
+msgid "Reply to message"
+msgstr "الرَدُّ على الرسالة"
+
+#. TRANSLATORS: Label for video media type
+#. TRANSLATORS: Status message for video recording
+#: appModules/unigram.py:490 appModules/unigram.py:501
+#: appModules/unigram.py:1833
+msgid "Video"
+msgstr "رسالة مرئية"
+
+#. TRANSLATORS: Generic label for media without specific type
+#: appModules/unigram.py:503
+msgid "Media"
+msgstr "الوسائط"
+
+#. TRANSLATORS: Input help message for announcing message time and reactions
+#: appModules/unigram.py:523
+msgid ""
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this information."
+msgstr ""
+"يُعلن عن وقت إرسال أو استلام الرسالة، بالإضافة إلى قائمة التفاعلات. النقر "
+"المزدوج يُبدّل وضع الإعلان لهذه المعلومات."
+
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is enabled
+#: appModules/unigram.py:533
+msgid "Announcement of message time and reactions is enabled."
+msgstr "تم تفعيل الإعلان عن وقت الرسالة والتفاعلات عليها."
+
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is disabled
+#: appModules/unigram.py:536
+msgid "Announcement of message time and reactions is disabled."
+msgstr "تم تعطيل الإعلان عن وقت الرسالة والتفاعلات عليها."
+
+#. TRANSLATORS: Input help message for changing voice message playback speed
+#: appModules/unigram.py:1054
+msgid "Increase/decrease the playback speed of voice messages"
+msgstr "زيادة / تقليل سرعة تشغيل الرسائل الصوتية"
+
+#. TRANSLATORS: Message spoken when nothing is playing
+#: appModules/unigram.py:1066 appModules/unigram.py:1103
+#: appModules/unigram.py:1118 appModules/unigram.py:2987
+msgid "Nothing is playing right now"
+msgstr "لا يُوجَد شيء يَتِمُّ تشغيله الآن"
+
+#. TRANSLATORS: Input help message for closing audio player
+#: appModules/unigram.py:1090
+msgid "Close audio player"
+msgstr "إغلاق مُشَغِّل الصوتيات"
+
+#. TRANSLATORS: Message spoken when audio player is closed
+#: appModules/unigram.py:1100
+msgid "The audio player has been closed"
+msgstr "تم إغلاق مُشَغِّل الصوتيات"
+
+#. TRANSLATORS: Input help message for pausing voice messages
+#: appModules/unigram.py:1107
+msgid "Play/pause the voice message currently playing"
+msgstr "قم بتشغيل / إيقاف الرسالة الصوتية قيد التشغيل حاليًّا"
+
+#. TRANSLATORS: Input help message for moving focus to chat list
+#: appModules/unigram.py:1244
+msgid "Move focus to chat list"
+msgstr "نقل التركيز إلى قائمة الدردشات"
+
+#. TRANSLATORS: Message spoken when chat list is not found
+#: appModules/unigram.py:1263
+msgid "Chat list not found"
+msgstr "قائمة الدردشات غير موجودة"
+
+#. TRANSLATORS: Message spoken when chat list is empty
+#: appModules/unigram.py:1273
+msgid "Chat list is empty"
+msgstr "قائمة الدردشات فارغة"
+
+#. TRANSLATORS: Input help message for moving focus to last message
+#: appModules/unigram.py:1277
+msgid "Move focus to the last message in an open chat"
+msgstr "نقل التركيز إلى الرسالة الأخيرة في الدردشة"
+
+#. TRANSLATORS: Message spoken when chat is empty
+#: appModules/unigram.py:1293 appModules/unigram.py:1462
+#: appModules/unigram.py:2098 appModules/unigram.py:2112
+msgid "This chat is empty"
+msgstr "هذه الدردشة فارغة"
+
+#. TRANSLATORS: Message spoken when no open chat is found
+#: appModules/unigram.py:1308 appModules/unigram.py:1446
+#: appModules/unigram.py:1459 appModules/unigram.py:1796
+#: appModules/unigram.py:2093
+msgid "No open chat"
+msgstr "لا توجد محادثة مفتوحة"
+
+#. TRANSLATORS: Input help message for moving focus to chat folders list
+#: appModules/unigram.py:1312
+msgid "Move focus to list of chat folders"
+msgstr "الإنتقال إلى مجلد قائمة المحادثات"
+
+#. TRANSLATORS: Message spoken when chat folder list is not found
+#: appModules/unigram.py:1324 appModules/unigram.py:1334
+#: appModules/unigram.py:1337
+msgid "Chat folder list not found"
+msgstr "مجلد قائمة المحادثات غير موجود"
+
+#. TRANSLATORS: Input help message for moving focus to threads list
+#: appModules/unigram.py:1375
+msgid "Move focus to the list of group threads"
+msgstr "نقل التركيز إلى قائمة مواضيع المجموعة"
+
+#. TRANSLATORS: Message spoken when no list with threads is found
+#: appModules/unigram.py:1383
+msgid "No list with threads was found"
+msgstr "لم يتم العثور على قائمة المواضيع"
+
+#. TRANSLATORS: Input help message for moving focus to open profile
+#: appModules/unigram.py:1406
+msgid "Move focus to open profile"
+msgstr "نقل التركيز لفتح الملف الشخصي"
+
+#. TRANSLATORS: Message spoken when there is no open profile
+#: appModules/unigram.py:1414
+msgid "There is no open profile"
+msgstr "لا يوجد ملف تعريف مفتوح"
+
+#. TRANSLATORS: Input help message for announcing profile name and status
+#: appModules/unigram.py:1418
+msgid "Announce the name and status of an open chat"
+msgstr "الإعلان عن اسم وحالة الدردشة المفتوحة حاليًّا"
+
+#. TRANSLATORS: Message spoken when chat activity tracking is enabled
+#: appModules/unigram.py:1425
+msgid "Chat activity tracking is enabled"
+msgstr "تم تفعيل تتبع نشاط الدردشة"
+
+#. TRANSLATORS: Message spoken when chat activity tracking is disabled
+#: appModules/unigram.py:1428
+msgid "Chat activity tracking is disabled"
+msgstr "تم تعطيل تتبع نشاط الدردشة"
+
+#. TRANSLATORS: Input help message for moving focus to unread messages label
+#: appModules/unigram.py:1450
+msgid "Move focus to 'unread messages' label"
+msgstr "نقل التركيز إلى تصنيف \"الرسائل غير المقروءة\""
+
+#. TRANSLATORS: Message spoken when there are no unread messages in chat
+#: appModules/unigram.py:1474
+msgid "There are no unread messages in this chat"
+msgstr "لا توجد رسائل غير مقروءة في هذه الدردشة"
+
+#. TRANSLATORS: Input help message for making calls
+#: appModules/unigram.py:1478
+msgid "Call if it's a contact, or enter a voice chat if it's a group"
+msgstr ""
+"الاتصال إذا كانت جهة اتصال، أو الدخول إلى الدردشة الصوتية إذا كانت مجموعة"
+
+#. TRANSLATORS: Message spoken when call is unavailable
+#: appModules/unigram.py:1487
+msgid "Call unavailable"
+msgstr "Call unavailable"
+
+#. TRANSLATORS: Input help message for making video calls
+#: appModules/unigram.py:1491
+msgid "Press the video call button"
+msgstr "الضغط على زر مكالمة مرئية"
+
+#. TRANSLATORS: Message spoken when video call is not available
+#: appModules/unigram.py:1499
+msgid "Video call not available"
+msgstr "Video call unavailable"
+
+#. TRANSLATORS: Input help message for opening instant view
+#: appModules/unigram.py:1503
+msgid "Press \"Instant view\" button, if it is included in the current message"
+msgstr "الضغط على زر \"استعراض فوري\" إذا كان موجودًا في الرسالة الحالية"
+
+#. TRANSLATORS: Message spoken when button is not found
+#: appModules/unigram.py:1518 appModules/unigram.py:1621
+#: appModules/unigram.py:1655 appModules/unigram.py:1712
+#: appModules/unigram.py:1749 appModules/unigram.py:1761
+#: appModules/unigram.py:3091 appModules/unigram.py:3207
+#: appModules/unigram.py:3224 appModules/unigram.py:3240
+msgid "Button not found"
+msgstr "لم يتم العثور على الزر"
+
+#. TRANSLATORS: Input help message for muting/unmuting microphone
+#: appModules/unigram.py:1596
+msgid "Press \"Mute/unmute microphone\" button"
+msgstr "الضغط على زر \"كتم / إلغاء كتم المايكروفون\""
+
+#. TRANSLATORS: Input help message for enabling/disabling camera
+#: appModules/unigram.py:1625
+msgid "Press \"Enable/disable camera\" button"
+msgstr "اضغط على زر \"تفعيل / تعطيل الكاميرا\""
+
+#. TRANSLATORS: Input help message for copying messages or links
+#: appModules/unigram.py:1660
+msgid ""
+"Copy the message if it contains text. If the focus is on a link, the link "
+"will be copied"
+msgstr ""
+"نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط"
+
+#. TRANSLATORS: Message spoken when link is copied
+#: appModules/unigram.py:1671
+msgid "Link copied"
+msgstr "تم نَسْخُ الرابط"
+
+#. TRANSLATORS: Message spoken when message is copied
+#: appModules/unigram.py:1685
+msgid "Message copied"
+msgstr "تم نَسْخُ الرسالة"
+
+#. TRANSLATORS: Input help message for copying messages with formatting
+#: appModules/unigram.py:1694
+msgid "Copy messages with formatting preserved"
+msgstr "نسخ الرسائل مع الحفاظ على التنسيق"
+
+#. TRANSLATORS: Input help message for opening more options
+#: appModules/unigram.py:1703
+msgid ""
+"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgstr ""
+"اضغط على زر \"المزيد من الخيارات\" في نافذة الدردشة المفتوحة أو الدردشة "
+"الصوتية أو المكالمة"
+
+#. TRANSLATORS: Input help message for moving focus to message input field
+#: appModules/unigram.py:1716
+msgid ""
+"Move the focus to the edit field. If the focus is already in the edit field, "
+"then after pressing the hotkey, it will move to where it was before"
+msgstr ""
+"نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا "
+"الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا"
+
+#. TRANSLATORS: Message spoken when message input field is not found
+#: appModules/unigram.py:1737
+msgid "Message input field not found"
+msgstr "حقل إدخال الرسالة غير موجود"
+
+#. TRANSLATORS: Input help message for attaching files
+#: appModules/unigram.py:1741
+msgid "Press \"Attach file\" button"
+msgstr "الضغط على زر \"إرفاق ملف\""
+
+#. TRANSLATORS: Input help message for starting new conversation
+#: appModules/unigram.py:1753
+msgid "Press \"New conversation\" button"
+msgstr "الضغط على زر \"محادثة جديدة\""
+
+#. TRANSLATORS: Input help message for opening navigation menu
+#: appModules/unigram.py:1765
+msgid "Open navigation menu"
+msgstr "فتح قائمة التنقل"
+
+#. TRANSLATORS: Message spoken when navigation menu is not available
+#: appModules/unigram.py:1776
+msgid "Navigation menu not available"
+msgstr "قائمة التنقل غير موجودة"
+
+#. TRANSLATORS: Input help message for opening current chat profile
+#: appModules/unigram.py:1780
+msgid "Open current chat profile"
+msgstr "فتح ملف تعريف الدردشة الحالية"
+
+#. TRANSLATORS: Message spoken when voice message recording is not available
+#: appModules/unigram.py:1815
+msgid ""
+"Recording a voice message will not be available until the edit field is empty"
+msgstr ""
+"في حال كان مربع كتابة الرسالة يحتوي على محتوى, فإن زر تسجيل رسالة سيكون معطلا"
+
+#. TRANSLATORS: Message spoken when voice message recording is sent
+#: appModules/unigram.py:1824
+msgid "Record sent"
+msgstr "تم إرسال التسجيل"
+
+#. TRANSLATORS: Status message for audio recording
+#: appModules/unigram.py:1836
+msgid "Audio"
+msgstr "رسالة صوتية"
+
+#. TRANSLATORS: Message spoken when voice recording notifications are set to text
+#: appModules/unigram.py:1852
+msgid "Voice recording notifications set to text"
+msgstr "تم ضبط إشعارات تسجيل الرسائل الصوتية على نص"
+
+#. TRANSLATORS: Message spoken when voice recording notifications are set to sounds
+#: appModules/unigram.py:1856
+msgid "Voice recording notifications set to sounds"
+msgstr "تم ضبط إشعارات تسجيل الرسائل الصوتية على صوت"
+
+#. TRANSLATORS: Message spoken when voice message recording has standard behavior
+#: appModules/unigram.py:1860
+msgid "Recording voice messages has standard behavior"
+msgstr "تم ضبط تسجيل الرسائل الصوتية على سلوك قياسي"
+
+#. TRANSLATORS: Message spoken when reply is canceled
+#: appModules/unigram.py:1872
+msgid "Reply canceled"
+msgstr "إلغاء الرد على الرسالة"
+
+#. TRANSLATORS: Message spoken when edit is canceled
+#: appModules/unigram.py:1875
+msgid "Edit canceled"
+msgstr "إلغاء التعديل"
+
+#. TRANSLATORS: Label for answer options in surveys
+#: appModules/unigram.py:1919
+msgid "Answer options"
+msgstr "خيارات الإجابة"
+
+#. TRANSLATORS: Label for sender when message is sent by user
+#: appModules/unigram.py:1942
+msgid "You"
+msgstr "أنت"
+
+#. TRANSLATORS: Label for selected message
+#: appModules/unigram.py:1981
+msgid "Selected"
+msgstr "مُحَدَّد"
+
+#: appModules/unigram.py:2037 appModules/unigram.py:2046
+#: appModules/unigram.py:2048 appModules/unigram.py:2051
+msgid "Pinned"
+msgstr "مثبت"
+
+#. TRANSLATORS: Input help message for toggling progress bar announcements
+#: appModules/unigram.py:2073
+msgid "Toggle progress bar announcements"
+msgstr "تبديل إعلانات شريط التقدم"
+
+#. TRANSLATORS: Button label for repeat in scheduled messages dialog
+#: appModules/unigram.py:2237
+msgid "Repeat"
+msgstr "تكرار"
+
+#. TRANSLATORS: Label for editing mode in message input field
+#: appModules/unigram.py:2334
+msgid "Editing"
+msgstr "جارٍ التعديل"
+
+#. TRANSLATORS: Label for reply mode in message input field
+#: appModules/unigram.py:2337
+msgid "Reply"
+msgstr "رد"
+
+#. TRANSLATORS: Label for duration of media file
+#: appModules/unigram.py:2348
+msgid "Duration"
+msgstr "المدة"
+
+#. TRANSLATORS: Label for size of media file
+#: appModules/unigram.py:2351
+msgid "Size"
+msgstr "الحجم"
+
+#. TRANSLATORS: Button label for enabling video
+#: appModules/unigram.py:2365
+msgid "Enable video"
+msgstr "تمكين الفيديو"
+
+#. TRANSLATORS: Button label for disabling video
+#: appModules/unigram.py:2368
+msgid "Disable video"
+msgstr "تعطيل الفيديو"
+
+#. TRANSLATORS: Input help message for deleting messages or chats
+#: appModules/unigram.py:2590
+msgid "Delete a message or chat"
+msgstr "حذف الرسالة أو الدردشة"
+
+#. TRANSLATORS: Input help message for deleting messages from both sides
+#: appModules/unigram.py:2598
+msgid "Delete message or chat from both sides"
+msgstr "حذف الرسالة أو الدردشة على كلا الجانبين"
+
+#. TRANSLATORS: Input help message for switching to selection mode
+#: appModules/unigram.py:2607
+msgid "Switch to selection mode"
+msgstr "التبديل إلى وضع التحديد"
+
+#. TRANSLATORS: Input help message for forwarding messages
+#: appModules/unigram.py:2620
+msgid "Forward message"
+msgstr "تحويل الرسالة"
+
+#. TRANSLATORS: Input help message for marking chats as read
+#: appModules/unigram.py:2628
+msgid "Mark a chat as read"
+msgstr "تعليم الدردشة كمقروءة"
+
+#. TRANSLATORS: Input help message for saving files
+#: appModules/unigram.py:2636
+msgid "Saves file"
+msgstr "الملفات المحفوظة"
+
+#. TRANSLATORS: Input help message for pinning messages or chats
+#: appModules/unigram.py:2739
+msgid "Pin a message or chat"
+msgstr "تثبيت رسالة أو دردشة"
+
+#. TRANSLATORS: Message spoken when message is deleted on both sides
+#: appModules/unigram.py:2856
+msgid "Message deleted on both sides"
+msgstr "تم حذف الرسالة من كلا الجانبين"
+
+#. TRANSLATORS: Message spoken when message is deleted
+#: appModules/unigram.py:2859
+msgid "Message deleted"
+msgstr "تم حذف الرسالة"
+
+#. TRANSLATORS: Message spoken when user leaves a group
+#: appModules/unigram.py:2864
+msgid "You left the group"
+msgstr "لقد غادرت المجموعة"
+
+#. TRANSLATORS: Message spoken when user leaves a channel
+#: appModules/unigram.py:2867
+msgid "You left the channel"
+msgstr "لقد غادرت القناة"
+
+#. TRANSLATORS: Message spoken when bot is removed and blocked
+#: appModules/unigram.py:2870
+msgid "Bot removed and blocked"
+msgstr "تمت إزالة البُوت وحظره"
+
+#. TRANSLATORS: Message spoken when bot is removed
+#: appModules/unigram.py:2873
+msgid "Bot removed"
+msgstr "تمت إزالة البُوت"
+
+#. TRANSLATORS: Message spoken when chat is deleted on both sides
+#: appModules/unigram.py:2876
+msgid "Chat deleted on both sides"
+msgstr "تم حذف الدردشة من كلا الجانبين"
+
+#. TRANSLATORS: Message spoken when chat is deleted
+#: appModules/unigram.py:2879
+msgid "Chat deleted"
+msgstr "تم حذف الدردشة"
+
+#. TRANSLATORS: Input help message for copying broadcast data
+#: appModules/unigram.py:2929
+msgid "Copy data for broadcasting to the clipboard"
+msgstr "نَسْخُ بيانات إجراء البث إلى الحافظة"
+
+#. TRANSLATORS: Message spoken when broadcast window is not found
+#: appModules/unigram.py:2936 appModules/unigram.py:2941
+#: appModules/unigram.py:2947
+msgid "Broadcast window not found"
+msgstr "لم يتم العثور على نافذة البث"
+
+#. TRANSLATORS: Message template for copying URL and key to clipboard
+#: appModules/unigram.py:2952
+msgid "%url and %key copied to clipboard"
+msgstr "تم نسخ %url و %key إلى الحافظة"
+
+#. TRANSLATORS: Input help message for fast forwarding voice messages
+#: appModules/unigram.py:2996
+msgid "Fast forward a voice message"
+msgstr "تقديم الرسالة الصوتية"
+
+#. TRANSLATORS: Input help message for rewinding voice messages
+#: appModules/unigram.py:3004
+msgid "Rewind voice message"
+msgstr "إرجاع الرسائل الصوتية"
+
+#. TRANSLATORS: Input help message for rewinding voice messages
+#: appModules/unigram.py:3012
+msgid "Rewinds voice message"
+msgstr "إرجاع الرسالة الصوتية إلى الخلف"
+
+#. TRANSLATORS: Input help message for fast forwarding voice messages
+#: appModules/unigram.py:3020
+msgid "Fast forwards voice message"
+msgstr "التقديم السريع للرسالة الصوتية"
+
+#. TRANSLATORS: Label for correct answer in surveys
+#: appModules/unigram.py:3033 appModules/unigram.py:3034
+msgid "Right answer"
+msgstr "الإجابة الصحيحة"
+
+#. TRANSLATORS: Input help message for converting voice messages to text
+#: appModules/unigram.py:3069
+msgid "Convert voice message to text"
+msgstr "تحويل الرسالة الصوتية إلى نص"
+
+#. TRANSLATORS: Message spoken when voice message is already converted to text
+#: appModules/unigram.py:3079
+msgid "This voice message is already converted to text"
+msgstr "هذه الرسالة تم تحويلها إلى نص بالفعل"
+
+#. TRANSLATORS: Message spoken when voice message conversion is in process
+#: appModules/unigram.py:3082
+msgid "Converting this voice message is already in process"
+msgstr "جارٍ تحويل هذه الرسالة الصوتية بالفعل"
+
+#. TRANSLATORS: Input help message for toggling automatic message reading
+#: appModules/unigram.py:3096
+msgid "Enable automatic reading of new messages in the current chat"
+msgstr "تمكين القراءة التلقائية للرسائل الجديدة في الدردشة الحالية"
+
+#. TRANSLATORS: Message spoken when automatic reading of messages is enabled
+#: appModules/unigram.py:3102
+msgid "Automatic reading of messages is enabled"
+msgstr "تم تمكين القراءة التلقائية للرسائل"
+
+#. TRANSLATORS: Message spoken when automatic reading of new messages is disabled
+#: appModules/unigram.py:3105
+msgid "Automatic reading of new messages is disabled"
+msgstr "تم تعطيل القراءة التلقائية للرسائل"
+
+#. TRANSLATORS: Input help message for showing help with shortcuts
+#: appModules/unigram.py:3109
+msgid "Show a list of all UnigramPlus shortcuts"
+msgstr "عرض قائمة بجميع اختصارات UnigramPlus"
+
+#. TRANSLATORS: Title for shortcuts list window
+#: appModules/unigram.py:3126
+msgid "List of shortcuts"
+msgstr "قائمة الاختصارات"
+
+#. TRANSLATORS: Input help message for going to the end of chat
+#: appModules/unigram.py:3131
+msgid "Go to the end"
+msgstr "الذهاب إلى التفاعل التالي"
+
+#. TRANSLATORS: Input help message for going to search results list
+#: appModules/unigram.py:3143
+msgid "Go to the list with search results"
+msgstr "الانتقال إلى القائمة التي تحتوي على نتائج البحث"
+
+#. TRANSLATORS: Message spoken when the message search found nothing
+#: appModules/unigram.py:3191 appModules/unigram.py:3204
+msgid "No search results"
+msgstr "لا توجد نتائج بحث"
+
+#. TRANSLATORS: Input help message for going to next search result
+#: appModules/unigram.py:3212
+msgid "Go to the next search result"
+msgstr "الانتقال إلى نتيجة البحث التالية"
+
+#. TRANSLATORS: Message spoken when there is no next search result
+#: appModules/unigram.py:3221
+msgid "No next search result"
+msgstr "لا توجد نتيجة بحث تالية"
+
+#. TRANSLATORS: Input help message for going to previous search result
+#: appModules/unigram.py:3228
+msgid "Go to the previous search result"
+msgstr "الانتقال إلى نتيجة البحث السابقة"
+
+#. TRANSLATORS: Message spoken when there is no previous search result
+#: appModules/unigram.py:3237
+msgid "No previous search result"
+msgstr "انتقل إلى نتيجة البحث السابقة"
+
+#. TRANSLATORS: Input help message for navigating to next chat
+#: appModules/unigram.py:3244
+msgid "Navigate to next chat in the list"
+msgstr "الانتقال إلى المحادثة التالية في القائمة"
+
+#. TRANSLATORS: Input help message for navigating to previous chat
+#: appModules/unigram.py:3283
+msgid "Navigate to previous chat in the list"
+msgstr "الانتقال إلى المحادثة السابقة في القائمة"
+
+#~ msgid "Recording canceled"
+#~ msgstr "تم إلغاء التسجيل"
 
 #~ msgid ""
 #~ "The display of message sending or receiving time and the list of installed "
