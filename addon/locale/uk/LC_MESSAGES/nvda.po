@@ -195,6 +195,18 @@ msgstr "Повідомляти, якщо повідомлення містить
 msgid "Play a sound while the other side is typing in the open chat"
 msgstr "Програвати звук, поки співрозмовник друкує у відкритому чаті"
 
+#. TRANSLATORS: Input help message for the diagnostic report, which users send to the developer
+msgid "Copy a report for the developer of UnigramPlus about the focused element to the clipboard: whether UnigramPlus recognizes it as a message, and why"
+msgstr "Скопіювати в буфер обміну звіт для розробника UnigramPlus про елемент у фокусі: чи вважає UnigramPlus його повідомленням і чому"
+
+#. TRANSLATORS: Message spoken when the diagnostic report could not be made
+msgid "Could not make the report. The error is written to the NVDA log"
+msgstr "Не вдалося скласти звіт. Помилку записано в журнал NVDA"
+
+#. TRANSLATORS: Message spoken after the diagnostic report is copied to the clipboard
+msgid "The report is copied. Paste it into a message to the developer of UnigramPlus"
+msgstr "Звіт скопійовано. Вставте його в повідомлення розробнику UnigramPlus"
+
 #: GlobalPlugins/UnigramPlus/__init__.py:249
 msgid ""
 "Check this box if the voice message recording function or the voice message "

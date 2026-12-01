@@ -26,6 +26,7 @@ from logHandler import log
 import queueHandler
 import sys
 import re
+import traceback
 import UIAHandler
 sys.path.insert(0, ".")
 from .data import *
@@ -242,23 +243,216 @@ def _is_message_row(obj, parent, list_id=None):
     )
 
 
-def _has_ancestor_with_automation_id(obj, automation_id, max_depth=8):
-    """Raw UIA parent walk, no NVDA objects are created (usable while NVDA is still building obj).
-    True/False, or None when the tree could not be read."""
+_UIA_ListControlTypeId = getattr(UIAHandler, "UIA_ListControlTypeId", 50008)
+
+
+def _inside_messages(obj, max_depth=8):
+    """Whether obj lies in a chat's Messages list. Raw UIA parent walk, no NVDA objects are created
+    (usable while NVDA is still building obj).
+    None when it cannot be told: the tree could not be read, or no list holds obj at all. Unigram 13.3
+    reports some messages on the screen right under its window, without their list item and list
+    (diagnostic reports from users, UnigramPlus 6.1.2)."""
     element = getattr(obj, "UIAElement", None)
     if element is None:
         return None
+    in_a_list = False
     try:
         walker = UIAHandler.handler.baseTreeWalker
         for _i in range(max_depth + 1):
-            if (element.CurrentAutomationId or "") == automation_id:
+            if (element.CurrentAutomationId or "") == "Messages":
                 return True
+            if element.CurrentControlType == _UIA_ListControlTypeId:
+                in_a_list = True
             element = walker.GetParentElement(element)
             if not element:
-                return False
+                break
     except Exception:
         return None
-    return False
+    return False if in_a_list else None
+
+
+def _list_item_kind(obj, steps):
+    """What a list item is, for chooseNVDAObjectOverlayClasses and the diagnostic report (NVDA+Shift+F1):
+    None when the add-on leaves it alone (not focusable, or nameless and not a message), the automation id
+    of its list for chat folders, tabs, chats and topics, "message", or "not a message".
+    steps gets every check made, in order, as (what was checked, result)."""
+    def step(label, value):
+        steps.append((label, value))
+        return value
+    if not step("focusable", obj.isFocusable):
+        return None
+    parent = obj.parent
+    # A message can still be nameless when NVDA meets it, so a nameless one is checked by its structure
+    if not step("has a name", bool(obj.name)) and not step("message row", _is_message_row(obj, parent)):
+        return None
+    parent_id = step("parent automation id", parent.UIAAutomationId)
+    if parent_id in ("ChatFolders", "Navigation", "ChatsList", "TopicList"):
+        return parent_id
+    if step("forum topic", (obj.name or "").startswith("forumTopic {")):
+        # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
+        return "not a message"
+    list_id = step("holding list", _holding_list_automation_id(obj, parent))
+    if list_id == "ScrollingHost":
+        # The forum topic list, the settings and the stories look like the messages list,
+        # but only the Messages list holds messages
+        return "not a message"
+    # The words that end the name of a sent or received message, in the add-on's language
+    keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
+    name = (obj.name or "")[-200:]
+    if not (
+        step("sent/received words", keywords[3] in name or keywords[2] in name)
+        or step("message row", _is_message_row(obj, parent, list_id))
+        # Older Unigram versions; a message outside the screen has no width here
+        or step("wide list item parent", parent.role == Role.LISTITEM and _is_on_screen(parent) and parent.location.width > 800)
+    ):
+        return "not a message"
+    # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
+    # a chat's "Messages" list are messages (from PR #18). None (cannot be told) keeps the old behavior.
+    if step("inside Messages", _inside_messages(obj)) is False:
+        return "not a message"
+    return "message"
+
+
+# The diagnostic report (NVDA+Shift+F1), which users send to the developer when the add-on
+# does not recognize something, such as a message
+
+def _report_exception():
+    """The exception being handled, as "file:line function" lines and the error. Without the folders,
+    which hold the user's Windows name."""
+    error_type, error, tb = sys.exc_info()
+    lines = ["%s:%d %s" % (os.path.basename(frame.filename), frame.lineno, frame.name) for frame in traceback.extract_tb(tb)]
+    lines.append("%s: %s" % (error_type.__name__, error))
+    return "\n".join(lines)
+
+
+def _report_read(read):
+    """read(), or the name of the error it raised: the report shows what it can and never fails on one value."""
+    try:
+        return read()
+    except Exception as e:
+        return "<%s>" % type(e).__name__
+
+
+def _report_clip(text, limit=60, from_end=False):
+    """text cut to limit characters, with the number of the cut-off ones. A message's own text is not
+    copied whole into the report. repr shows invisible characters, such as direction marks, which can
+    keep a keyword from matching."""
+    if not isinstance(text, str):
+        return repr(text)
+    if len(text) <= limit:
+        return repr(text)
+    if from_end:
+        return "[%d characters left out]...%r" % (len(text) - limit, text[-limit:])
+    return "%r...[%d characters left out]" % (text[:limit], len(text) - limit)
+
+
+def _report_control_type(control_type):
+    """UIA control type id -> its name, such as 50007 -> "ListItem"."""
+    names = getattr(_report_control_type, "names", None)
+    if names is None:
+        names = {}
+        for attr in dir(UIAHandler):
+            if attr.startswith("UIA_") and attr.endswith("ControlTypeId"):
+                names[getattr(UIAHandler, attr)] = attr[4:-len("ControlTypeId")]
+        _report_control_type.names = names
+    return names.get(control_type, str(control_type))
+
+
+def _report_uia_element(element):
+    rect = _report_read(lambda: element.CurrentBoundingRectangle)
+    return "%s, class %r, id %r, name %s, rectangle %s, focusable %s, offscreen %s" % (
+        _report_control_type(_report_read(lambda: element.CurrentControlType)),
+        _report_read(lambda: element.CurrentClassName),
+        _report_read(lambda: element.CurrentAutomationId),
+        _report_clip(_report_read(lambda: element.CurrentName)),
+        _report_read(lambda: (rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top)),
+        _report_read(lambda: bool(element.CurrentIsKeyboardFocusable)),
+        _report_read(lambda: bool(element.CurrentIsOffscreen)),
+    )
+
+
+def _report_checks(steps):
+    lines = []
+    for label, value in steps:
+        if label == "error":
+            lines.extend("    " + line for line in str(value).rstrip().splitlines())
+        else:
+            lines.append("    %s: %r" % (label, value))
+    return lines
+
+
+def _diagnostic_report(app, obj):
+    """A text report about obj (the focus): what UnigramPlus decided about it and why, its UIA ancestors
+    and its children."""
+    lines = []
+    add = lines.append
+    add("UnigramPlus diagnostic report")
+    windows = _report_read(lambda: "%d.%d.%d" % tuple(sys.getwindowsversion()[:3]))
+    add("UnigramPlus %s, NVDA %s, Unigram %s, Windows %s" % (
+        _report_read(lambda: addonHandler.getCodeAddon().version),
+        _report_read(lambda: __import__("buildVersion").version),
+        _report_read(lambda: app.productVersion), windows))
+    lang = conf.get("lang")
+    keywords = keywordsInMessages.get(lang, keywordsInMessages["en"])
+    add("Language: UnigramPlus %r, NVDA %r. Words of a sent and of a received message: %r, %r" % (
+        lang, _report_read(languageHandler.getLanguage), keywords[2], keywords[3]))
+    add("")
+    add("Focused element")
+    add("  UnigramPlus treats it as a message: %s" % ("yes" if isinstance(obj, Message_list_item) else "no"))
+    add("  NVDA classes: %s" % ", ".join(cls.__name__ for cls in type(obj).__mro__[:10]))
+    role = _report_read(lambda: obj.role)
+    add("  role %s, states %s" % (getattr(role, "name", role), _report_read(
+        lambda: ", ".join(sorted(getattr(state, "name", str(state)) for state in obj.states)))))
+    add("  UIA class %r, automation id %r, location %s" % (
+        _uia_class_name(obj), _report_read(lambda: obj.UIAAutomationId), _report_read(lambda: tuple(obj.location or ()))))
+    name = _report_read(lambda: obj.name or "")
+    add("  name: %s" % _report_clip(name, 120, from_end=True))
+    if isinstance(name, str):
+        end = name[-200:]
+        languages = [code for code, words in sorted(keywordsInMessages.items()) if words[2] in end or words[3] in end]
+        add("  languages whose sent/received words the name has: %s" % (", ".join(languages) or "none"))
+    checks = getattr(obj, "_unigramplus_list_item_checks", None)
+    if checks is not None:
+        add("  checks when NVDA created it:")
+        lines.extend(_report_checks(checks))
+    if role == Role.LISTITEM:
+        steps = []
+        try:
+            steps.append(("result", _list_item_kind(obj, steps)))
+        except Exception:
+            steps.append(("error", _report_exception()))
+        add("  the same checks now:")
+        lines.extend(_report_checks(steps))
+    parent = _report_read(lambda: obj.parent)
+    if parent is not None and not isinstance(parent, str):
+        parent_role = _report_read(lambda: parent.role)
+        add("  parent: role %s, UIA class %r, automation id %r, location %s" % (
+            getattr(parent_role, "name", parent_role), _uia_class_name(parent),
+            _report_read(lambda: parent.UIAAutomationId), _report_read(lambda: tuple(parent.location or ()))))
+    add("")
+    add("UIA ancestors, nearest first")
+    element = getattr(obj, "UIAElement", None)
+    walker = _report_read(lambda: UIAHandler.handler.baseTreeWalker)
+    for depth in range(1, 21):
+        element = _report_read(lambda: walker.GetParentElement(element)) if element is not None else None
+        if not element or isinstance(element, str):
+            if isinstance(element, str): add("  %s" % element)
+            break
+        add("  %d. %s" % (depth, _report_uia_element(element)))
+    add("")
+    add("Children")
+    children = _report_read(lambda: obj.children or [])
+    if isinstance(children, str):
+        add("  %s" % children)
+        children = []
+    for child in children[:25]:
+        child_role = _report_read(lambda: child.role)
+        add("  %s, UIA class %r, automation id %r, name %s" % (
+            getattr(child_role, "name", child_role), _uia_class_name(child),
+            _report_read(lambda: child.UIAAutomationId), _report_clip(_report_read(lambda: child.name), 40)))
+    if len(children) > 25:
+        add("  and %d more" % (len(children) - 25))
+    return "\n".join(lines)
 
 
 # Running a context menu command (Enter = Reply, Backspace = Edit, Alt+F, ...), from PR #18
@@ -349,6 +543,40 @@ def _is_message_selection_bar_shown(messages):
         return bool(parent.FindFirst(_TreeScope_Children, condition))
     except Exception:
         return False
+
+
+def _album_item_has_title(item):
+    """A song or a file in an album has a "Title" (since Unigram 13.0 inside the item's "Button");
+    a photo or a video has none."""
+    first_child = _relative(item, "firstChild")
+    nodes = (item, first_child) if getattr(first_child, "UIAAutomationId", "") == "Button" else (item,)
+    for node in nodes:
+        try:
+            if any(getattr(child, "UIAAutomationId", "") == "Title" for child in node.children or ()):
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def _is_inside(obj, ancestor, max_depth=4):
+    """Whether obj is ancestor or lies in it. Raw UIA parent walk."""
+    element = getattr(obj, "UIAElement", None)
+    target = getattr(ancestor, "UIAElement", None)
+    if element is None or target is None:
+        return False
+    try:
+        client = UIAHandler.handler.clientObject
+        walker = UIAHandler.handler.baseTreeWalker
+        for _i in range(max_depth + 1):
+            if client.CompareElements(element, target):
+                return True
+            element = walker.GetParentElement(element)
+            if not element:
+                return False
+    except Exception:
+        pass
+    return False
 
 
 # Parts of a message that hold its text. Unigram 12.7 renamed the poll question "Question" to "QuestionText";
@@ -475,7 +703,10 @@ class Message_list_item(ListItem):
         super().event_stateChange()
 
     def script_next_message(self, gesture):
-        if self.parent.next: gesture.send()
+        parent = self.parent
+        # Only the last message's list item has no next one. A message that Unigram reports right under
+        # its window (see _inside_messages) has no list item, and Down stays Unigram's own there.
+        if parent is None or parent.role != Role.LISTITEM or parent.next: gesture.send()
         else: self.appModule.script_moveFocusToTextMessage(gesture)
 
     @staticmethod
@@ -1182,6 +1413,40 @@ class AppModule(appModuleHandler.AppModule):
         except Exception:
             return False
 
+    # After Space on a song or a file of an album (_space_on_message), the focus goes back to the message
+    # and the navigator back to the item, so that Right/Left Arrow and Space go on through the album
+    _album_return = None
+    # How long a focus that Unigram moves into the item is still sent back
+    _ALBUM_RETURN_TIMEOUT = 3.0
+
+    def _handle_album_return(self, obj):
+        """event_gainFocus while _album_return is pending. True when the focus event was consumed:
+        the message gets back what its arrows went through and is not announced again."""
+        pending = self._album_return
+        if time.monotonic() > pending["deadline"]:
+            self._album_return = None
+            return False
+        message_obj = pending["message"]
+        if obj == message_obj:
+            self._album_return = None
+            # NVDA made a new object for the message
+            obj.selected_media = pending["selected"]
+            obj.list_media = pending["list"]
+            obj.media = pending["media"]
+            self.saved_items.save("last focus object", obj)
+            # The name NVDA+Tab reads, as on any focus of a message
+            try: obj.name = self.action_message_focus(obj)
+            except Exception: log.debugWarning("Could not prepare the message name", exc_info=True)
+            if pending["navigator"] is not None:
+                api.setNavigatorObject(pending["navigator"])
+            return True
+        if _is_inside(obj, pending["media"]):
+            message_obj.setFocus()
+            return True
+        # Something else, such as a dialog, got the focus: it stays there
+        self._album_return = None
+        return False
+
     def _space_on_message(self, obj, gesture):
         """Unigram 13.3+: Space goes to Unigram except where Unigram's Space does nothing."""
         media = getattr(obj, "media", None)  # album item chosen with Right/Left Arrow
@@ -1191,8 +1456,17 @@ class AppModule(appModuleHandler.AppModule):
             button = next((c for c in children if c.role in (Role.BUTTON, Role.LINK) and c.UIAAutomationId in self._MEDIA_BUTTON_IDS), None)
             if button is not None:
                 # Unigram's Space does nothing on an album, so the chosen item is pressed
-                button.doAction()
-                self.is_exit_from_media = True
+                if _album_item_has_title(media):
+                    # A song or a file: Unigram moves the focus into it, where the arrows no longer go through the album
+                    self._album_return = {
+                        "message": obj, "media": media, "selected": obj.selected_media, "list": obj.list_media,
+                        "navigator": api.getNavigatorObject(), "deadline": time.monotonic() + self._ALBUM_RETURN_TIMEOUT}
+                    button.doAction()
+                    obj.setFocus()
+                else:
+                    # A photo or a video opens the viewer
+                    button.doAction()
+                    self.is_exit_from_media = True
                 return
         try: children = list(obj.children)
         except Exception: children = []
@@ -2176,7 +2450,9 @@ class AppModule(appModuleHandler.AppModule):
             # below relies on: the focus was not announced and an error was logged (from PR #18)
             nextHandler()
             return
-        
+        if self._album_return and self._handle_album_return(obj):
+            return
+
         # Check if we need to return focus to message after closing comments
         if self.comments_closed and (self.last_message_before_comments or self.comments_message_index is not None):
             # Wait a moment for the focus to settle
@@ -2471,48 +2747,38 @@ class AppModule(appModuleHandler.AppModule):
             pass
 
     # Processing item initialization - AŽURIRANO prema WhatsApp pristupu
+    def _choose_list_item_overlay(self, obj, clsList):
+        """The list item part of chooseNVDAObjectOverlayClasses. False when the add-on leaves the item alone,
+        so that the other checks still run for it. The checks made and their results stay on the object
+        for the diagnostic report (NVDA+Shift+F1)."""
+        steps = obj._unigramplus_list_item_checks = []
+        try:
+            kind = _list_item_kind(obj, steps)
+        except Exception:
+            steps.append(("error", _report_exception()))
+            raise
+        steps.append(("result", kind))
+        if kind is None:
+            return False
+        if kind == "ChatFolders":
+            self.tabs_folder_element = obj.parent
+            if conf.get("voiceFolderNames") and State.SELECTED in obj.states: self.change_chats_folder(obj, kind)
+        elif kind in ("ChatsList", "TopicList"):
+            # Remove SELECTABLE state to prevent "not selected" announcement - KAO U WHATSAPP
+            obj.states.discard(State.SELECTABLE)
+        elif kind == "message":
+            # Message_list_item.parse_name stores who sent it on the object itself
+            clsList.insert(0, Message_list_item)
+        # Navigation: tab lists (settings categories, Emoji/GIFs/Stickers tabs, since Unigram 13.1 the
+        # Chats/Settings bar) are not messages. Their Enter and Space are no longer replaced:
+        # since Unigram 13.0 the focused button opens by itself (from PR #18)
+        return True
+
     def chooseNVDAObjectOverlayClasses(self, obj, clsList):
         try:
-            # A message can still be nameless when NVDA meets it, so a nameless one is checked by its structure
-            if obj.role == Role.LISTITEM and obj.isFocusable and (obj.name or _is_message_row(obj, obj.parent)):
-                parent = obj.parent
-                if parent.UIAAutomationId == "ChatFolders":
-                    self.tabs_folder_element = parent
-                    if conf.get("voiceFolderNames") and State.SELECTED in obj.states: self.change_chats_folder(obj, parent.UIAAutomationId)
-                    return True
-                elif parent.UIAAutomationId == "Navigation":
-                    # Tab lists (settings categories, Emoji/GIFs/Stickers tabs, since Unigram 13.1 the
-                    # Chats/Settings bar) are not messages. Their Enter and Space are no longer replaced:
-                    # since Unigram 13.0 the focused button opens by itself (from PR #18)
-                    return
-                elif parent.UIAAutomationId in ("ChatsList", "TopicList"):
-                    # Remove SELECTABLE state to prevent "not selected" announcement - KAO U WHATSAPP
-                    obj.states.discard(State.SELECTABLE)
-                    return
-                elif (obj.name or "").startswith("forumTopic {"):
-                    # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
-                    return
-                list_id = _holding_list_automation_id(obj, parent)
-                if list_id == "ScrollingHost":
-                    # The forum topic list, the settings and the stories look like the messages list,
-                    # but only the Messages list holds messages
-                    return
-                # We check whether the element contains phrases that will help us identify it as a message.
-                # Message_list_item.parse_name stores who sent it on the object itself.
-                keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
-                name = (obj.name or "")[-200:]
-                is_sent_or_received = keywords[3] in name or keywords[2] in name
-                if (
-                    is_sent_or_received
-                    or _is_message_row(obj, parent, list_id)
-                    # Older Unigram versions; a message outside the screen has no width here
-                    or (parent.role == Role.LISTITEM and _is_on_screen(parent) and parent.location.width > 800)
-                ):
-                    # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
-                    # a chat's "Messages" list are messages (from PR #18). None (unreadable) keeps the old behavior.
-                    if _has_ancestor_with_automation_id(obj, "Messages") is not False:
-                        clsList.insert(0, Message_list_item)
-            elif conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and obj.role == Role.EDITABLETEXT and obj.UIAAutomationId == "TextField":
+            if obj.role == Role.LISTITEM and self._choose_list_item_overlay(obj, clsList):
+                return
+            if conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and obj.role == Role.EDITABLETEXT and obj.UIAAutomationId == "TextField":
                 # Add processing for pressing the up arrow key to the message input field
                 clsList.insert(0, EditableText)
             elif obj.role == Role.BUTTON and obj.UIAAutomationId == "Profile":
@@ -2923,6 +3189,24 @@ class AppModule(appModuleHandler.AppModule):
         text = self.saved_items.get("last selected folder")
         if count_chats: text+= ", "+count_chats
         queueHandler.queueFunction(queueHandler.eventQueue, message, text)
+
+    @script(
+        # TRANSLATORS: Input help message for the diagnostic report, which users send to the developer
+        description=_("Copy a report for the developer of UnigramPlus about the focused element to the clipboard: whether UnigramPlus recognizes it as a message, and why"),
+        gesture="kb:NVDA+shift+F1"
+    )
+    def script_copy_diagnostic_report(self, gesture):
+        try:
+            report = _diagnostic_report(self, api.getFocusObject())
+        except Exception:
+            log.error("UnigramPlus could not make the diagnostic report", exc_info=True)
+            # TRANSLATORS: Message spoken when the diagnostic report could not be made
+            message(_("Could not make the report. The error is written to the NVDA log"))
+            return
+        log.info(report)
+        api.copyToClip(report)
+        # TRANSLATORS: Message spoken after the diagnostic report is copied to the clipboard
+        message(_("The report is copied. Paste it into a message to the developer of UnigramPlus"))
 
     @script(
         # TRANSLATORS: Input help message for copying broadcast data
