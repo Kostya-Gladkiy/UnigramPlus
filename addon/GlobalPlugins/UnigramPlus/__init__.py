@@ -291,14 +291,24 @@ class UnigramPlusSettings(SettingsPanel):
         "to_messages": _("Move focus to the last message in a chat"),
     }
     
+    @staticmethod
+    def _select(control, labels, value):
+        """Selects the label of value, or the first item when value has no label.
+        A missing label used to stop makeSettings halfway, and NVDA then showed the half-built
+        panel over another settings panel (the ini of the fork builds has values this version lacks)."""
+        if value in labels:
+            control.SetStringSelection(labels[value])
+        else:
+            control.SetSelection(0)
+
     def makeSettings(self, settingsSizer):
         settingsSizerHelper = gui.guiHelper.BoxSizerHelper(self, sizer=settingsSizer)
         # TRANSLATORS: Label for language selection combo box in settings
         self.lang = settingsSizerHelper.addLabeledControl(_("Interface language in Unigram:"), wx.Choice, choices=list(listLanguages.values()))
-        self.lang.SetStringSelection(listLanguages[conf.get("lang")])
+        self._select(self.lang, listLanguages, conf.get("lang"))
         # TRANSLATORS: Label for chat type announcement combo box in settings
         self.voiceTypeAfterChatName = settingsSizerHelper.addLabeledControl(_("Speak the type of chat in the chat list:"), wx.Choice, choices=[self.listVoiceTypeAfterChatName[item] for item in self.listVoiceTypeAfterChatName])
-        self.voiceTypeAfterChatName.SetStringSelection(self.listVoiceTypeAfterChatName[conf.get("voiceTypeAfterChatName")])
+        self._select(self.voiceTypeAfterChatName, self.listVoiceTypeAfterChatName, conf.get("voiceTypeAfterChatName"))
         
         # TRANSLATORS: Label for the list of chat list announcements in settings
         chat_list_announcements_label = _("Announce on chat list:")
@@ -327,11 +337,11 @@ class UnigramPlusSettings(SettingsPanel):
         
         # TRANSLATORS: Label for message sender announcement combo box in settings
         self.saySenderName = settingsSizerHelper.addLabeledControl(_("Say the sender's name in:"), wx.Choice, choices=[self.listSaySenderName[item] for item in self.listSaySenderName])
-        self.saySenderName.SetStringSelection(self.listSaySenderName[conf.get("saySenderName")])
+        self._select(self.saySenderName, self.listSaySenderName, conf.get("saySenderName"))
         # TRANSLATORS: Label for action when pressing up arrow in edit field combo box
         self.action_when_pressing_up_arrow_in_text_field = settingsSizerHelper.addLabeledControl(
             _("Action when pressing the up arrow in the message edit field"), wx.Choice, choices=list(self.list_actions_when_pressing_up_arrow_in_text_field.values()))
-        self.action_when_pressing_up_arrow_in_text_field.SetStringSelection(self.list_actions_when_pressing_up_arrow_in_text_field[conf.get("action_when_pressing_up_arrow_in_text_field")])
+        self._select(self.action_when_pressing_up_arrow_in_text_field, self.list_actions_when_pressing_up_arrow_in_text_field, conf.get("action_when_pressing_up_arrow_in_text_field"))
         # TRANSLATORS: Checkbox for announcing "Not seen" before message content
         self.unreadBeforeMessageContent = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Speak \"Not Seen\" before reading contents of a message")))
         self.unreadBeforeMessageContent.SetValue(conf.get("unreadBeforeMessageContent"))
@@ -351,10 +361,10 @@ class UnigramPlusSettings(SettingsPanel):
         self.confirmation_at_deletion.SetValue(conf.get("confirmation_at_deletion"))
         # TRANSLATORS: Label for voice message recording notification combo box
         self.voiceMessageRecordingIndicator = settingsSizerHelper.addLabeledControl(_("Set voice message recording notification method as:"), wx.Choice, choices=[self.listVoiceMessageRecordingIndicator[item] for item in self.listVoiceMessageRecordingIndicator])
-        self.voiceMessageRecordingIndicator.SetStringSelection(self.listVoiceMessageRecordingIndicator[conf.get("voiceMessageRecordingIndicator")])
+        self._select(self.voiceMessageRecordingIndicator, self.listVoiceMessageRecordingIndicator, conf.get("voiceMessageRecordingIndicator"))
         # TRANSLATORS: Label for progress bar announcement combo box
         self.voicingPerformanceIndicators = settingsSizerHelper.addLabeledControl(_("Select the progress bar notification level:"), wx.Choice, choices=[self.listVoicingPerformanceIndicators[item] for item in self.listVoicingPerformanceIndicators])
-        self.voicingPerformanceIndicators.SetStringSelection(self.listVoicingPerformanceIndicators[conf.get("voicingPerformanceIndicators")])
+        self._select(self.voicingPerformanceIndicators, self.listVoicingPerformanceIndicators, conf.get("voicingPerformanceIndicators"))
         # TRANSLATORS: Checkbox for reading URL descriptions
         self.actionDescriptionForLinks = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Read description of URLs attached to messages")))
         self.actionDescriptionForLinks.SetValue(conf.get("actionDescriptionForLinks"))

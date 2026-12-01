@@ -76,6 +76,10 @@ And remember that everyone who read this line thought that someone will definite
 
 ## List of changes:
 
+### Version 6.1.1
+
+* Fixed the UnigramPlus settings, which showed up mixed with other NVDA settings for those who had installed UnigramPlus 5.5 to 5.8.7 before. The settings saved by those versions are now converted, and for these users messages are again recognized when Unigram is in Chinese or Portuguese.
+
 ### Version 6.1.0
 
 * Added a typing sound: while the other side is typing, recording or sending something in the open chat, a sound plays in a loop. It can be turned off in the UnigramPlus settings.
