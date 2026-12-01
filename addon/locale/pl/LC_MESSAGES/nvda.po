@@ -1,9 +1,11 @@
+# Previous Polish translator: Zvonimir Stanecic.
 msgid ""
 msgstr ""
-"Project-Id-Version: UnigramPlus\n"
-"POT-Creation-Date: 2022-05-16 13:39+0300\n"
-"PO-Revision-Date: 2022-05-16 13:39+0300\n"
-"Last-Translator: zvonimir stanecic <zvonimirek222@yandex.com>\n"
+"Report-Msgid-Bugs-To: nvda-translations@groups.io\n"
+"Project-Id-Version: UnigramPlus 6.1.5\n"
+"POT-Creation-Date: 2026-12-01 21:39+0100\n"
+"PO-Revision-Date: 2026-12-01 21:40+0100\n"
+"Last-Translator: DJ Graco\n"
 "Language-Team: \n"
 "Language: pl\n"
 "MIME-Version: 1.0\n"
@@ -11,681 +13,1100 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 "
 "|| n%100>14) ? 1 : 2);\n"
-"X-Generator: Poedit 3.0.1\n"
 "X-Poedit-Basepath: ../../..\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins/UnigramPlus\n"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:19
+#: addon/appModules/cnf.py:12
 msgid "Arabic"
-msgstr ""
+msgstr "Arabski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:20
+#: addon/appModules/cnf.py:13
+msgid "Belarus"
+msgstr "Białoruski"
+
+#: addon/appModules/cnf.py:14
 msgid "Czech"
-msgstr ""
+msgstr "Czeski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:21
+#: addon/appModules/cnf.py:15
 msgid "English"
-msgstr ""
+msgstr "Angielski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:22
+#: addon/appModules/cnf.py:16
 msgid "French"
-msgstr ""
+msgstr "Francuski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:23
+#: addon/appModules/cnf.py:17
+msgid "Finnish"
+msgstr "Fiński"
+
+#: addon/appModules/cnf.py:18
+msgid "Slovak"
+msgstr "Słowacki"
+
+#: addon/appModules/cnf.py:19
+msgid "Norwegian"
+msgstr "Norweski"
+
+#: addon/appModules/cnf.py:20
 msgid "German"
-msgstr ""
+msgstr "Niemiecki"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:24
+#: addon/appModules/cnf.py:21
 msgid "Italian"
-msgstr ""
+msgstr "Włoski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:25
+#: addon/appModules/cnf.py:22
 msgid "Persian"
-msgstr ""
+msgstr "Perski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:26
+#: addon/appModules/cnf.py:23
 msgid "Polish"
-msgstr ""
+msgstr "Polski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:27
+#: addon/appModules/cnf.py:24
 msgid "Portuguese"
-msgstr ""
+msgstr "Portugalski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:28
+#: addon/appModules/cnf.py:25
 msgid "Russian"
-msgstr ""
+msgstr "Rosyjski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:29
+#: addon/appModules/cnf.py:26
 msgid "Spanish"
-msgstr ""
+msgstr "Hiszpański"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:30
+#: addon/appModules/cnf.py:27
 msgid "Turkish"
-msgstr ""
+msgstr "Turecki"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:31
+#: addon/appModules/cnf.py:28
 msgid "Ukrainian"
-msgstr ""
+msgstr "Ukraiński"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:32
+#: addon/appModules/cnf.py:29
 msgid "Croatian"
-msgstr ""
+msgstr "Chorwacki"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:33
+#: addon/appModules/cnf.py:30
 msgid "Serbian"
-msgstr ""
+msgstr "Serbski"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:76
-#, fuzzy
-#| msgid "Video call unavailable"
-msgid "No updates available"
-msgstr "Rozmowa wideo niedostępna"
+#: addon/appModules/cnf.py:31
+msgid "Chinese (Traditional)"
+msgstr "Chiński (tradycyjny)"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:77
-#: GlobalPlugins/UnigramPlus/__init__.py:88
-#: GlobalPlugins/UnigramPlus/__init__.py:96
-msgid "UnigramPlus update"
-msgstr ""
+#: addon/appModules/cnf.py:32
+msgid "Romanian"
+msgstr "Rumuński"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:87
-msgid ""
-"A new version of the add-on is available. Would you like to update "
-"UnigramPlus to version %version?"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:146
-msgid "Before chat name"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:147
-msgid "After chat name"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:148
-msgid "Do not speak chat type"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:151
-msgid "Revert to standard behavior of voice message recordingmes"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:152
-msgid "Text notification"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:153
-msgid "sound notification"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:156 appModules/unigram.py:656
-msgid "Announce all progress bars"
-msgstr "czytanie wszystkich pasków postępu"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:157 appModules/unigram.py:662
-msgid "Do not announce any progress bars"
-msgstr "Nie czytaj żadnych pasków postępu"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:158
-#, fuzzy
-#| msgid "Announce all progress bars"
-msgid "Announce some progress bars"
-msgstr "czytanie wszystkich pasków postępu"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:161
-msgid "Do not say at all"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:162
-msgid "Only in sent messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:163
-msgid "Only in received messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:164
-msgid "In all messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:169
-msgid "Interface language in Unigram:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:172
-msgid "Speak chat type in the chat list:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:175
-msgid "say sender's name in:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:178
-msgid "Speak \"Not Seen\" before reading contents of a message"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:182
-msgid "Speak folder names when switching between them"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:186
-msgid "Notify about deleting a message and a chat by sound"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:190
-msgid "Display confirmation dialog when deleting messages and chats"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:194
-#, fuzzy
-#| msgid "Voice message recording notifications are set to text"
-msgid "Set method of voice message recording notification as:"
-msgstr "Powiadomienia o nagrywaniu wiadomości głosowych są ustawione na tekst"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:197
-msgid "Select level of notification of progress bars: "
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:200
-msgid "Read description of URLs attached to messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:204
-msgid "Read full description of a video in YouTube URLs"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:208
-msgid "Announces if there are replies for you in the group"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:212
-msgid "Announce the presence of reaction in the messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:216
-msgid "Reply to messages by pressing  Enter"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:220
-msgid ""
-"Check this box if the voice message recording function or changing voice "
-"message playback speed function don't work correctly"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:224
-msgid "Check for updates of UnigramPlus when NVDA is started"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:229
-msgid "Check for updates"
-msgstr ""
-
-#: appModules/unigram.py:58
+#: addon/appModules/data.py:51
 msgid "Back"
-msgstr ""
+msgstr "Wstecz"
 
-#: appModules/unigram.py:59
+#: addon/appModules/data.py:52
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
-#: appModules/unigram.py:60
+#: addon/appModules/data.py:53
 msgid "Attach"
-msgstr ""
+msgstr "Załącz"
 
-#: appModules/unigram.py:61
+#: addon/appModules/data.py:54
 msgid "Edit"
-msgstr ""
+msgstr "Edytuj"
 
-#: appModules/unigram.py:62
+#. TRANSLATORS: Label for photo media type
+#: addon/appModules/data.py:55 addon/appModules/unigram.py:534
+#: addon/appModules/unigram.py:547
 msgid "Photo"
-msgstr ""
+msgstr "Zdjęcie"
 
-#: appModules/unigram.py:63 appModules/unigram.py:790
+#. TRANSLATORS: Label for image media type
+#: addon/appModules/data.py:56 addon/appModules/unigram.py:2415
 msgid "Image"
-msgstr ""
+msgstr "Obraz"
 
-#: appModules/unigram.py:64
+#: addon/appModules/data.py:57
 msgid "Invite link"
-msgstr ""
+msgstr "Link z zaproszeniem"
 
-#: appModules/unigram.py:65
+#: addon/appModules/data.py:58
 msgid "Choose time"
-msgstr ""
+msgstr "Wybierz czas"
 
-#: appModules/unigram.py:66
+#: addon/appModules/data.py:59
 msgid "Title field"
-msgstr ""
+msgstr "Pole tytułu"
 
-#: appModules/unigram.py:69
+#: addon/appModules/data.py:63
+msgid "Go to next reaction"
+msgstr "Przejdź do następnej reakcji"
+
+#: addon/appModules/data.py:64
 msgid "Insert emojis"
-msgstr ""
+msgstr "Wstaw emoji"
 
-#: appModules/unigram.py:70
+#: addon/appModules/data.py:65
 msgid "Done"
-msgstr ""
+msgstr "Gotowe"
 
-#: appModules/unigram.py:71
+#: addon/appModules/data.py:66
 msgid "Next"
-msgstr ""
+msgstr "Dalej"
 
-#: appModules/unigram.py:72
+#: addon/appModules/data.py:67
 msgid "Merge files"
-msgstr ""
+msgstr "Scal pliki"
 
-#: appModules/unigram.py:73
+#: addon/appModules/data.py:68
 msgid "Search"
-msgstr ""
+msgstr "Szukaj"
 
-#: appModules/unigram.py:74
+#: addon/appModules/data.py:69
 msgid "Delete"
-msgstr ""
+msgstr "Usuń"
 
-#: appModules/unigram.py:75
+#: addon/appModules/data.py:70
 msgid "Close"
-msgstr ""
+msgstr "Zamknij"
 
-#: appModules/unigram.py:141
-msgid "Chat list not found"
-msgstr "Nie znaleziono listy czatów"
+#. Remove muted text from chat name
+#: addon/appModules/data.py:71 addon/appModules/unigram.py:2115
+msgid "Muted"
+msgstr "Wyciszony"
 
-#: appModules/unigram.py:155
-msgid "Increase/decrease voice message playback speed"
-msgstr "zwiększa/zmniejsza szybkość odtwarzania wiadomości głosowych"
+#. TRANSLATORS: Label for online status in chat list
+#: addon/appModules/data.py:144
+msgid "online"
+msgstr "online"
 
-#: appModules/unigram.py:164 appModules/unigram.py:175
-#: appModules/unigram.py:185 appModules/unigram.py:1074
-#: appModules/unigram.py:1096 appModules/unigram.py:1127
-msgid "Nothing is playing right now"
-msgstr "Teraz nic nie jest odtwarzane"
+#: addon/appModules/telegramDesctop.py:29
+msgid "Перейти до чатів"
+msgstr "Przenosi fokus do listy czatów"
 
-#: appModules/unigram.py:167
-msgid "Close audio player"
-msgstr "Zamknij odtwarzacz"
+#: addon/appModules/telegramDesctop.py:43
+msgid "Перейти до повідомлень"
+msgstr "Przenosi fokus do listy wiadomości"
 
-#: appModules/unigram.py:174
-msgid "Audio player has been closed"
-msgstr "Odtwarzacz został zamknięty"
+#: addon/appModules/telegramDesctop.py:58
+msgid "Перейти до поля вводу повідомлень"
+msgstr "Przenosi fokus do pola edycji wiadomości"
 
-#: appModules/unigram.py:178
-msgid "Play/pause the voice message that is currently playing"
-msgstr "Odtwarzanie/wstrzymywanie aktualnie otwieranej wiadomości głosowej"
-
-#: appModules/unigram.py:210
-msgid "Move focus to chat list"
-msgstr "przenosi fokus do listy czatów"
-
-#: appModules/unigram.py:222
-msgid "Chat list is empty"
-msgstr "Lista czatów jest pusta"
-
-#: appModules/unigram.py:225
-msgid "Move focus to the last message in the chat"
-msgstr "przenosi fokus do ostatniej wiadomości na czacie"
-
-#: appModules/unigram.py:237 appModules/unigram.py:265
-#: appModules/unigram.py:686 appModules/unigram.py:700
-msgid "This chat is empty"
-msgstr "Ten czat jest pusty"
-
-#: appModules/unigram.py:238 appModules/unigram.py:255
-#: appModules/unigram.py:262 appModules/unigram.py:474
-#: appModules/unigram.py:682
-msgid "No open chat"
-msgstr "Brak otwartego czatu"
-
-#: appModules/unigram.py:241
-msgid ""
-"Read profile name and status in a public chat. Press twice to switch between "
-"\"Turn on tracking chat activity until closing of the app\", \"Turn tracking "
-"chat activity on\" and \"Turn tracking chat activity off\""
-msgstr ""
-"odczytuje nazwę i stan profilu na czacie publicznym. Naciśnij dwukrotnie, "
-"aby przełączyć się między \"Włącz śledzenie aktywności czatu do momentu "
-"zamknięcia aplikacji\", \"Włącz śledzenie aktywności czatu\" i \"Wyłącz "
-"śledzenie aktywności czatu\""
-
-#: appModules/unigram.py:258
-msgid "Move focus to 'unread messages' label"
-msgstr "Przenoszenie fokusu do znacznika \"nieprzeczytane wiadomości\""
-
-#: appModules/unigram.py:275
-msgid "There are no unread messages in this chat"
-msgstr "w tym czacie nie ma nieprzeczytanych wiadomości"
-
-#: appModules/unigram.py:278
-msgid "Call  if it is a contact or enter voice chat if it is a group"
-msgstr ""
-"Zadzwoń, jeśli jest to kontakt lub utwórz czat głosowy, jeśli jest to grupa"
-
-#: appModules/unigram.py:282
-msgid "Call unavailable"
-msgstr "Połączenie niedostępne"
-
-#: appModules/unigram.py:285
-msgid "Press video call button"
-msgstr "Naciśnij przycisk rozmowy wideo"
-
-#: appModules/unigram.py:289
-msgid "Video call unavailable"
-msgstr "Rozmowa wideo niedostępna"
-
-#: appModules/unigram.py:292
-msgid ""
-"Press \"Instant view\" button, if it is contained in the current message"
-msgstr ""
-"Naciśnij przycisk \"Instant view\", jeśli jest on zawarty w bieżącej "
-"wiadomości"
-
-#: appModules/unigram.py:309
-msgid "Accept call"
-msgstr "Odbierz połączenie"
-
-#: appModules/unigram.py:318
-msgid ""
-"Press \"Decline call\" button  if there is an incoming call, \"End call\" "
-"button if a call is in progress or leave voice chat if it is active."
-msgstr ""
-"Naciśnij przycisk \"Odrzuć połączenie\", jeśli jest połączenie przychodzące, "
-"przycisk \"Zakończ połączenie\", jeśli połączenie jest w toku lub opuść czat "
-"głosowy, jeśli jest aktywny."
-
-#: appModules/unigram.py:337
-msgid "Press \"Enable/disable microphone\" button"
-msgstr "Naciśnij przycisk \"Włącz/wyłącz mikrofon\""
-
-#: appModules/unigram.py:365
-msgid "Press \"Enable/disable camera\" button"
-msgstr "Naciśnij przycisk \"Włącz/wyłącz kamerę\""
-
-#: appModules/unigram.py:384
+#. TRANSLATORS: Status message when camera is turned on
+#: addon/appModules/unigram.py:425 addon/appModules/unigram.py:1737
 msgid "Camera on"
-msgstr "Kamera włączony"
+msgstr "Kamera włączona"
 
-#: appModules/unigram.py:386
+#. TRANSLATORS: Status message when camera is turned off
+#: addon/appModules/unigram.py:425 addon/appModules/unigram.py:1740
 msgid "Camera off"
 msgstr "Kamera wyłączona"
 
-#: appModules/unigram.py:396
-msgid "Copy message if it contains text"
-msgstr "Skopiuj wiadomość, jeśli zawiera tekst"
+#. TRANSLATORS: Input help message for announcing the original message that was replied to
+#: addon/appModules/unigram.py:444
+msgid "Announce the original message, the message that was replied to"
+msgstr "Odczytuje wiadomość, na którą odpowiada bieżąca wiadomość"
 
-#: appModules/unigram.py:403
-msgid "Message copied"
-msgstr "Wiadomość skopiowana"
+#. TRANSLATORS: Input help message for showing message text in a popup window
+#: addon/appModules/unigram.py:459
+msgid "Show message text in popup window"
+msgstr "Wyświetla tekst wiadomości w wyskakującym oknie"
 
-#: appModules/unigram.py:406
-msgid "Link copied"
-msgstr ""
-
-#: appModules/unigram.py:411
+#. TRANSLATORS: Message spoken when a message doesn't contain text
+#. TRANSLATORS: Message spoken when message doesn't contain text
+#: addon/appModules/unigram.py:466 addon/appModules/unigram.py:1768
 msgid "This message does not contain text"
 msgstr "Ta wiadomość nie zawiera tekstu"
 
-#: appModules/unigram.py:413
-#, fuzzy
-#| msgid "Copy message if it contains text"
-msgid "Copy messages while maintaining formatting"
-msgstr "Skopiuj wiadomość, jeśli zawiera tekst"
+#. TRANSLATORS: Title for popup window showing message text
+#: addon/appModules/unigram.py:469
+msgid "message text"
+msgstr "Tekst wiadomości"
 
-#: appModules/unigram.py:418
+#. TRANSLATORS: Input help message for opening comments
+#: addon/appModules/unigram.py:473
+msgid "Open comments"
+msgstr "Otwiera komentarze"
+
+#. TRANSLATORS: Message spoken when button to open comments is not found
+#: addon/appModules/unigram.py:487
+msgid "Button to open comments not found"
+msgstr "Nie znaleziono przycisku do otwierania komentarzy"
+
+#. TRANSLATORS: Input help message for editing a message
+#: addon/appModules/unigram.py:491
+msgid "Edit message"
+msgstr "Edytuje wiadomość"
+
+#. TRANSLATORS: Input help message for replying to a message
+#: addon/appModules/unigram.py:503
+msgid "Reply to message"
+msgstr "Odpowiada na wiadomość"
+
+#. TRANSLATORS: Label for video media type
+#. TRANSLATORS: Status message for video recording
+#: addon/appModules/unigram.py:536 addon/appModules/unigram.py:547
+#: addon/appModules/unigram.py:1922
+msgid "Video"
+msgstr "Wideo"
+
+#. TRANSLATORS: Generic label for media without specific type
+#: addon/appModules/unigram.py:549
+msgid "Media"
+msgstr "Multimedia"
+
+#. TRANSLATORS: Input help message for announcing message time and reactions
+#: addon/appModules/unigram.py:569
 msgid ""
-"Move focus to the edit field. If focus is already in the edit field, after "
-"pressing the hotkeys it will move to where it was previously"
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
 msgstr ""
-"Przenosi fokus do pole edycji. Jeśli fokus znajduje się już w polu edycji, "
-"po naciśnięciu skrótu zostanie ona przemieszczająca się do miejsca, w którym "
-"znajdowała się wcześniej"
+"Ogłasza czas wysłania lub odebrania wiadomości, a także listę reakcji. "
+"Dwukrotne naciśnięcie skrótu przełącza tryb ogłaszania tych informacji."
 
-#: appModules/unigram.py:434
-msgid "Message input field not found"
-msgstr "Nie znaleziono pola do wprowadzania wiadomości"
-
-#: appModules/unigram.py:437
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is enabled
+#: addon/appModules/unigram.py:579
+msgid "Announcement of message time and reactions is enabled."
 msgstr ""
-"naciska przycisk \"Więcej opcji\" w otwartym czacie, czacie głosowym lub "
-"oknie połączenia"
+"Ogłaszanie czasu wysłania lub odebrania wiadomości oraz reakcji jest "
+"włączone."
 
-#: appModules/unigram.py:445
+#. TRANSLATORS: Message spoken when announcement of message time and reactions is disabled
+#: addon/appModules/unigram.py:582
+msgid "Announcement of message time and reactions is disabled."
+msgstr ""
+"Ogłaszanie czasu wysłania lub odebrania wiadomości oraz reakcji jest "
+"wyłączone."
+
+#. TRANSLATORS: Input help message for changing voice message playback speed
+#: addon/appModules/unigram.py:1100
+msgid "Increase/decrease the playback speed of voice messages"
+msgstr "Zwiększa lub zmniejsza szybkość odtwarzania wiadomości głosowych"
+
+#. TRANSLATORS: Message spoken when nothing is playing
+#: addon/appModules/unigram.py:1112 addon/appModules/unigram.py:1149
+#: addon/appModules/unigram.py:1164 addon/appModules/unigram.py:3078
+msgid "Nothing is playing right now"
+msgstr "Teraz nic nie jest odtwarzane"
+
+#. TRANSLATORS: Input help message for closing audio player
+#: addon/appModules/unigram.py:1136
+msgid "Close audio player"
+msgstr "Zamyka odtwarzacz audio"
+
+#. TRANSLATORS: Message spoken when audio player is closed
+#: addon/appModules/unigram.py:1146
+msgid "The audio player has been closed"
+msgstr "Odtwarzacz został zamknięty"
+
+#. TRANSLATORS: Input help message for pausing voice messages
+#: addon/appModules/unigram.py:1153
+msgid "Play/pause the voice message currently playing"
+msgstr "Wznawia lub wstrzymuje odtwarzanie wiadomości głosowej"
+
+#. TRANSLATORS: Input help message for moving focus to chat list
+#: addon/appModules/unigram.py:1333
+msgid "Move focus to chat list"
+msgstr "Przenosi fokus do listy czatów"
+
+#. TRANSLATORS: Message spoken when chat list is not found
+#: addon/appModules/unigram.py:1352
+msgid "Chat list not found"
+msgstr "Nie znaleziono listy czatów"
+
+#. TRANSLATORS: Message spoken when chat list is empty
+#: addon/appModules/unigram.py:1362
+msgid "Chat list is empty"
+msgstr "Lista czatów jest pusta"
+
+#. TRANSLATORS: Input help message for moving focus to last message
+#: addon/appModules/unigram.py:1366
+msgid "Move focus to the last message in an open chat"
+msgstr "Przenosi fokus do ostatniej wiadomości w otwartym czacie"
+
+#. TRANSLATORS: Message spoken when chat is empty
+#: addon/appModules/unigram.py:1382 addon/appModules/unigram.py:1551
+#: addon/appModules/unigram.py:2187 addon/appModules/unigram.py:2201
+msgid "This chat is empty"
+msgstr "Ten czat jest pusty"
+
+#. TRANSLATORS: Message spoken when no open chat is found
+#: addon/appModules/unigram.py:1397 addon/appModules/unigram.py:1535
+#: addon/appModules/unigram.py:1548 addon/appModules/unigram.py:1885
+#: addon/appModules/unigram.py:2182
+msgid "No open chat"
+msgstr "Brak otwartego czatu"
+
+#. TRANSLATORS: Input help message for moving focus to chat folders list
+#: addon/appModules/unigram.py:1401
+msgid "Move focus to list of chat folders"
+msgstr "Przenosi fokus do listy folderów czatów"
+
+#. TRANSLATORS: Message spoken when chat folder list is not found
+#: addon/appModules/unigram.py:1413 addon/appModules/unigram.py:1423
+#: addon/appModules/unigram.py:1426
+msgid "Chat folder list not found"
+msgstr "Nie znaleziono listy folderów czatów"
+
+#. TRANSLATORS: Input help message for moving focus to threads list
+#: addon/appModules/unigram.py:1464
+msgid "Move focus to the list of group threads"
+msgstr "Przenosi fokus do listy wątków grupy"
+
+#. TRANSLATORS: Message spoken when no list with threads is found
+#: addon/appModules/unigram.py:1472
+msgid "No list with threads was found"
+msgstr "Nie znaleziono listy wątków"
+
+#. TRANSLATORS: Input help message for moving focus to open profile
+#: addon/appModules/unigram.py:1495
+msgid "Move focus to open profile"
+msgstr "Przenosi fokus do otwartego profilu"
+
+#. TRANSLATORS: Message spoken when there is no open profile
+#: addon/appModules/unigram.py:1503
+msgid "There is no open profile"
+msgstr "Nie ma otwartego profilu"
+
+#. TRANSLATORS: Input help message for announcing profile name and status
+#: addon/appModules/unigram.py:1507
+msgid "Announce the name and status of an open chat"
+msgstr "Ogłasza nazwę i status otwartego czatu"
+
+#. TRANSLATORS: Message spoken when chat activity tracking is enabled
+#: addon/appModules/unigram.py:1514
+msgid "Chat activity tracking is enabled"
+msgstr "Śledzenie aktywności czatu jest włączone"
+
+#. TRANSLATORS: Message spoken when chat activity tracking is disabled
+#: addon/appModules/unigram.py:1517
+msgid "Chat activity tracking is disabled"
+msgstr "Śledzenie aktywności czatu jest wyłączone"
+
+#. TRANSLATORS: Input help message for moving focus to unread messages label
+#: addon/appModules/unigram.py:1539
+msgid "Move focus to 'unread messages' label"
+msgstr "Przenosi fokus do etykiety „nieprzeczytane wiadomości”"
+
+#. TRANSLATORS: Message spoken when there are no unread messages in chat
+#: addon/appModules/unigram.py:1563
+msgid "There are no unread messages in this chat"
+msgstr "W tym czacie nie ma nieprzeczytanych wiadomości"
+
+#. TRANSLATORS: Input help message for making calls
+#: addon/appModules/unigram.py:1567
+msgid "Call if it's a contact, or enter a voice chat if it's a group"
+msgstr ""
+"Nawiązuje połączenie, jeśli otwarty jest kontakt, lub dołącza do czatu "
+"głosowego, jeśli otwarta jest grupa"
+
+#. TRANSLATORS: Message spoken when call is unavailable
+#: addon/appModules/unigram.py:1576
+msgid "Call unavailable"
+msgstr "Połączenie niedostępne"
+
+#. TRANSLATORS: Input help message for making video calls
+#: addon/appModules/unigram.py:1580
+msgid "Press the video call button"
+msgstr "Naciska przycisk rozmowy wideo"
+
+#. TRANSLATORS: Message spoken when video call is not available
+#: addon/appModules/unigram.py:1588
+msgid "Video call not available"
+msgstr "Rozmowa wideo niedostępna"
+
+#. TRANSLATORS: Input help message for opening instant view
+#: addon/appModules/unigram.py:1592
+msgid "Press \"Instant view\" button, if it is included in the current message"
+msgstr ""
+"Naciska przycisk „Instant View”, jeśli znajduje się on w bieżącej "
+"wiadomości"
+
+#. TRANSLATORS: Message spoken when button is not found
+#: addon/appModules/unigram.py:1607 addon/appModules/unigram.py:1710
+#: addon/appModules/unigram.py:1744 addon/appModules/unigram.py:1801
+#: addon/appModules/unigram.py:1838 addon/appModules/unigram.py:1850
+#: addon/appModules/unigram.py:3182 addon/appModules/unigram.py:3298
+#: addon/appModules/unigram.py:3315 addon/appModules/unigram.py:3331
 msgid "Button not found"
 msgstr "Nie znaleziono przycisku"
 
-#: appModules/unigram.py:448
-msgid "Open navigation menu"
-msgstr "Otwórz menu nawigacyjne"
+#. TRANSLATORS: Input help message for muting/unmuting microphone
+#: addon/appModules/unigram.py:1685
+msgid "Press \"Mute/unmute microphone\" button"
+msgstr "Naciska przycisk „Wycisz/włącz mikrofon”"
 
-#: appModules/unigram.py:454
-msgid "Navigation menu unavailable"
+#. TRANSLATORS: Input help message for enabling/disabling camera
+#: addon/appModules/unigram.py:1714
+msgid "Press \"Enable/disable camera\" button"
+msgstr "Naciska przycisk „Włącz/wyłącz kamerę”"
+
+#. TRANSLATORS: Input help message for copying messages or links
+#: addon/appModules/unigram.py:1749
+msgid ""
+"Copy the message if it contains text. If the focus is on a link, the link "
+"will be copied"
+msgstr ""
+"Kopiuje wiadomość, jeśli zawiera tekst. Jeśli fokus znajduje się na "
+"linku, kopiuje link"
+
+#. TRANSLATORS: Message spoken when link is copied
+#: addon/appModules/unigram.py:1760
+msgid "Link copied"
+msgstr "Link skopiowany"
+
+#. TRANSLATORS: Message spoken when message is copied
+#: addon/appModules/unigram.py:1774
+msgid "Message copied"
+msgstr "Wiadomość skopiowana"
+
+#. TRANSLATORS: Input help message for copying messages with formatting
+#: addon/appModules/unigram.py:1783
+msgid "Copy messages with formatting preserved"
+msgstr "Kopiuje wiadomość z zachowaniem formatowania"
+
+#. TRANSLATORS: Input help message for opening more options
+#: addon/appModules/unigram.py:1792
+msgid ""
+"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgstr ""
+"Naciska przycisk „Więcej opcji” w otwartym czacie, czacie głosowym lub "
+"oknie połączenia"
+
+#. TRANSLATORS: Input help message for moving focus to message input field
+#: addon/appModules/unigram.py:1805
+msgid ""
+"Move the focus to the edit field. If the focus is already in the edit field, "
+"then after pressing the hotkey, it will move to where it was before"
+msgstr ""
+"Przenosi fokus do pola edycji wiadomości. Jeśli fokus już się w nim "
+"znajduje, przenosi go z powrotem do poprzednio aktywnego elementu"
+
+#. TRANSLATORS: Message spoken when message input field is not found
+#: addon/appModules/unigram.py:1826
+msgid "Message input field not found"
+msgstr "Nie znaleziono pola do wprowadzania wiadomości"
+
+#. TRANSLATORS: Input help message for attaching files
+#: addon/appModules/unigram.py:1830
+msgid "Press \"Attach file\" button"
+msgstr "Naciska przycisk „Załącz plik”"
+
+#. TRANSLATORS: Input help message for starting new conversation
+#: addon/appModules/unigram.py:1842
+msgid "Press \"New conversation\" button"
+msgstr "Naciska przycisk „Nowa rozmowa”"
+
+#. TRANSLATORS: Input help message for opening navigation menu
+#: addon/appModules/unigram.py:1854
+msgid "Open navigation menu"
+msgstr "Otwiera menu nawigacyjne"
+
+#. TRANSLATORS: Message spoken when navigation menu is not available
+#: addon/appModules/unigram.py:1865
+msgid "Navigation menu not available"
 msgstr "Menu nawigacyjne niedostępne"
 
-#: appModules/unigram.py:457
-msgid "Open comments"
-msgstr ""
-
-#: appModules/unigram.py:464
-msgid "No opening comments buttons found"
-msgstr ""
-
-#: appModules/unigram.py:467
+#. TRANSLATORS: Input help message for opening current chat profile
+#: addon/appModules/unigram.py:1869
 msgid "Open current chat profile"
-msgstr ""
+msgstr "Otwiera profil bieżącego czatu"
 
-#: appModules/unigram.py:490
+#. TRANSLATORS: Message spoken when voice message recording is not available
+#: addon/appModules/unigram.py:1904
 msgid ""
-"Recording a voice message will not be possible until the edit field becomes "
-"empty"
-msgstr ""
-"Nagrywanie wiadomości głosowej nie będzie możliwe, dopóki pole edycji nie "
-"stanie się puste"
+"Recording a voice message will not be available until the edit field is empty"
+msgstr "Aby nagrać wiadomość głosową, opróżnij pole edycji wiadomości"
 
-#: appModules/unigram.py:497
+#. TRANSLATORS: Message spoken when voice message recording is sent
+#: addon/appModules/unigram.py:1913
 msgid "Record sent"
 msgstr "Nagranie wysłane"
 
-#: appModules/unigram.py:502
-msgid "Video"
-msgstr ""
-
-#: appModules/unigram.py:503
+#. TRANSLATORS: Status message for audio recording
+#: addon/appModules/unigram.py:1925
 msgid "Audio"
-msgstr ""
+msgstr "Dźwięk"
 
-#: appModules/unigram.py:520
-msgid "Voice message recording notifications are set to text"
-msgstr "Powiadomienia o nagrywaniu wiadomości głosowych są ustawione na tekst"
+#. TRANSLATORS: Message spoken when voice recording notifications are set to text
+#: addon/appModules/unigram.py:1941
+msgid "Voice recording notifications set to text"
+msgstr "Powiadomienia o nagrywaniu wiadomości głosowych: tekstowe"
 
-#: appModules/unigram.py:523
-msgid "Voice message recording notifications are set to sounds"
-msgstr ""
-"Powiadomienia o nagrywaniu wiadomości głosowych są ustawione na dźwięki"
+#. TRANSLATORS: Message spoken when voice recording notifications are set to sounds
+#: addon/appModules/unigram.py:1945
+msgid "Voice recording notifications set to sounds"
+msgstr "Powiadomienia o nagrywaniu wiadomości głosowych: dźwiękowe"
 
-#: appModules/unigram.py:526
-msgid "Voice message recording has standard behavior"
-msgstr "Nagrywanie wiadomości głosowych ma standardowe zachowanie"
+#. TRANSLATORS: Message spoken when voice message recording has standard behavior
+#: addon/appModules/unigram.py:1949
+msgid "Recording voice messages has standard behavior"
+msgstr "Przywrócono standardowe zachowanie nagrywania wiadomości głosowych"
 
-#: appModules/unigram.py:534
-msgid "Record canceled"
-msgstr "Nagrywanie zakończone"
+#. TRANSLATORS: Message spoken when reply is canceled
+#: addon/appModules/unigram.py:1961
+msgid "Reply canceled"
+msgstr "Anulowano odpowiedź"
 
-#: appModules/unigram.py:561
-msgid "Right answer"
-msgstr ""
+#. TRANSLATORS: Message spoken when edit is canceled
+#: addon/appModules/unigram.py:1964
+msgid "Edit canceled"
+msgstr "Anulowano edycję wiadomości"
 
-#: appModules/unigram.py:564
+#. TRANSLATORS: Label for answer options in surveys
+#: addon/appModules/unigram.py:2008
 msgid "Answer options"
-msgstr ""
+msgstr "Opcje odpowiedzi"
 
-#: appModules/unigram.py:577
+#. TRANSLATORS: Label for sender when message is sent by user
+#: addon/appModules/unigram.py:2031
 msgid "You"
-msgstr ""
+msgstr "Ty"
 
-#: appModules/unigram.py:595
-msgid "Not sent"
-msgstr "Nie wysłane"
-
-#: appModules/unigram.py:607
-msgid "Contains a reaction"
-msgstr ""
-
-#: appModules/unigram.py:609
+#. TRANSLATORS: Label for selected message
+#: addon/appModules/unigram.py:2070
 msgid "Selected"
-msgstr "Wybrane"
+msgstr "Zaznaczono"
 
-#: appModules/unigram.py:634
-msgid "there are replies for you"
-msgstr ""
+#. Remove premium text from chat name
+#: addon/appModules/unigram.py:2099
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:324
+msgid "Premium account"
+msgstr "Konto Premium"
 
-#: appModules/unigram.py:643
-msgid "Chat activity tracking disabled"
-msgstr "Śledzenie aktywności na czacie wyłączone"
+#. Remove verified text from chat name
+#: addon/appModules/unigram.py:2107
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:325
+msgid "Verified account"
+msgstr "Zweryfikowane konto"
 
-#: appModules/unigram.py:646
-msgid "Chat activity tracking is on until closing of the app"
-msgstr ""
-"Śledzenie aktywności na czacie jest włączone do momentu zamknięcia aplikacji"
+#. Remove pinned text first to avoid duplicates
+#. Remove pinned text if setting is disabled
+#: addon/appModules/unigram.py:2126 addon/appModules/unigram.py:2135
+#: addon/appModules/unigram.py:2137 addon/appModules/unigram.py:2140
+msgid "Pinned"
+msgstr "Przypięty"
 
-#: appModules/unigram.py:649
-msgid "Chat activity tracking enabled"
-msgstr "Włączone śledzenie aktywności na czacie"
-
-#: appModules/unigram.py:652
+#. TRANSLATORS: Input help message for toggling progress bar announcements
+#: addon/appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
-msgstr "przełącza czytanie pasków postępu"
+msgstr "Przełącza tryb ogłaszania pasków postępu"
 
-#: appModules/unigram.py:659
-msgid "Announce all progress bars except voice message playback progress bar"
-msgstr ""
-"czytanie wszystkich pasków postępu z wyjątkiem paska postępu odtwarzania "
-"wiadomości głosowych"
+#. TRANSLATORS: Message spoken when all progress bars are announced
+#: addon/appModules/unigram.py:2169
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:279
+msgid "Announce all progress bars"
+msgstr "Ogłaszanie wszystkich pasków postępu"
 
-#: appModules/unigram.py:796
+#. TRANSLATORS: Message spoken when no progress bars are announced
+#: addon/appModules/unigram.py:2173
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:280
+msgid "Do not announce any progress bars"
+msgstr "Bez ogłaszania pasków postępu"
+
+#. TRANSLATORS: Button label for repeat in scheduled messages dialog
+#: addon/appModules/unigram.py:2328
+msgid "Repeat"
+msgstr "Powtarzaj"
+
+#. TRANSLATORS: Label for editing mode in message input field
+#: addon/appModules/unigram.py:2425
 msgid "Editing"
-msgstr ""
+msgstr "Edycja"
 
-#: appModules/unigram.py:797
-msgid "Answer"
-msgstr ""
+#. TRANSLATORS: Label for reply mode in message input field
+#: addon/appModules/unigram.py:2428
+msgid "Reply"
+msgstr "Odpowiedź"
 
-#: appModules/unigram.py:804
+#. TRANSLATORS: Label for duration of media file
+#: addon/appModules/unigram.py:2439
 msgid "Duration"
-msgstr ""
+msgstr "Czas trwania"
 
-#: appModules/unigram.py:805
+#. TRANSLATORS: Label for size of media file
+#: addon/appModules/unigram.py:2442
 msgid "Size"
-msgstr ""
+msgstr "Rozmiar"
 
-#: appModules/unigram.py:911
-msgid "Delete message or chat"
-msgstr ""
+#. TRANSLATORS: Button label for enabling video
+#: addon/appModules/unigram.py:2456
+msgid "Enable video"
+msgstr "Włącz wideo"
 
-#: appModules/unigram.py:914
-msgid "Delete message or chat on both sides"
-msgstr ""
+#. TRANSLATORS: Button label for disabling video
+#: addon/appModules/unigram.py:2459
+msgid "Disable video"
+msgstr "Wyłącz wideo"
 
-#: appModules/unigram.py:932 appModules/unigram.py:943
-msgid "Inline results not detected"
-msgstr ""
+#. TRANSLATORS: Input help message for deleting messages or chats
+#: addon/appModules/unigram.py:2681
+msgid "Delete a message or chat"
+msgstr "Usuwa wiadomość lub czat"
 
-#: appModules/unigram.py:954
-msgid "Reply to the message"
-msgstr ""
+#. TRANSLATORS: Input help message for deleting messages from both sides
+#: addon/appModules/unigram.py:2689
+msgid "Delete message or chat from both sides"
+msgstr "Usuwa wiadomość lub czat po obu stronach"
 
-#: appModules/unigram.py:957
-msgid "Edit the message"
-msgstr ""
-
-#: appModules/unigram.py:960
+#. TRANSLATORS: Input help message for switching to selection mode
+#: addon/appModules/unigram.py:2698
 msgid "Switch to selection mode"
 msgstr ""
+"Włącza tryb zaznaczania wiadomości. W tym trybie zaznacza bieżącą "
+"wiadomość lub usuwa jej zaznaczenie"
 
-#: appModules/unigram.py:963
-msgid "Forward the message"
-msgstr ""
+#. TRANSLATORS: Input help message for forwarding messages
+#: addon/appModules/unigram.py:2711
+msgid "Forward message"
+msgstr "Przesyła wiadomość dalej"
 
-#: appModules/unigram.py:966
-msgid "Mark the chat as read"
-msgstr ""
+#. TRANSLATORS: Input help message for marking chats as read
+#: addon/appModules/unigram.py:2719
+msgid "Mark a chat as read"
+msgstr "Oznacza czat jako przeczytany lub nieprzeczytany"
 
-#: appModules/unigram.py:969
-msgid "Save file as..."
-msgstr ""
+#. TRANSLATORS: Input help message for saving files
+#: addon/appModules/unigram.py:2727
+msgid "Saves file"
+msgstr "Otwiera okno zapisywania pliku"
 
-#: appModules/unigram.py:989
-msgid "Enable automatic announcement of new messages"
-msgstr ""
+#. TRANSLATORS: Input help message for pinning messages or chats
+#: addon/appModules/unigram.py:2830
+msgid "Pin a message or chat"
+msgstr "Przypina lub odpina wiadomość albo czat"
 
-#: appModules/unigram.py:992
-#, fuzzy
-#| msgid "Automatic voicing of new messages in the chat is enabled"
-msgid "Automatic announcement of new messages is enabled"
-msgstr "Automatyczne czytanie nowych wiadomości na czacie jest włączone"
-
-#: appModules/unigram.py:993
-#, fuzzy
-#| msgid "Automatic voicing of new messages in the chat is disabled"
-msgid "Automatic announcement of new messages is disabled"
-msgstr "Automatyczne czytanie nowych wiadomości na czacie jest wyłączone"
-
-#: appModules/unigram.py:1011
+#. TRANSLATORS: Message spoken when message is deleted on both sides
+#: addon/appModules/unigram.py:2947
 msgid "Message deleted on both sides"
-msgstr ""
+msgstr "Wiadomość usunięta po obu stronach"
 
-#: appModules/unigram.py:1012
-#, fuzzy
-#| msgid "Message copied"
+#. TRANSLATORS: Message spoken when message is deleted
+#: addon/appModules/unigram.py:2950
 msgid "Message deleted"
-msgstr "Wiadomość skopiowana"
+msgstr "Wiadomość usunięta"
 
-#: appModules/unigram.py:1015
-msgid "You have left the group"
-msgstr ""
+#. TRANSLATORS: Message spoken when user leaves a group
+#: addon/appModules/unigram.py:2955
+msgid "You left the group"
+msgstr "Opuszczono grupę"
 
-#: appModules/unigram.py:1016
-msgid "You have left the channel"
-msgstr ""
+#. TRANSLATORS: Message spoken when user leaves a channel
+#: addon/appModules/unigram.py:2958
+msgid "You left the channel"
+msgstr "Opuszczono kanał"
 
-#: appModules/unigram.py:1017
+#. TRANSLATORS: Message spoken when bot is removed and blocked
+#: addon/appModules/unigram.py:2961
 msgid "Bot removed and blocked"
-msgstr ""
+msgstr "Bot usunięty i zablokowany"
 
-#: appModules/unigram.py:1018
+#. TRANSLATORS: Message spoken when bot is removed
+#: addon/appModules/unigram.py:2964
 msgid "Bot removed"
-msgstr ""
+msgstr "Bot usunięty"
 
-#: appModules/unigram.py:1019
+#. TRANSLATORS: Message spoken when chat is deleted on both sides
+#: addon/appModules/unigram.py:2967
 msgid "Chat deleted on both sides"
-msgstr ""
+msgstr "Czat usunięty po obu stronach"
 
-#: appModules/unigram.py:1020
+#. TRANSLATORS: Message spoken when chat is deleted
+#: addon/appModules/unigram.py:2970
 msgid "Chat deleted"
+msgstr "Czat usunięty"
+
+#. TRANSLATORS: Input help message for copying broadcast data
+#: addon/appModules/unigram.py:3020
+msgid "Copy data for broadcasting to the clipboard"
+msgstr "Kopiuje dane transmisji do schowka"
+
+#. TRANSLATORS: Message spoken when broadcast window is not found
+#: addon/appModules/unigram.py:3027 addon/appModules/unigram.py:3032
+#: addon/appModules/unigram.py:3038
+msgid "Broadcast window not found"
+msgstr "Nie znaleziono okna transmisji"
+
+#. TRANSLATORS: Message template for copying URL and key to clipboard
+#: addon/appModules/unigram.py:3043
+msgid "%url and %key copied to clipboard"
+msgstr "%url i %key skopiowano do schowka"
+
+#. TRANSLATORS: Input help message for fast forwarding voice messages
+#: addon/appModules/unigram.py:3087
+msgid "Fast forward a voice message"
+msgstr "Przewija wiadomość głosową do przodu"
+
+#. TRANSLATORS: Input help message for rewinding voice messages
+#: addon/appModules/unigram.py:3095
+msgid "Rewind voice message"
+msgstr "Przewija wiadomość głosową do tyłu"
+
+#. TRANSLATORS: Input help message for rewinding voice messages
+#: addon/appModules/unigram.py:3103
+msgid "Rewinds voice message"
+msgstr "Przewija wiadomość głosową do tyłu"
+
+#. TRANSLATORS: Input help message for fast forwarding voice messages
+#: addon/appModules/unigram.py:3111
+msgid "Fast forwards voice message"
+msgstr "Przewija wiadomość głosową do przodu"
+
+#. TRANSLATORS: Label for correct answer in surveys
+#. This is necessary for this phrase to appear in the translation dictionary
+#: addon/appModules/unigram.py:3124 addon/appModules/unigram.py:3125
+msgid "Right answer"
+msgstr "Poprawna odpowiedź"
+
+#. TRANSLATORS: Input help message for converting voice messages to text
+#: addon/appModules/unigram.py:3160
+msgid "Convert voice message to text"
+msgstr "Transkrybuje wiadomość głosową na tekst"
+
+#. TRANSLATORS: Message spoken when voice message is already converted to text
+#: addon/appModules/unigram.py:3170
+msgid "This voice message is already converted to text"
+msgstr "Ta wiadomość głosowa została już zamieniona na tekst"
+
+#. TRANSLATORS: Message spoken when voice message conversion is in process
+#: addon/appModules/unigram.py:3173
+msgid "Converting this voice message is already in process"
+msgstr "Transkrypcja tej wiadomości głosowej jest już w toku"
+
+#. TRANSLATORS: Input help message for toggling automatic message reading
+#: addon/appModules/unigram.py:3187
+msgid "Enable automatic reading of new messages in the current chat"
 msgstr ""
+"Włącza lub wyłącza automatyczne odczytywanie nowych wiadomości w "
+"bieżącym czacie"
 
-#: appModules/unigram.py:1049
-msgid "Copy data to perform broadcasting on the clipboard"
+#. TRANSLATORS: Message spoken when automatic reading of messages is enabled
+#: addon/appModules/unigram.py:3193
+msgid "Automatic reading of messages is enabled"
+msgstr "Automatyczne odczytywanie wiadomości jest włączone"
+
+#. TRANSLATORS: Message spoken when automatic reading of new messages is disabled
+#: addon/appModules/unigram.py:3196
+msgid "Automatic reading of new messages is disabled"
+msgstr "Automatyczne odczytywanie nowych wiadomości jest wyłączone"
+
+#. TRANSLATORS: Input help message for showing help with shortcuts
+#: addon/appModules/unigram.py:3200
+msgid "Show a list of all UnigramPlus shortcuts"
+msgstr "Wyświetla listę wszystkich skrótów UnigramPlus"
+
+#. TRANSLATORS: Title for shortcuts list window
+#: addon/appModules/unigram.py:3217
+msgid "List of shortcuts"
+msgstr "Lista skrótów"
+
+#. TRANSLATORS: Input help message for going to the end of chat
+#: addon/appModules/unigram.py:3222
+msgid "Go to the end"
+msgstr "Przechodzi na koniec czatu"
+
+#. TRANSLATORS: Input help message for going to search results list
+#: addon/appModules/unigram.py:3234
+msgid "Go to the list with search results"
+msgstr "Przenosi fokus do listy wyników wyszukiwania"
+
+#. TRANSLATORS: Message spoken when the message search found nothing
+#: addon/appModules/unigram.py:3282 addon/appModules/unigram.py:3295
+msgid "No search results"
+msgstr "Brak wyników wyszukiwania"
+
+#. TRANSLATORS: Input help message for going to next search result
+#: addon/appModules/unigram.py:3303
+msgid "Go to the next search result"
+msgstr "Przechodzi do następnego wyniku wyszukiwania"
+
+#. TRANSLATORS: Message spoken when there is no next search result
+#: addon/appModules/unigram.py:3312
+msgid "No next search result"
+msgstr "Brak następnego wyniku wyszukiwania"
+
+#. TRANSLATORS: Input help message for going to previous search result
+#: addon/appModules/unigram.py:3319
+msgid "Go to the previous search result"
+msgstr "Przechodzi do poprzedniego wyniku wyszukiwania"
+
+#. TRANSLATORS: Message spoken when there is no previous search result
+#: addon/appModules/unigram.py:3328
+msgid "No previous search result"
+msgstr "Brak poprzedniego wyniku wyszukiwania"
+
+#. TRANSLATORS: Input help message for navigating to next chat
+#: addon/appModules/unigram.py:3335
+msgid "Navigate to next chat in the list"
+msgstr "Przechodzi do następnego czatu na liście"
+
+#. TRANSLATORS: Input help message for navigating to previous chat
+#: addon/appModules/unigram.py:3374
+msgid "Navigate to previous chat in the list"
+msgstr "Przechodzi do poprzedniego czatu na liście"
+
+#. TRANSLATORS: Title for dialog when no updates are available
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:50
+msgid "No updates available"
+msgstr "Brak dostępnych aktualizacji"
+
+#. TRANSLATORS: Title for update dialog
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:50
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:109
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:192
+msgid "UnigramPlus update"
+msgstr "Aktualizacja UnigramPlus"
+
+#. TRANSLATORS: Text in update dialog asking if user wants to update
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:111
+msgid ""
+"A new version of the add-on is available. Do you want to update UnigramPlus "
+"to version %version?"
 msgstr ""
+"Dostępna jest nowa wersja dodatku. Czy chcesz zaktualizować UnigramPlus "
+"do wersji %version?"
 
-#: appModules/unigram.py:1053 appModules/unigram.py:1057
-#, fuzzy
-#| msgid "Chat list not found"
-msgid "The broadcast window is not found"
-msgstr "Nie znaleziono listy czatów"
+#. TRANSLATORS: Label for changes section in update dialog
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:114
+msgid "Changes in this version:"
+msgstr "Zmiany w tej wersji:"
 
-#: appModules/unigram.py:1063
-msgid "%url and %key copied to the clipboard"
+#. TRANSLATORS: Message when no update information is available
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:117
+msgid "No update information"
+msgstr "Brak informacji o aktualizacji"
+
+#. TRANSLATORS: Button label for confirming update
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:128
+msgid "Yes, update"
+msgstr "Tak, aktualizuj"
+
+#. TRANSLATORS: Button label for declining update
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:130
+msgid "No, not now"
+msgstr "Nie, nie teraz"
+
+#. TRANSLATORS: Download progress message
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:145
+msgid "Download in progress"
+msgstr "Trwa pobieranie"
+
+#. TRANSLATORS: Message when the new version of the add-on requires a newer NVDA
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:191
+msgid ""
+"The new version of UnigramPlus is not compatible with this version of NVDA. "
+"Please update NVDA first."
 msgstr ""
+"Nowa wersja UnigramPlus nie jest zgodna z tą wersją NVDA. Najpierw "
+"zaktualizuj NVDA."
 
-#: appModules/unigram.py:1105
-#, fuzzy
-#| msgid "This message does not contain text"
-msgid "This message is not playing"
-msgstr "Ta wiadomość nie zawiera tekstu"
+#. TRANSLATORS: Input help message for opening settings window
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:223
+msgid "Open UnigramPlus settings window"
+msgstr "Otwiera okno ustawień UnigramPlus"
 
-#: appModules/unigram.py:1134
-msgid "Rewind voice message forward"
+#. TRANSLATORS: Input help message for accepting calls
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:232
+msgid "Accept call"
+msgstr "Odbiera połączenie"
+
+#. TRANSLATORS: Input help message for declining/ending calls
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:247
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
 msgstr ""
+"Odrzuca połączenie przychodzące, kończy trwające połączenie lub opuszcza "
+"aktywny czat głosowy."
 
-#: appModules/unigram.py:1138
-msgid "Rewind voice message back"
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:269
+msgid "Before chat name"
+msgstr "Przed nazwą czatu"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:270
+msgid "After chat name"
+msgstr "Po nazwie czatu"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:271
+msgid "Do not speak chat type"
+msgstr "Nie ogłaszaj typu czatu"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:274
+msgid "Revert to standard voice message recording behavior"
+msgstr "Standardowe zachowanie nagrywania wiadomości głosowych"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:275
+msgid "Text notification"
+msgstr "Powiadomienie tekstowe"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:276
+msgid "sound notification"
+msgstr "Powiadomienie dźwiękowe"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:283
+msgid "Do not say at all"
+msgstr "Nigdy"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:284
+msgid "Only in sent messages"
+msgstr "Tylko w wysłanych wiadomościach"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:285
+msgid "Only in received messages"
+msgstr "Tylko w otrzymanych wiadomościach"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:286
+msgid "In all messages"
+msgstr "We wszystkich wiadomościach"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:289
+msgid "Do nothing"
+msgstr "Nic nie rób"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:290
+msgid "Activate editing of last sent message"
+msgstr "Włącz edycję ostatnio wysłanej wiadomości"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:291
+msgid "Move focus to the last message in a chat"
+msgstr "Przenieś fokus do ostatniej wiadomości w czacie"
+
+#. TRANSLATORS: Label for language selection combo box in settings
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:307
+msgid "Interface language in Unigram:"
+msgstr "Język interfejsu w Unigramie:"
+
+#. TRANSLATORS: Label for chat type announcement combo box in settings
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:310
+msgid "Speak the type of chat in the chat list:"
+msgstr "Ogłaszaj typ czatu na liście czatów:"
+
+#. TRANSLATORS: Label for the list of chat list announcements in settings
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:314
+msgid "Announce on chat list:"
+msgstr "Ogłaszaj na liście czatów:"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:322
+msgid "Muted chat"
+msgstr "Wyciszony czat"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:323
+msgid "Pinned chat"
+msgstr "Przypięty czat"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:326
+msgid "Online status"
+msgstr "Status online"
+
+#. TRANSLATORS: Label for message sender announcement combo box in settings
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:339
+msgid "Say the sender's name in:"
+msgstr "Ogłaszaj nazwę nadawcy:"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:343
+msgid "Action when pressing the up arrow in the message edit field"
+msgstr "Działanie po naciśnięciu strzałki w górę w polu edycji wiadomości"
+
+#. TRANSLATORS: Checkbox for announcing "Not seen" before message content
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:346
+msgid "Speak \"Not Seen\" before reading contents of a message"
+msgstr "Ogłaszaj „Nie wyświetlono” przed odczytaniem treści wiadomości"
+
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:350
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
 msgstr ""
+"Ogłaszaj role nadawców w wiadomościach w społecznościach, np. "
+"„Administrator” i „Właściciel”"
+
+#. TRANSLATORS: Checkbox for announcing folder names when switching
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:354
+msgid "Speak folder names when switching between them"
+msgstr "Ogłaszaj nazwy folderów podczas przełączania między nimi"
+
+#. TRANSLATORS: Checkbox for sound notification when deleting
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:357
+msgid "Notify about deleting a message and chat with a sound"
+msgstr "Powiadamiaj dźwiękiem o usunięciu wiadomości i czatu"
+
+#. TRANSLATORS: Checkbox for confirmation dialog when deleting
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:360
+msgid "Display confirmation dialog when deleting messages and chats"
+msgstr ""
+"Pokazuj okno dialogowe potwierdzenia podczas usuwania wiadomości i "
+"czatów"
+
+#. TRANSLATORS: Label for voice message recording notification combo box
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:363
+msgid "Set voice message recording notification method as:"
+msgstr "Sposób powiadamiania o nagrywaniu wiadomości głosowych:"
+
+#. TRANSLATORS: Label for progress bar announcement combo box
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:366
+msgid "Select the progress bar notification level:"
+msgstr "Sposób ogłaszania pasków postępu:"
+
+#. TRANSLATORS: Checkbox for reading URL descriptions
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:369
+msgid "Read description of URLs attached to messages"
+msgstr "Czytaj opisy adresów URL dołączonych do wiadomości"
+
+#. TRANSLATORS: Checkbox for reading full YouTube descriptions
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:372
+msgid "Read full video description in YouTube URLs"
+msgstr "Czytaj pełny opis filmu w linkach YouTube"
+
+#. TRANSLATORS: Checkbox for announcing message reactions
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:375
+msgid "Announce if the message contains a reaction"
+msgstr "Ogłaszaj, jeśli wiadomość zawiera reakcję"
+
+#. TRANSLATORS: Checkbox for fixing toggle button issues
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:379
+msgid ""
+"Check this box if the voice message recording function or the voice message "
+"playback speed change function does not work properly"
+msgstr ""
+"Zaznacz to pole, jeśli funkcja nagrywania wiadomości głosowych lub "
+"funkcja zmiany prędkości odtwarzania nie działają poprawnie"
+
+#. TRANSLATORS: Checkbox for playing a sound while the other side is typing in the open chat
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:382
+msgid "Play a sound while the other side is typing in the open chat"
+msgstr "Odtwarzaj dźwięk, gdy rozmówca pisze w otwartym czacie"
+
+#. TRANSLATORS: Checkbox for automatic update checking
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:385
+msgid "Check for UnigramPlus updates on NVDA startup"
+msgstr "Sprawdzaj aktualizacje UnigramPlus przy starcie NVDA"
+
+#. TRANSLATORS: Button to manually check for updates
+#: addon/GlobalPlugins/UnigramPlus/__init__.py:388
+msgid "Check for &updates"
+msgstr "Sprawdź &aktualizacje"
+
+#. Add-on summary, usually the user visible name of the addon.
+#. Translators: Summary for this add-on
+#. to be shown on installation and add-on information found in Add-ons Manager.
+#: buildVars.py:23
+msgid "UnigramPlus"
+msgstr "UnigramPlus"
+
+#. Add-on description
+#. Translators: Long description to be shown for this add-on on add-on information from add-ons manager
+#: buildVars.py:26
+msgid ""
+"This add-on adds a lot of hotkeys for quick navigation through the main "
+"elements of the Unigram application, convenient interaction with Chat "
+"messages, and also adds many small improvements that make working in Unigram "
+"much easier"
+msgstr ""
+"Dodatek udostępnia wiele skrótów klawiszowych ułatwiających szybkie "
+"poruszanie się po głównych elementach aplikacji Unigram i wygodną "
+"obsługę wiadomości w czatach. Zawiera też wiele drobnych usprawnień, "
+"które znacznie ułatwiają korzystanie z Unigrama."
