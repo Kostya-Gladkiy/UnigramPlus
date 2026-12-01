@@ -71,6 +71,52 @@ labels_in_buttons = {
     "\ue7ed": _("Muted"),  # Muted icon
 }
 
+# Parts of the status line under the chat name that Unigram shows while the other side
+# is typing, recording or sending something (taken from PR #18, plus Ukrainian "\u0434\u0440\u0443\u043a\u0443\u0454"
+# and "\u043d\u0430\u0434\u0441\u0438\u043b\u0430\u0454"). While one of them is in the status line, Typing.wav plays in a loop.
+typing_keywords = (
+    "typing",       # en
+    "\u8f38\u5165",          # zh (Traditional & Simplified)
+    "\u8f93\u5165",
+    "\u0434\u0440\u0443\u043a\u0443",        # uk: \u0434\u0440\u0443\u043a\u0443\u0454, \u0434\u0440\u0443\u043a\u0443\u044e\u0442\u044c
+    "\u043f\u0438\u0448\u0435",         # uk
+    "\u043f\u0435\u0447\u0430\u0442",        # ru: \u043f\u0435\u0447\u0430\u0442\u0430\u0435\u0442, \u043f\u0435\u0447\u0430\u0442\u0430\u044e\u0442
+    "\u043d\u0430\u0431\u0438\u0440\u0430",       # ru: \u043d\u0430\u0431\u0438\u0440\u0430\u0435\u0442
+    "schreibt",     # de
+    "\u00e9crit",        # fr
+    "escribiend",   # es
+    "scriv",        # it: sta scrivendo
+    "digitando",    # pt
+    "pisze",        # pl
+    "\u064a\u0643\u062a\u0628",         # ar
+    "p\u00ed\u0161e",         # cs
+    "yaz\u0131yor",      # tr
+    "kirjoittaa",   # fi
+    "skriver",      # nb
+    "\uc785\ub825",          # ko
+    "\u5165\u529b",          # ja
+    "\u043f\u0438\u0448\u0430",         # be / sr
+    "kuca",         # sr-Latn / hr / bs
+    "tipkati",      # hr
+    "scrie",        # ro
+    # Other chat actions that also play the sound
+    "recording",
+    "sending",
+    "uploading",
+    "\u5f55\u5236",
+    "\u9304\u88fd",
+    "\u4e0a\u50b3",
+    "\u4e0a\u4f20",
+    "\u50b3\u9001",
+    "\u53d1\u9001",
+    "\u0437\u0430\u043f\u0438\u0441",       # uk, ru: \u0437\u0430\u043f\u0438\u0441\u0443\u0454, \u0437\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u0442
+    "\u043d\u0430\u0434\u0441\u0438\u043b\u0430",      # uk: \u043d\u0430\u0434\u0441\u0438\u043b\u0430\u0454
+    "\u0432\u0456\u0434\u043f\u0440\u0430\u0432",
+    "\u043e\u0442\u043f\u0440\u0430\u0432",
+    "\u043f\u0435\u0440\u0435\u0441\u0438\u043b",
+    "\u0437\u0430\u0433\u0440\u0443\u0436",
+)
+
 phrase_administrator_in_message = {
     "uk": ("Адміністратор", "Власник"),
     "fr": ("Administrateur", "Propriétaire"),

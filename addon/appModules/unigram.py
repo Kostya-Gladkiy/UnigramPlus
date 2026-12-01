@@ -203,6 +203,45 @@ def _is_selected(obj):
         return None
 
 
+def _uia_class_name(obj):
+    """The UIA class name of obj, "" when unknown. Read from the cache NVDA builds with every object,
+    and live only when the cache has none."""
+    element = getattr(obj, "UIAElement", None)
+    if element is None: return ""
+    try:
+        return element.cachedClassName or element.CurrentClassName or ""
+    except Exception:
+        return ""
+
+
+def _holding_list_automation_id(obj, parent):
+    """The automation id of the list that holds obj: its parent, or, when obj is inside a list item
+    (Unigram 13 puts each message into a ListViewItem), the list that holds that item.
+    None when it cannot be read."""
+    try:
+        if parent.role != Role.LISTITEM:
+            return parent.UIAAutomationId
+        element = UIAHandler.handler.baseTreeWalker.GetParentElement(parent.UIAElement)
+        return element.CurrentAutomationId if element else None
+    except Exception:
+        return None
+
+
+def _is_message_row(obj, parent, list_id=None):
+    """Unigram 13: each message is a ToggleButton list item (MessageSelector) directly inside
+    a ListViewItem of the Messages list. Other lists, such as the stories list, are built the same
+    way, so the list itself must be Messages.
+    Unlike the name and the position, this is already there when Unigram creates a message
+    outside the screen and names it only a moment later (based on PR #18).
+    list_id is the result of _holding_list_automation_id when the caller already has it."""
+    return (
+        _uia_class_name(obj) == "ToggleButton"
+        and getattr(parent, "role", None) == Role.LISTITEM
+        and _uia_class_name(parent) == "ListViewItem"
+        and (list_id or _holding_list_automation_id(obj, parent)) == "Messages"
+    )
+
+
 def _has_ancestor_with_automation_id(obj, automation_id, max_depth=8):
     """Raw UIA parent walk, no NVDA objects are created (usable while NVDA is still building obj).
     True/False, or None when the tree could not be read."""
@@ -496,15 +535,10 @@ class Message_list_item(ListItem):
                 # TRANSLATORS: Message spoken when announcement of message time and reactions is disabled
                 message(_("Announcement of message time and reactions is disabled."))
 
-    def initOverlayClass(self):
-        try:
-            self.positionInfo = self.parent.positionInfo
-        except Exception:
-            # A recycled container can briefly have no parent; an exception here would lose the object
-            pass
-        self.states.discard(State.SELECTABLE)
-        keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
-        self.keywords = keywords
+    def parse_name(self):
+        """Reads from the name the parts the add-on works with: who sent the message and where its
+        time and read state begin. Read again on focus when the message had no name yet when NVDA met it."""
+        keywords = self.keywords
         name = self.name or ""
         index = name.find(keywords[2])
         index = index if index != -1 else name.find(keywords[3])
@@ -512,7 +546,20 @@ class Message_list_item(ListItem):
         if index < 0: index = 0
         self.index_last_part_in_message = index
         self.last_part_in_message = name[index:] if index else ""
-        
+        end_text = name[-200:]
+        self.sender_message = "received" if keywords[3] in end_text else "send" if keywords[2] in end_text else ""
+        self.end_text = end_text
+
+    def initOverlayClass(self):
+        try:
+            self.positionInfo = self.parent.positionInfo
+        except Exception:
+            # A recycled container can briefly have no parent; an exception here would lose the object
+            pass
+        self.states.discard(State.SELECTABLE)
+        self.keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
+        self.parse_name()
+
         if conf.get("action_when_pressing_up_arrow_in_text_field") == "to_messages":
             self.bindGesture("kb:downArrow", "next_message")
 
@@ -772,6 +819,83 @@ class Chat_update(Periodic_check):
         cls.start_ticking()
 
 
+class Typing_sound_tracking(Periodic_check):
+    """Plays Typing.wav in a loop while the other side is typing, recording or sending something
+    in the open chat (taken from PR #18). Unigram shows this in the status line under the chat name.
+    The sound stops when the status line changes back, when Unigram leaves the foreground
+    and when the setting is turned off."""
+    interval = .3
+    app = False
+    is_playing = False
+    # The chat title is looked up again at most this often while it is not on screen,
+    # for example while no chat is open
+    _TITLE_SEARCH_INTERVAL = 2.0
+    _last_title_search = 0.0
+
+    @classmethod
+    def _is_typing(cls, status_text):
+        text = (status_text or "").lower()
+        return any(keyword in text for keyword in typing_keywords)
+
+    @classmethod
+    def start_sound(cls):
+        # active is checked because stop() may run on the main thread while a check is running
+        if cls.is_playing or not cls.active: return
+        cls.is_playing = True
+        try: winsound.PlaySound(baseDir + "Typing.wav", winsound.SND_ASYNC | winsound.SND_LOOP)
+        except Exception: cls.is_playing = False
+
+    @classmethod
+    def stop_sound(cls):
+        if not cls.is_playing: return
+        cls.is_playing = False
+        try: winsound.PlaySound(None, 0)
+        except Exception: pass
+
+    @classmethod
+    def _chat_title(cls):
+        title = cls.app.saved_items.get("profile name")
+        if _is_on_screen(title): return title
+        # The title is cached when NVDA meets it, which does not happen when the chat is
+        # opened from the chat list with Enter, so it is also searched for here
+        now = time.monotonic()
+        if now - cls._last_title_search < cls._TITLE_SEARCH_INTERVAL: return None
+        cls._last_title_search = now
+        return cls.app.find_chat_title()
+
+    @classmethod
+    def tick(cls):
+        try:
+            if getattr(api.getFocusObject(), "appModule", None) is not cls.app:
+                # Unigram is no longer in the foreground; event_gainFocus resumes the check
+                cls.stop_sound()
+                cls.pouse = True
+                return False
+            title = cls._chat_title()
+            status_text = title.lastChild.name if title and title.childCount > 1 else ""
+            if cls._is_typing(status_text): cls.start_sound()
+            else: cls.stop_sound()
+        except Exception:
+            # _run_tick pauses the check, so the sound must not keep looping
+            cls.stop_sound()
+            raise
+        return True
+
+    @classmethod
+    def restore(cls, app):
+        """Starts the check, or resumes it after a pause."""
+        cls.pouse = False
+        cls.active = True
+        cls.app = app
+        cls.start_ticking()
+
+    @classmethod
+    def stop(cls):
+        cls.active = False
+        cls.stop_ticking()
+        cls.stop_sound()
+
+
 class EditableText(editableText.EditableText):
 
     def script_caret_moveByLine(self, gesture):
@@ -797,6 +921,7 @@ class AppModule(appModuleHandler.AppModule):
         self.saved_items = Saved_items()
         if conf.get("automatically announce new messages") and not Chat_update.active: Chat_update.restore(self)
         if conf.get("automatically announce activity in chats") and not Title_change_tracking.active: Title_change_tracking.restore(self.saved_items)
+        if conf.get("play_typing_sound"): Typing_sound_tracking.restore(self)
         self.app_version = self.productVersion
         # assign hotkeys for the function of reading messages by numbering
         for i in range(10): self.bindGesture("kb:NVDA+control+%d" % i, "reviewRecentMessage")
@@ -810,6 +935,11 @@ class AppModule(appModuleHandler.AppModule):
         self.last_spoken_chat_title = None
         # Flag za preskakanje izgovora prilikom premotavanja
         self.skip_slider_announcement = False
+
+    def terminate(self):
+        # Unigram was closed or NVDA is exiting: the typing sound must not keep looping
+        if Typing_sound_tracking.app is self: Typing_sound_tracking.stop()
+        super().terminate()
 
     scriptCategory = "UnigramPlus"
     profile_panel_element = False
@@ -856,6 +986,12 @@ class AppModule(appModuleHandler.AppModule):
         if not container: return []
         try: return _flatten_wrappers(container.children)
         except Exception: return []
+
+    def find_chat_title(self):
+        """Returns the title of the open chat (the chat name and its status line) or None, and caches it."""
+        title = next((item for item in self.getElements() if item.role == Role.BUTTON and item.UIAAutomationId == "Profile"), None)
+        if title: self.saved_items.save("profile name", title)
+        return title
 
 
     def get_settings_panel(self):
@@ -1758,6 +1894,9 @@ class AppModule(appModuleHandler.AppModule):
 
     # Processing the message that got into focus
     def action_message_focus(self, obj):
+        if not getattr(obj, "end_text", "") and hasattr(obj, "parse_name"):
+            # The message had no name yet when NVDA met it (see _is_message_row)
+            obj.parse_name()
         keywords = obj.keywords
         sender = ""
         header = False
@@ -2029,6 +2168,9 @@ class AppModule(appModuleHandler.AppModule):
         if conf.get("automatically announce activity in chats") and Title_change_tracking.pouse:
             # Since the timer is suspended when the program window is minimized, it needs to be restored as soon as the focus is set on some element in the window
             Title_change_tracking.restore(self.saved_items)
+        if conf.get("play_typing_sound") and (Typing_sound_tracking.pouse or not Typing_sound_tracking.active or Typing_sound_tracking.app is not self):
+            # Also starts the check after the setting is turned on and after Unigram is restarted
+            Typing_sound_tracking.restore(self)
         if not isinstance(obj, UIA):
             # An input method's composition/candidate objects have no UIAAutomationId, which the code
             # below relies on: the focus was not announced and an error was logged (from PR #18)
@@ -2331,7 +2473,8 @@ class AppModule(appModuleHandler.AppModule):
     # Processing item initialization - AŽURIRANO prema WhatsApp pristupu
     def chooseNVDAObjectOverlayClasses(self, obj, clsList):
         try:
-            if obj.role == Role.LISTITEM and obj.name and obj.isFocusable:
+            # A message can still be nameless when NVDA meets it, so a nameless one is checked by its structure
+            if obj.role == Role.LISTITEM and obj.isFocusable and (obj.name or _is_message_row(obj, obj.parent)):
                 parent = obj.parent
                 if parent.UIAAutomationId == "ChatFolders":
                     self.tabs_folder_element = parent
@@ -2346,17 +2489,25 @@ class AppModule(appModuleHandler.AppModule):
                     # Remove SELECTABLE state to prevent "not selected" announcement - KAO U WHATSAPP
                     obj.states.discard(State.SELECTABLE)
                     return
-                elif obj.name.startswith("forumTopic {"):
+                elif (obj.name or "").startswith("forumTopic {"):
                     # A forum topic cell (Unigram 12.x topic list) is not a message (from PR #18)
                     return
-                # We check whether the element contains phrases that will help us identify it as a message
+                list_id = _holding_list_automation_id(obj, parent)
+                if list_id == "ScrollingHost":
+                    # The forum topic list, the settings and the stories look like the messages list,
+                    # but only the Messages list holds messages
+                    return
+                # We check whether the element contains phrases that will help us identify it as a message.
+                # Message_list_item.parse_name stores who sent it on the object itself.
                 keywords = keywordsInMessages.get(conf.get("lang"), keywordsInMessages["en"])
-                name = obj.name[-200:]
-                # Stored on the object itself: chooseNVDAObjectOverlayClasses runs for every created object,
-                # so a shared field on the app module would be overwritten by other list items (e.g. media in a message)
-                obj.sender_message = "received" if keywords[3] in name else "send" if keywords[2] in name else ""
-                obj.end_text = name
-                if obj.sender_message or (parent.role == Role.LISTITEM and parent.location.width > 800):
+                name = (obj.name or "")[-200:]
+                is_sent_or_received = keywords[3] in name or keywords[2] in name
+                if (
+                    is_sent_or_received
+                    or _is_message_row(obj, parent, list_id)
+                    # Older Unigram versions; a message outside the screen has no width here
+                    or (parent.role == Role.LISTITEM and _is_on_screen(parent) and parent.location.width > 800)
+                ):
                     # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
                     # a chat's "Messages" list are messages (from PR #18). None (unreadable) keeps the old behavior.
                     if _has_ancestor_with_automation_id(obj, "Messages") is not False:

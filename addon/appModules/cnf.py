@@ -54,6 +54,8 @@ spec = (
     "notify administrators in messages = boolean(default=True)",
     "action_when_pressing_up_arrow_in_text_field = string(default='normal')",
     "announce_endthe_message = boolean(default=True)",
+    # Play Typing.wav in a loop while the other side is typing in the open chat
+    "play_typing_sound = boolean(default=True)",
     # Dodane postavke za najavu na popisu razgovora
     "announce_premium_accounts = boolean(default=True)",
     "announce_verified_accounts = boolean(default=True)",

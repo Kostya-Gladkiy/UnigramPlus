@@ -22,7 +22,7 @@ from utils.security import objectBelowLockScreenAndWindowsIsLocked
 import threading, time, queue, random
 from appModules.cnf import conf, listLanguages
 from logHandler import log
-from appModules.unigram import AppModule
+from appModules.unigram import AppModule, Typing_sound_tracking
 from ui import message
 
 # Updates are taken from the GitHub releases of this repository over HTTPS.
@@ -368,6 +368,9 @@ class UnigramPlusSettings(SettingsPanel):
         # TRANSLATORS: Checkbox for fixing toggle button issues
         self.isFixedToggleButton = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check this box if the voice message recording function or the voice message playback speed change function does not work properly")))
         self.isFixedToggleButton.SetValue(conf.get("isFixedToggleButton"))
+        # TRANSLATORS: Checkbox for playing a sound while the other side is typing in the open chat
+        self.play_typing_sound = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Play a sound while the other side is typing in the open chat")))
+        self.play_typing_sound.SetValue(conf.get("play_typing_sound"))
         # TRANSLATORS: Checkbox for automatic update checking
         self.is_automatically_check_for_updates = settingsSizerHelper.addItem(wx.CheckBox(self, label=_("Check for UnigramPlus updates on NVDA startup")))
         self.is_automatically_check_for_updates.SetValue(conf.get("is_automatically_check_for_updates"))
@@ -440,4 +443,8 @@ class UnigramPlusSettings(SettingsPanel):
         # Chat list announcements are already saved in onChatListAnnouncementsChange
         
         conf.set("isFixedToggleButton", self.isFixedToggleButton.IsChecked())
+        conf.set("play_typing_sound", self.play_typing_sound.IsChecked())
+        if not conf.get("play_typing_sound"):
+            # When the setting is turned on, the check starts on the next focus change in Unigram
+            Typing_sound_tracking.stop()
         conf.set("is_automatically_check_for_updates", self.is_automatically_check_for_updates.IsChecked())
