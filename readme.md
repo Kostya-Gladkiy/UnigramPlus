@@ -73,9 +73,12 @@ And remember that everyone who read this line thought that someone will definite
 * shift+F3: Go to the previous search result in the chat.
 * F3: Go to the next search result in the chat.
 * ALT+W: Announces the time a message was sent or received, as well as a list of reactions. Double-clicking toggles the announcement mode for this information.
-* NVDA+shift+F1: Copy a report about the focused element to the clipboard for the developer of UnigramPlus: whether UnigramPlus recognizes it as a message, and why. Useful when a message is not recognized and the UnigramPlus commands do not work on it.
 
 ## List of changes:
+
+### Version 6.1.5
+
+* Removed the NVDA+Shift+F1 command, which got into version 6.1.4 by mistake: it was only needed for testing.
 
 ### Version 6.1.4
 
@@ -84,10 +87,6 @@ And remember that everyone who read this line thought that someone will definite
 ### Version 6.1.3
 
 * Fixed some messages not being recognized, so that the UnigramPlus commands, such as Alt+W, did not work on them. Unigram sometimes presents a message on the screen as if it were outside the message list.
-
-### Version 6.1.2
-
-* Added the NVDA+Shift+F1 command. It copies to the clipboard a report about the focused element for the developer of UnigramPlus: whether UnigramPlus recognizes it as a message, and why. If the UnigramPlus commands do not work on some message, press NVDA+Shift+F1 on it and send the report to the developer.
 
 ### Version 6.1.1
 
