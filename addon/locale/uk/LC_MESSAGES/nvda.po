@@ -191,6 +191,10 @@ msgstr "Озвучувати повний опис відео в посилан�
 msgid "Announce if the message contains a reaction"
 msgstr "Повідомляти, якщо повідомлення містить реакцію"
 
+#. TRANSLATORS: Checkbox for playing a sound while the other side is typing in the open chat
+msgid "Play a sound while the other side is typing in the open chat"
+msgstr "Програвати звук, поки співрозмовник друкує у відкритому чаті"
+
 #: GlobalPlugins/UnigramPlus/__init__.py:249
 msgid ""
 "Check this box if the voice message recording function or the voice message "

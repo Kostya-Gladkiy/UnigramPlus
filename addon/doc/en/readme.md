@@ -76,6 +76,11 @@ And remember that everyone who read this line thought that someone will definite
 
 ## List of changes:
 
+### Version 6.1.0
+
+* Added a typing sound: while the other side is typing, recording or sending something in the open chat, a sound plays in a loop. It can be turned off in the UnigramPlus settings.
+* Fixed messages that were sometimes not recognized as messages, so that the message shortcuts (reply, edit, copy and others) did not work on them. Forum topics and other lists that look like the message list are never taken for messages.
+
 ### Version 6.0.0
 
 * Ensured compatibility with NVDA 2026.1.
