@@ -242,23 +242,32 @@ def _is_message_row(obj, parent, list_id=None):
     )
 
 
-def _has_ancestor_with_automation_id(obj, automation_id, max_depth=8):
-    """Raw UIA parent walk, no NVDA objects are created (usable while NVDA is still building obj).
-    True/False, or None when the tree could not be read."""
+_UIA_ListControlTypeId = getattr(UIAHandler, "UIA_ListControlTypeId", 50008)
+
+
+def _inside_messages(obj, max_depth=8):
+    """Whether obj lies in a chat's Messages list. Raw UIA parent walk, no NVDA objects are created
+    (usable while NVDA is still building obj).
+    None when it cannot be told: the tree could not be read, or no list holds obj at all. Unigram 13.3
+    reports some messages on the screen right under its window, without their list item and list
+    (reports from users, December 2026)."""
     element = getattr(obj, "UIAElement", None)
     if element is None:
         return None
+    in_a_list = False
     try:
         walker = UIAHandler.handler.baseTreeWalker
         for _i in range(max_depth + 1):
-            if (element.CurrentAutomationId or "") == automation_id:
+            if (element.CurrentAutomationId or "") == "Messages":
                 return True
+            if element.CurrentControlType == _UIA_ListControlTypeId:
+                in_a_list = True
             element = walker.GetParentElement(element)
             if not element:
-                return False
+                break
     except Exception:
         return None
-    return False
+    return False if in_a_list else None
 
 
 # Running a context menu command (Enter = Reply, Backspace = Edit, Alt+F, ...), from PR #18
@@ -349,6 +358,40 @@ def _is_message_selection_bar_shown(messages):
         return bool(parent.FindFirst(_TreeScope_Children, condition))
     except Exception:
         return False
+
+
+def _album_item_has_title(item):
+    """A song or a file in an album has a "Title" (since Unigram 13.0 inside the item's "Button");
+    a photo or a video has none."""
+    first_child = _relative(item, "firstChild")
+    nodes = (item, first_child) if getattr(first_child, "UIAAutomationId", "") == "Button" else (item,)
+    for node in nodes:
+        try:
+            if any(getattr(child, "UIAAutomationId", "") == "Title" for child in node.children or ()):
+                return True
+        except Exception:
+            pass
+    return False
+
+
+def _is_inside(obj, ancestor, max_depth=4):
+    """Whether obj is ancestor or lies in it. Raw UIA parent walk."""
+    element = getattr(obj, "UIAElement", None)
+    target = getattr(ancestor, "UIAElement", None)
+    if element is None or target is None:
+        return False
+    try:
+        client = UIAHandler.handler.clientObject
+        walker = UIAHandler.handler.baseTreeWalker
+        for _i in range(max_depth + 1):
+            if client.CompareElements(element, target):
+                return True
+            element = walker.GetParentElement(element)
+            if not element:
+                return False
+    except Exception:
+        pass
+    return False
 
 
 # Parts of a message that hold its text. Unigram 12.7 renamed the poll question "Question" to "QuestionText";
@@ -475,7 +518,10 @@ class Message_list_item(ListItem):
         super().event_stateChange()
 
     def script_next_message(self, gesture):
-        if self.parent.next: gesture.send()
+        parent = self.parent
+        # Only the last message's list item has no next one. A message that Unigram reports right under
+        # its window (see _inside_messages) has no list item, and Down stays Unigram's own there.
+        if parent is None or parent.role != Role.LISTITEM or parent.next: gesture.send()
         else: self.appModule.script_moveFocusToTextMessage(gesture)
 
     @staticmethod
@@ -1182,6 +1228,40 @@ class AppModule(appModuleHandler.AppModule):
         except Exception:
             return False
 
+    # After Space on a song or a file of an album (_space_on_message), the focus goes back to the message
+    # and the navigator back to the item, so that Right/Left Arrow and Space go on through the album
+    _album_return = None
+    # How long a focus that Unigram moves into the item is still sent back
+    _ALBUM_RETURN_TIMEOUT = 3.0
+
+    def _handle_album_return(self, obj):
+        """event_gainFocus while _album_return is pending. True when the focus event was consumed:
+        the message gets back what its arrows went through and is not announced again."""
+        pending = self._album_return
+        if time.monotonic() > pending["deadline"]:
+            self._album_return = None
+            return False
+        message_obj = pending["message"]
+        if obj == message_obj:
+            self._album_return = None
+            # NVDA made a new object for the message
+            obj.selected_media = pending["selected"]
+            obj.list_media = pending["list"]
+            obj.media = pending["media"]
+            self.saved_items.save("last focus object", obj)
+            # The name NVDA+Tab reads, as on any focus of a message
+            try: obj.name = self.action_message_focus(obj)
+            except Exception: log.debugWarning("Could not prepare the message name", exc_info=True)
+            if pending["navigator"] is not None:
+                api.setNavigatorObject(pending["navigator"])
+            return True
+        if _is_inside(obj, pending["media"]):
+            message_obj.setFocus()
+            return True
+        # Something else, such as a dialog, got the focus: it stays there
+        self._album_return = None
+        return False
+
     def _space_on_message(self, obj, gesture):
         """Unigram 13.3+: Space goes to Unigram except where Unigram's Space does nothing."""
         media = getattr(obj, "media", None)  # album item chosen with Right/Left Arrow
@@ -1191,8 +1271,17 @@ class AppModule(appModuleHandler.AppModule):
             button = next((c for c in children if c.role in (Role.BUTTON, Role.LINK) and c.UIAAutomationId in self._MEDIA_BUTTON_IDS), None)
             if button is not None:
                 # Unigram's Space does nothing on an album, so the chosen item is pressed
-                button.doAction()
-                self.is_exit_from_media = True
+                if _album_item_has_title(media):
+                    # A song or a file: Unigram moves the focus into it, where the arrows no longer go through the album
+                    self._album_return = {
+                        "message": obj, "media": media, "selected": obj.selected_media, "list": obj.list_media,
+                        "navigator": api.getNavigatorObject(), "deadline": time.monotonic() + self._ALBUM_RETURN_TIMEOUT}
+                    button.doAction()
+                    obj.setFocus()
+                else:
+                    # A photo or a video opens the viewer
+                    button.doAction()
+                    self.is_exit_from_media = True
                 return
         try: children = list(obj.children)
         except Exception: children = []
@@ -2176,7 +2265,9 @@ class AppModule(appModuleHandler.AppModule):
             # below relies on: the focus was not announced and an error was logged (from PR #18)
             nextHandler()
             return
-        
+        if self._album_return and self._handle_album_return(obj):
+            return
+
         # Check if we need to return focus to message after closing comments
         if self.comments_closed and (self.last_message_before_comments or self.comments_message_index is not None):
             # Wait a moment for the focus to settle
@@ -2509,8 +2600,8 @@ class AppModule(appModuleHandler.AppModule):
                     or (parent.role == Role.LISTITEM and _is_on_screen(parent) and parent.location.width > 800)
                 ):
                     # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
-                    # a chat's "Messages" list are messages (from PR #18). None (unreadable) keeps the old behavior.
-                    if _has_ancestor_with_automation_id(obj, "Messages") is not False:
+                    # a chat's "Messages" list are messages (from PR #18). None (cannot be told, see _inside_messages) keeps the old behavior.
+                    if _inside_messages(obj) is not False:
                         clsList.insert(0, Message_list_item)
             elif conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and obj.role == Role.EDITABLETEXT and obj.UIAAutomationId == "TextField":
                 # Add processing for pressing the up arrow key to the message input field

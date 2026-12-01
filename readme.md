@@ -76,6 +76,18 @@ And remember that everyone who read this line thought that someone will definite
 
 ## List of changes:
 
+### Version 6.1.5
+
+* Removed the NVDA+Shift+F1 command, which got into version 6.1.4 by mistake: it was only needed for testing.
+
+### Version 6.1.4
+
+* In a message with several songs or files, Space on the one chosen with the arrows now keeps the focus on the message and the navigator object on that song, so the arrows and Space go on through the next ones.
+
+### Version 6.1.3
+
+* Fixed some messages not being recognized, so that the UnigramPlus commands, such as Alt+W, did not work on them. Unigram sometimes presents a message on the screen as if it were outside the message list.
+
 ### Version 6.1.1
 
 * Fixed the UnigramPlus settings, which showed up mixed with other NVDA settings for those who had installed UnigramPlus 5.5 to 5.8.7 before. The settings saved by those versions are now converted, and for these users messages are again recognized when Unigram is in Chinese or Portuguese.
