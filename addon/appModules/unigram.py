@@ -995,6 +995,7 @@ class AppModule(appModuleHandler.AppModule):
     isRecord = False
     execute_context_menu_option = False
     is_exit_from_media = False
+    _chat_list_return = None
     keys = {
         "upArrow": KeyboardInputGesture.fromName("upArrow"),
         "downArrow": KeyboardInputGesture.fromName("downArrow"),
@@ -2246,6 +2247,8 @@ class AppModule(appModuleHandler.AppModule):
 
     # Focus change tracking - AŽURIRANO prema WhatsApp pristupu
     def event_gainFocus(self, obj, nextHandler):
+        if self._chat_list_return and self._restore_chat_list_focus(obj):
+            return
         # Važno: Preskoči obradu za objekte s rolom LIST da se ne izgovara "popis"
         if obj.role == Role.LIST:
             nextHandler()
@@ -2908,12 +2911,48 @@ class AppModule(appModuleHandler.AppModule):
         if getattr(api.getFocusObject(), "role", None) in (Role.MENUITEM, Role.POPUPMENU):
             self.keys["escape"].send()
 
+    def _restore_chat_list_focus(self, obj):
+        chat, deadline = self._chat_list_return
+        self._chat_list_return = None
+        if time.monotonic() > deadline or not isinstance(obj, UIA) or obj == chat:
+            return False
+
+        chat_list = _relative(chat, "parent")
+        if _relative(chat_list, "UIAAutomationId") != "ChatsList":
+            return False
+        if obj.role == Role.LISTITEM:
+            at_list_start = (
+                _relative(obj, "parent") == chat_list
+                and _relative(obj, "previous", "role") != Role.LISTITEM
+            )
+        else:
+            at_list_start = obj == chat_list or (obj.role == Role.BUTTON and _is_inside(obj, chat_list))
+        if not at_list_start:
+            return False
+
+        try:
+            # Unigram sometimes focuses the list header or first row when it closes the chat.
+            chat.setFocus()
+        except Exception:
+            log.debugWarning("Could not restore focus to the last Unigram chat", exc_info=True)
+            return False
+        return True
+
     def script_action_escape_key(self, gesture):
         # Check if we're in comments and mark that they're being closed
         focus_obj = api.getFocusObject()
-        if focus_obj and hasattr(focus_obj, 'parent') and focus_obj.parent and focus_obj.parent.UIAAutomationId == "TopicList":
+        self._chat_list_return = None
+        if _relative(focus_obj, "parent", "UIAAutomationId") == "TopicList":
             # We're in comments, mark that they're being closed
             self.comments_closed = True
+        elif not self.is_exit_from_media and isinstance(focus_obj, UIA) and (
+            self.is_message_object(focus_obj)
+            or _relative(focus_obj, "UIAAutomationId") in ("Messages", "TextField", "Profile")
+            or _inside_messages(focus_obj) is True
+        ):
+            chat = self.saved_items.get("last focused chat")
+            if chat:
+                self._chat_list_return = (chat, time.monotonic() + 0.5)
 
         gesture.send()
         if self.is_exit_from_media:
