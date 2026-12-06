@@ -2267,6 +2267,9 @@ class AppModule(appModuleHandler.AppModule):
             return
         if self._album_return and self._handle_album_return(obj):
             return
+        if obj.role == Role.LISTITEM and _relative(obj, "parent", "UIAAutomationId") in self._SEARCH_RESULT_LIST_IDS:
+            # Escape in the chat opened from this result comes back to it (script_action_escape_key)
+            self.saved_items.save("last search result", obj)
 
         # Check if we need to return focus to message after closing comments
         if self.comments_closed and (self.last_message_before_comments or self.comments_message_index is not None):
@@ -2908,12 +2911,37 @@ class AppModule(appModuleHandler.AppModule):
         if getattr(api.getFocusObject(), "role", None) in (Role.MENUITEM, Role.POPUPMENU):
             self.keys["escape"].send()
 
+    # The lists of the chat search panel (Unigram's SearchChatsView): the results and the recent chats
+    _SEARCH_RESULT_LIST_IDS = ("ItemsHost", "TopChats")
+
+    def _return_to_search_results(self):
+        """Escape in a chat opened from the search results: Unigram would close the search panel.
+        While the result is still shown, the focus goes back to it instead and Escape is not sent,
+        so only the next Escape, pressed in the results, closes the search."""
+        result = self.saved_items.get("last search result")
+        if not _is_on_screen(result):
+            return False
+        if _relative(result, "parent", "UIAAutomationId") not in self._SEARCH_RESULT_LIST_IDS:
+            return False
+        try:
+            result.setFocus()
+        except Exception:
+            log.debugWarning("Could not return the focus to the search results", exc_info=True)
+            return False
+        return True
+
     def script_action_escape_key(self, gesture):
         # Check if we're in comments and mark that they're being closed
         focus_obj = api.getFocusObject()
         if focus_obj and hasattr(focus_obj, 'parent') and focus_obj.parent and focus_obj.parent.UIAAutomationId == "TopicList":
             # We're in comments, mark that they're being closed
             self.comments_closed = True
+        elif not self.is_exit_from_media and isinstance(focus_obj, UIA) and (
+            self.is_message_object(focus_obj)
+            or _relative(focus_obj, "UIAAutomationId") in ("Messages", "TextField", "Profile")
+            or _inside_messages(focus_obj) is True
+        ) and self._return_to_search_results():
+            return
 
         gesture.send()
         if self.is_exit_from_media:
