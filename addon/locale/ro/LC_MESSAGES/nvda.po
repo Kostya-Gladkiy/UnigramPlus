@@ -184,11 +184,11 @@ msgstr "Închide"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr "Fără sunet"
+msgstr "Mut"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr "online"
+msgstr "activ"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -501,7 +501,7 @@ msgstr "Cont Premium"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "Cont verificat"
+msgstr "Verificat"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140

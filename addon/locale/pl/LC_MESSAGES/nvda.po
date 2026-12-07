@@ -184,7 +184,7 @@ msgstr "Zamknij"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr "Wyciszony"
+msgstr "Wyciszono"
 
 #: appModules/data.py:144
 msgid "online"
@@ -496,11 +496,11 @@ msgstr "Wybrane"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
 msgid "Premium account"
-msgstr "Konto Premium"
+msgstr "Konto premium"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "Zweryfikowane konto"
+msgstr "Zweryfikowane"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140

@@ -487,12 +487,12 @@ msgstr "Premium 帳號"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "已驗證帳號"
+msgstr "已認證"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr "已釘選"
+msgstr "已置頂"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"

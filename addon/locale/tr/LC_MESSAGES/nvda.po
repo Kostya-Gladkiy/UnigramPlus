@@ -184,7 +184,7 @@ msgstr "Kapat"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr "Sessize alındı"
+msgstr "Sessiz"
 
 #: appModules/data.py:144
 msgid "online"
@@ -496,7 +496,7 @@ msgstr "Premium hesap"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "Doğrulanmış hesap"
+msgstr "Onaylı"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140

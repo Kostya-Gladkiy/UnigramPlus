@@ -188,7 +188,7 @@ msgstr "Silenziato"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr "online"
+msgstr "in linea"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -497,11 +497,11 @@ msgstr "SelezionatoВиділено"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
 msgid "Premium account"
-msgstr "Account Premium"
+msgstr "Account premium"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "Account verificato"
+msgstr "Verificato"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
