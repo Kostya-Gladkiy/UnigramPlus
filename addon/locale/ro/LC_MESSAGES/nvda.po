@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
@@ -10,28 +11,24 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==0 || (n!=1 && n%100>=1 && "
-"n%100<=19) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n==0 || (n!=1 && n%100>=1 && n%100<=19) ? 1 : 2);\n"
 "X-Generator: Poedit 3.2.2\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "Niciun chat deschis"
+msgstr "Mergi la chat-uri"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "Răspunde la mesaj"
+msgstr "Mergi la mesaje"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "Câmpul de introducere a mesajului nu a fost găsit"
+msgstr "Mergi la câmpul de introducere a mesajului"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -39,7 +36,7 @@ msgstr "Arabă"
 
 #: appModules/cnf.py:13
 msgid "Belarus"
-msgstr ""
+msgstr "Belarusă"
 
 #: appModules/cnf.py:14
 msgid "Czech"
@@ -115,7 +112,7 @@ msgstr "Chineză tradițională"
 
 #: appModules/cnf.py:32
 msgid "Romanian"
-msgstr ""
+msgstr "Română"
 
 #: appModules/data.py:51
 msgid "Back"
@@ -187,11 +184,11 @@ msgstr "Închide"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "Fără sunet"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "online"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -240,7 +237,7 @@ msgstr "Video"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "Media"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -248,16 +245,17 @@ msgid ""
 "reactions. Double-clicking toggles the announcement mode for this "
 "information."
 msgstr ""
+"Anunță ora la care a fost trimis sau primit un mesaj, precum și lista "
+"reacțiilor. Apăsarea de două ori comută modul de anunțare a acestor "
+"informații."
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "Anunță dacă mesajul conține o reacție"
+msgstr "Anunțarea orei mesajelor și a reacțiilor este activată."
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "Anunță dacă mesajul conține o reacție"
+msgstr "Anunțarea orei mesajelor și a reacțiilor este dezactivată."
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -411,16 +409,15 @@ msgid "Copy messages with formatting preserved"
 msgstr "Copiază mesaj cu formatarea păstrată"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "Натиснути кнопку \"Більше опцій\" у відкритому чаті, голосовому чаті, або у "
 "вікні дзвінка"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr ""
 "Focalizează-te în câmpul de editare. Dacă deja ești focalizat în câmpul de "
 "editare, atunci, după apăsarea acestei scurtături, te vei focaliza în locul "
@@ -452,10 +449,11 @@ msgstr "Deschide profilul de chat curent"
 
 #: appModules/unigram.py:1904
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
+"Recording a voice message will not be available until the edit field is "
+"empty"
 msgstr ""
-"Nu va fi posibilă înregistrarea unui mesaj vocal până când câmpul de editare "
-"nu este gol"
+"Nu va fi posibilă înregistrarea unui mesaj vocal până când câmpul de editare"
+" nu este gol"
 
 #: appModules/unigram.py:1913
 msgid "Record sent"
@@ -498,19 +496,17 @@ msgid "Selected"
 msgstr "Selectat"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
-#, fuzzy
 msgid "Premium account"
-msgstr "Premium"
+msgstr "Cont Premium"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
-#, fuzzy
 msgid "Verified account"
-msgstr "Verificat"
+msgstr "Cont verificat"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "Fixat"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -526,7 +522,7 @@ msgstr "Nu citi nicio bară de progres"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "Repetă"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -573,9 +569,8 @@ msgid "Mark a chat as read"
 msgstr "Marchează un chat ca citit"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "Salvează fișierul ca..."
+msgstr "Salvează fișierul"
 
 #: appModules/unigram.py:2830
 msgid "Pin a message or chat"
@@ -635,14 +630,12 @@ msgid "Rewind voice message"
 msgstr "Derulare înapoi a mesajului vocal"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "Derulare înapoi a mesajului vocal"
+msgstr "Derulează înapoi mesajul vocal"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "Avansarea rapidă a unui mesaj vocal"
+msgstr "Derulează înainte mesajul vocal"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
@@ -681,44 +674,40 @@ msgid "List of shortcuts"
 msgstr "Listă de comenzi rapide"
 
 #: appModules/unigram.py:3222
-#, fuzzy
 msgid "Go to the end"
-msgstr "Mergi la următoarea reacție"
+msgstr "Mergi la sfârșit"
 
 #: appModules/unigram.py:3234
 msgid "Go to the list with search results"
-msgstr ""
+msgstr "Mergi la lista cu rezultatele căutării"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
 msgid "No search results"
-msgstr ""
+msgstr "Niciun rezultat al căutării"
 
 #: appModules/unigram.py:3303
-#, fuzzy
 msgid "Go to the next search result"
-msgstr "Mergi la următoarea reacție"
+msgstr "Mergi la următorul rezultat al căutării"
 
 #: appModules/unigram.py:3312
 msgid "No next search result"
-msgstr ""
+msgstr "Niciun rezultat următor al căutării"
 
 #: appModules/unigram.py:3319
 msgid "Go to the previous search result"
-msgstr ""
+msgstr "Mergi la rezultatul anterior al căutării"
 
 #: appModules/unigram.py:3328
 msgid "No previous search result"
-msgstr ""
+msgstr "Niciun rezultat anterior al căutării"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "Citește tipul chat-ului în lista chat-urilor:"
+msgstr "Mergi la următorul chat din listă"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "Citește tipul chat-ului în lista chat-urilor:"
+msgstr "Mergi la chat-ul anterior din listă"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -763,6 +752,8 @@ msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
 msgstr ""
+"Noua versiune UnigramPlus nu este compatibilă cu această versiune de NVDA. "
+"Vă rugăm să actualizați mai întâi NVDA."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -773,14 +764,13 @@ msgid "Accept call"
 msgstr "Răspunde la apel"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
-"Apasă butonul \"Decline call\" (Refuz apel) dacă există un apel primit, "
-"butonul \"End call\" (Terminare apel) dacă un apel qeste în desfășurare sau "
-"părăsește chat-ul vocal dacă acesta este activ."
+"Apasă butonul \"Respinge apelul\" dacă există un apel primit, butonul "
+"\"Termină apelul\" dacă un apel este în desfășurare sau părăsește chat-ul "
+"vocal dacă acesta este activ."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -824,16 +814,15 @@ msgstr "În toate mesajele"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:289
 msgid "Do nothing"
-msgstr ""
+msgstr "Nu face nimic"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:290
 msgid "Activate editing of last sent message"
-msgstr ""
+msgstr "Editează ultimul mesaj trimis"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:291
-#, fuzzy
 msgid "Move focus to the last message in a chat"
-msgstr "Mută focalizarea la ultimul mesaj dintr-un chat deschis"
+msgstr "Mută focalizarea la ultimul mesaj dintr-un chat"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:307
 msgid "Interface language in Unigram:"
@@ -844,21 +833,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "Citește tipul chat-ului în lista chat-urilor:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "Mută focalizarea pe lista chat-urilor"
+msgstr "Anunță în lista chat-urilor:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "Chat fără sunet"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "Chat fixat"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "Starea online"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -866,18 +854,19 @@ msgstr "Citește numele expeditorului în:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:343
 msgid "Action when pressing the up arrow in the message edit field"
-msgstr ""
+msgstr "Acțiunea la apăsarea săgeții sus în câmpul de editare a mesajului"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:346
 msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "Citește ”Nevăzut” înainte de conținutul mesajului"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:350
-#, fuzzy
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
-msgstr "Citește frazele ”Admin” și ”Owner” în mesajele din grupuri"
+msgstr ""
+"Anunță rolurile precum \"Administrator\" și \"Proprietar\" în mesajele din "
+"comunități"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -918,12 +907,12 @@ msgid ""
 "playback speed change function does not work properly"
 msgstr ""
 "Bifează această casetă dacă funcția de înregistrare a mesajelor vocale sau "
-"funcția de modificare a vitezei de redare a mesajelor vocale nu funcționează "
-"corect"
+"funcția de modificare a vitezei de redare a mesajelor vocale nu funcționează"
+" corect"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
+msgstr "Redă un sunet în timp ce interlocutorul scrie în chat-ul deschis"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -956,13 +945,13 @@ msgstr "Verifică dacă există actualizări"
 
 #~ msgid ""
 #~ "This add-on adds a lot of hotkeys for quick navigation through the main "
-#~ "elements of the window, easy interaction with Chat messages, and also "
-#~ "adds many minor improvements that make working in Unigram much easier"
+#~ "elements of the window, easy interaction with Chat messages, and also adds "
+#~ "many minor improvements that make working in Unigram much easier"
 #~ msgstr ""
 #~ "Acest add-on adaugă o mulțime de scurtături pentru navigarea rapidă prin "
 #~ "elementele principale ale ferestrei, o interacțiune ușoară cu mesajele de "
-#~ "chat și, de asemenea, adaugă multe îmbunătățiri minore care fac "
-#~ "utilizarea Unigram mult mai ușoară"
+#~ "chat și, de asemenea, adaugă multe îmbunătățiri minore care fac utilizarea "
+#~ "Unigram mult mai ușoară"
 
 #~ msgid "there are replies for you"
 #~ msgstr "există răspunsuri sau mențiuni pentru tine"
@@ -977,32 +966,26 @@ msgstr "Verifică dacă există actualizări"
 #~ msgstr "Citește doar câteva bare de progres"
 
 #, fuzzy
-#~| msgid "Croatian"
 #~ msgid "Croata"
 #~ msgstr "Хорватська"
 
 #, fuzzy
-#~| msgid "Italian"
 #~ msgid "Italiano"
 #~ msgstr "Італійська"
 
 #, fuzzy
-#~| msgid "Portuguese"
 #~ msgid "Portugués"
 #~ msgstr "Португальська"
 
 #, fuzzy
-#~| msgid "Ukrainian"
 #~ msgid "Ucraniano"
 #~ msgstr "Українська"
 
 #, fuzzy
-#~| msgid "Accept call"
 #~ msgid "&Aceptar"
 #~ msgstr "Відповісти на дзвінок"
 
-#~ msgid ""
-#~ "Announce all progress bars except voice message playback progress bar"
+#~ msgid "Announce all progress bars except voice message playback progress bar"
 #~ msgstr ""
 #~ "Озвучувати усі індикатори виконання, крім прогресу відтворення голосових "
 #~ "повідомлень"

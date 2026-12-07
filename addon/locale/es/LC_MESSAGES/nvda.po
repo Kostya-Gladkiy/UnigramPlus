@@ -18,19 +18,16 @@ msgstr ""
 "X-Generator: Poedit 3.4.1\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "No hay chats abiertos"
+msgstr "Ir a los chats"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "Responder al mensaje"
+msgstr "Ir a los mensajes"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "No se encuentra el campo de entrada del mensaje"
+msgstr "Ir al campo de entrada del mensaje"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -38,7 +35,7 @@ msgstr "Árabe"
 
 #: appModules/cnf.py:13
 msgid "Belarus"
-msgstr ""
+msgstr "Bielorruso"
 
 #: appModules/cnf.py:14
 msgid "Czech"
@@ -114,7 +111,7 @@ msgstr "Chino (Tradicional)"
 
 #: appModules/cnf.py:32
 msgid "Romanian"
-msgstr ""
+msgstr "Rumano"
 
 #: appModules/data.py:51
 msgid "Back"
@@ -186,11 +183,11 @@ msgstr "Cerrar"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "Silenciado"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "en línea"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -239,7 +236,7 @@ msgstr "Video"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "Multimedia"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -247,16 +244,17 @@ msgid ""
 "reactions. Double-clicking toggles the announcement mode for this "
 "information."
 msgstr ""
+"Anuncia la hora en que se envió o recibió un mensaje, así como la lista de "
+"reacciones. Al pulsar dos veces se alterna el modo de anuncio de esta "
+"información."
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "Anunciar si el mensaje contiene una reacción"
+msgstr "Anuncio de la hora del mensaje y las reacciones activado."
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "Anunciar si el mensaje contiene una reacción"
+msgstr "Anuncio de la hora del mensaje y las reacciones desactivado."
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -354,8 +352,8 @@ msgstr "No hay mensajes no leídos en este chat"
 #: appModules/unigram.py:1567
 msgid "Call if it's a contact, or enter a voice chat if it's a group"
 msgstr ""
-"Llamar si se trata de un contacto, o entrar al chat de voz si se trata de un "
-"grupo"
+"Llamar si se trata de un contacto, o entrar al chat de voz si se trata de un"
+" grupo"
 
 #: appModules/unigram.py:1576
 msgid "Call unavailable"
@@ -402,26 +400,26 @@ msgid "Link copied"
 msgstr "Enlace copiado"
 
 #: appModules/unigram.py:1774
-#, fuzzy
 msgid "Message copied"
-msgstr "Mensaje eliminado"
+msgstr "Mensaje copiado"
 
 #: appModules/unigram.py:1783
 msgid "Copy messages with formatting preserved"
-msgstr ""
+msgstr "Copiar mensajes conservando el formato"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
+"Presionar el botón \"Más opciones\" en un chat abierto, un chat de voz o la "
+"ventana de llamada"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr ""
-"Mover el foco al campo de edición. Si el foco ya se encuentra en el campo de "
-"edición, entonces, después de presionar la tecla rápida, éste se moverá a "
+"Mover el foco al campo de edición. Si el foco ya se encuentra en el campo de"
+" edición, entonces, después de presionar la tecla rápida, éste se moverá a "
 "donde se encontraba anteriormente"
 
 #: appModules/unigram.py:1826
@@ -450,7 +448,8 @@ msgstr "Abrir el perfil del chat actual"
 
 #: appModules/unigram.py:1904
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
+"Recording a voice message will not be available until the edit field is "
+"empty"
 msgstr ""
 "La grabación de mensajes de voz no estará disponible hasta que el campo de "
 "edición esté vacío"
@@ -469,7 +468,8 @@ msgstr "Notificaciones de grabación de mensajes de voz establecidas en texto"
 
 #: appModules/unigram.py:1945
 msgid "Voice recording notifications set to sounds"
-msgstr "Notificaciones de grabación de mensajes de voz establecidas en sonidos"
+msgstr ""
+"Notificaciones de grabación de mensajes de voz establecidas en sonidos"
 
 #: appModules/unigram.py:1949
 msgid "Recording voice messages has standard behavior"
@@ -497,16 +497,16 @@ msgstr "Seleccionado"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
 msgid "Premium account"
-msgstr ""
+msgstr "Cuenta Premium"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr ""
+msgstr "Cuenta verificada"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "Fijado"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -522,7 +522,7 @@ msgstr "No anunciar barras de progreso"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "Repetir"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -569,9 +569,8 @@ msgid "Mark a chat as read"
 msgstr "Marcar chat como leído"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "Guardar archivo como..."
+msgstr "Guarda el archivo"
 
 #: appModules/unigram.py:2830
 msgid "Pin a message or chat"
@@ -623,24 +622,20 @@ msgid "%url and %key copied to clipboard"
 msgstr "%url y %key copiadas al portapapeles"
 
 #: appModules/unigram.py:3087
-#, fuzzy
 msgid "Fast forward a voice message"
-msgstr "Reenviar mensaje"
+msgstr "Avanzar un mensaje de voz"
 
 #: appModules/unigram.py:3095
-#, fuzzy
 msgid "Rewind voice message"
-msgstr "Responder al mensaje"
+msgstr "Retroceder un mensaje de voz"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "Responder al mensaje"
+msgstr "Retrocede el mensaje de voz"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "Reenviar mensaje"
+msgstr "Avanza el mensaje de voz"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
@@ -687,9 +682,8 @@ msgid "Go to the list with search results"
 msgstr "Ir a la lista de resultados de búsqueda"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
-#, fuzzy
 msgid "No search results"
-msgstr "No hay resultado de búsqueda siguiente"
+msgstr "No hay resultados de búsqueda"
 
 #: appModules/unigram.py:3303
 msgid "Go to the next search result"
@@ -708,14 +702,12 @@ msgid "No previous search result"
 msgstr "No hay resultado de búsqueda anterior"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "Verbalizar tipo de chat en la lista de chats:"
+msgstr "Ir al chat siguiente de la lista"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "Verbalizar tipo de chat en la lista de chats:"
+msgstr "Ir al chat anterior de la lista"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -760,6 +752,8 @@ msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
 msgstr ""
+"La nueva versión de UnigramPlus no es compatible con esta versión de NVDA. "
+"Por favor, actualice NVDA primero."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -770,14 +764,13 @@ msgid "Accept call"
 msgstr "Aceptar llamada"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
-"Presionar el botón \"rechazar llamada\" si hay una llamada entrante, el "
-"botón \"finalizar llamada\" si hay una llamada en curso o salir del chat de "
-"voz si éste se encuentra activo."
+"Presionar el botón \"Rechazar llamada\" si hay una llamada entrante, el "
+"botón \"Finalizar llamada\" si hay una llamada en curso o salir del chat de "
+"voz si está activo."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -840,21 +833,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "Verbalizar tipo de chat en la lista de chats:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "Mover el foco a la lista de chats"
+msgstr "Anunciar en la lista de chats:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "Chat silenciado"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "Chat fijado"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "Estado en línea"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -869,13 +861,12 @@ msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "Decir no visto antes de leer el contenido del mensaje"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:350
-#, fuzzy
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
 msgstr ""
-"Anunciar las frases \"administrador\" y \"propietario\" en los mensajes de "
-"comunidades"
+"Anunciar los roles como \"Administrador\" y \"Propietario\" en los mensajes "
+"de comunidades"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -920,6 +911,7 @@ msgstr ""
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
 msgstr ""
+"Reproducir un sonido mientras el interlocutor escribe en el chat abierto"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -947,10 +939,10 @@ msgstr "Comprobar &Actualizaciones"
 #~ msgid ""
 #~ "This add-on adds a lot of hotkeys for quick navigation through the main "
 #~ "elements of the Unigram application, convenient interaction with Chat "
-#~ "messages, and also adds many small improvements that make working in "
-#~ "Unigram much easier"
+#~ "messages, and also adds many small improvements that make working in Unigram"
+#~ " much easier"
 #~ msgstr ""
-#~ "Este complemento agrega muchas teclas rápidas para navegar rápidamente "
-#~ "por los elementos principales de la aplicación de Unigram, interacción "
-#~ "con mensajes de chats, y también agrega muchas pequeñas mejoras que "
-#~ "facilitan mucho más el trabajo con Unigram"
+#~ "Este complemento agrega muchas teclas rápidas para navegar rápidamente por "
+#~ "los elementos principales de la aplicación de Unigram, interacción con "
+#~ "mensajes de chats, y también agrega muchas pequeñas mejoras que facilitan "
+#~ "mucho más el trabajo con Unigram"
