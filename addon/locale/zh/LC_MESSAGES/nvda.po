@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
@@ -13,24 +14,21 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Poedit 3.6\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "沒有已開啟的聊天"
+msgstr "前往聊天"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "回覆訊息"
+msgstr "前往訊息"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "未找到輸入訊息的編輯區"
+msgstr "前往訊息輸入編輯區"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -186,11 +184,11 @@ msgstr "關閉"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "已靜音"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "線上"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -239,7 +237,7 @@ msgstr "已開始錄製視訊訊息"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "媒體"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -249,14 +247,12 @@ msgid ""
 msgstr "讀出訊息傳送或接收的時間和反應清單。按兩下可切換此資訊的讀出模式。"
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "通知當訊息中含有表情符號反映"
+msgstr "已啟用讀出訊息時間和表情符號反映。"
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "通知當訊息中含有表情符號反映"
+msgstr "已停用讀出訊息時間和表情符號反映。"
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -406,14 +402,13 @@ msgid "Copy messages with formatting preserved"
 msgstr "複製訊息並保留格式"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr "在公開聊天、群組聊天或通話視窗按下更多選項的按鈕"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr "移動焦點到編輯區"
 
 #: appModules/unigram.py:1826
@@ -442,7 +437,8 @@ msgstr "開啟目前聊天的資料頁"
 
 #: appModules/unigram.py:1904
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
+"Recording a voice message will not be available until the edit field is "
+"empty"
 msgstr "無法錄製語音訊息，除非輸入訊息的編輯區是空白的"
 
 #: appModules/unigram.py:1913
@@ -486,19 +482,17 @@ msgid "Selected"
 msgstr "已選取"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
-#, fuzzy
 msgid "Premium account"
-msgstr "Premium版"
+msgstr "Premium 帳號"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
-#, fuzzy
 msgid "Verified account"
-msgstr "已驗證"
+msgstr "已驗證帳號"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "已釘選"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -514,7 +508,7 @@ msgstr "不讀出進度列"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "重複"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -561,9 +555,8 @@ msgid "Mark a chat as read"
 msgstr "標記聊天為已讀"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "儲存檔案到..."
+msgstr "儲存檔案"
 
 #: appModules/unigram.py:2830
 msgid "Pin a message or chat"
@@ -623,14 +616,12 @@ msgid "Rewind voice message"
 msgstr "慢轉語音訊息"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "慢轉語音訊息"
+msgstr "倒轉語音訊息"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "轉傳訊息"
+msgstr "快轉語音訊息"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
@@ -677,9 +668,8 @@ msgid "Go to the list with search results"
 msgstr "跳到搜尋結果清單"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
-#, fuzzy
 msgid "No search results"
-msgstr "沒有下一個搜尋結果"
+msgstr "沒有搜尋結果"
 
 #: appModules/unigram.py:3303
 msgid "Go to the next search result"
@@ -698,14 +688,12 @@ msgid "No previous search result"
 msgstr "沒有上一個搜尋結果"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "在聊天列表中讀出聊天類型"
+msgstr "移到清單中的下一個聊天"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "在聊天列表中讀出聊天類型"
+msgstr "移到清單中的上一個聊天"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -747,7 +735,7 @@ msgstr "正在下載"
 msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
-msgstr ""
+msgstr "新版 UnigramPlus 與此版本的 NVDA 不相容。請先更新 NVDA。"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -758,13 +746,10 @@ msgid "Accept call"
 msgstr "接受通話"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
-msgstr ""
-"當有未接來電時按下拒絕接聽按鈕，通話中按下結束通話按鈕，當在群組通話中按下退"
-"出通話按鈕。"
+msgstr "有來電時按下「拒絕通話」按鈕，通話中按下「結束通話」按鈕，或在語音聊天進行中時離開語音聊天。"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -827,21 +812,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "在聊天列表中讀出聊天類型"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "移動焦點到聊天清單"
+msgstr "在聊天清單中讀出："
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "已靜音的聊天"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "已釘選的聊天"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "線上狀態"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -856,11 +840,10 @@ msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "在讀出訊息的內容之前題是對方未讀"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:350
-#, fuzzy
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
-msgstr "在群組的訊息中讀出管理員或擁有者"
+msgstr "在社群的訊息中讀出「管理員」和「擁有者」等身分"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -902,7 +885,7 @@ msgstr "啟用這個選項當語音訊息無法正常錄製或無法正確調整
 
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
+msgstr "在開啟的聊天中對方正在輸入時播放音效"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -913,13 +896,13 @@ msgid "Check for &updates"
 msgstr "檢查更新"
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is enabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is enabled."
 #~ msgstr "已啟用顯示訊息傳送或接收時間以及已安裝表情符號的清單。"
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is  disabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is  disabled."
 #~ msgstr "已停用顯示訊息傳送或接收時間以及已安裝表情符號的清單。"
 
 #~ msgid "Explanation"
@@ -934,11 +917,9 @@ msgstr "檢查更新"
 #~ msgid ""
 #~ "This add-on adds a lot of hotkeys for quick navigation through the main "
 #~ "elements of the Unigram application, convenient interaction with Chat "
-#~ "messages, and also adds many small improvements that make working in "
-#~ "Unigram much easier"
-#~ msgstr ""
-#~ "這個附加元件新增許多快速鍵用來瀏覽視窗的主要元素，簡化瀏覽聊天訊息，且增加"
-#~ "許多小改進，讓Unigram更容易使用。"
+#~ "messages, and also adds many small improvements that make working in Unigram"
+#~ " much easier"
+#~ msgstr "這個附加元件新增許多快速鍵用來瀏覽視窗的主要元素，簡化瀏覽聊天訊息，且增加許多小改進，讓Unigram更容易使用。"
 
 #~ msgid "Not sent"
 #~ msgstr "未傳送"
@@ -964,8 +945,7 @@ msgstr "檢查更新"
 #~ msgid "Announce some progress bars"
 #~ msgstr "讀出一些進度列"
 
-#~ msgid ""
-#~ "Announce all progress bars except voice message playback progress bar"
+#~ msgid "Announce all progress bars except voice message playback progress bar"
 #~ msgstr "讀出除了語音訊息播放進度之外的所有進度列"
 
 #~ msgid "The broadcast window is not found"

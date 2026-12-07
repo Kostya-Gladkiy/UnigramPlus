@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
@@ -13,24 +14,21 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.5\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "لا توجد محادثة مفتوحة"
+msgstr "الانتقال إلى الدردشات"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "الرَدُّ على الرسالة"
+msgstr "الانتقال إلى الرسائل"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "حقل إدخال الرسالة غير موجود"
+msgstr "الانتقال إلى حقل إدخال الرسالة"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -186,11 +184,11 @@ msgstr "إغلاق"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "مكتوم"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "متصل"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -239,7 +237,7 @@ msgstr "رسالة مرئية"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "وسائط"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -251,14 +249,12 @@ msgstr ""
 "المزدوج يُبدّل وضع الإعلان لهذه المعلومات."
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "الإعلان عما إذا كانت الرسالة تحتوي على رد فعل"
+msgstr "تم تفعيل الإعلان عن وقت الرسائل والتفاعلات."
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "الإعلان عما إذا كانت الرسالة تحتوي على رد فعل"
+msgstr "تم تعطيل الإعلان عن وقت الرسائل والتفاعلات."
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -395,7 +391,8 @@ msgid ""
 "Copy the message if it contains text. If the focus is on a link, the link "
 "will be copied"
 msgstr ""
-"نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ الرابط"
+"نسخ الرسالة إذا كانت تحتوي على نص. إذا كان التركيز على رابط، فسيتم نسخ "
+"الرابط"
 
 #: appModules/unigram.py:1760
 msgid "Link copied"
@@ -410,16 +407,15 @@ msgid "Copy messages with formatting preserved"
 msgstr "نسخ الرسائل مع الحفاظ على التنسيق"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "اضغط على زر \"المزيد من الخيارات\" في نافذة الدردشة المفتوحة أو الدردشة "
 "الصوتية أو المكالمة"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr ""
 "نقل التركيز إلى حقل كتابة الرسائل. إذا كان التركيز موجودًا بالفعل في هذا "
 "الحقل، فبعد الضغط على مفاتيح الاختصار هذه سينتقل إلى حيث كان سابقًا"
@@ -450,9 +446,11 @@ msgstr "فتح ملف تعريف الدردشة الحالية"
 
 #: appModules/unigram.py:1904
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
+"Recording a voice message will not be available until the edit field is "
+"empty"
 msgstr ""
-"في حال كان مربع كتابة الرسالة يحتوي على محتوى, فإن زر تسجيل رسالة سيكون معطلا"
+"في حال كان مربع كتابة الرسالة يحتوي على محتوى, فإن زر تسجيل رسالة سيكون "
+"معطلا"
 
 #: appModules/unigram.py:1913
 msgid "Record sent"
@@ -495,19 +493,17 @@ msgid "Selected"
 msgstr "مُحَدَّد"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
-#, fuzzy
 msgid "Premium account"
-msgstr "برينيوم"
+msgstr "حساب مميز"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
-#, fuzzy
 msgid "Verified account"
-msgstr "تم التحقق منه"
+msgstr "حساب موثق"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "مثبتة"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -523,7 +519,7 @@ msgstr "لا تُعلن عن أي أشرطة تقدم"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "تكرار"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -570,9 +566,8 @@ msgid "Mark a chat as read"
 msgstr "تعليم الدردشة كمقروءة"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "حفظ الملف بإسم..."
+msgstr "يحفظ الملف"
 
 #: appModules/unigram.py:2830
 msgid "Pin a message or chat"
@@ -632,14 +627,12 @@ msgid "Rewind voice message"
 msgstr "إرجاع الرسائل الصوتية"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "إرجاع الرسائل الصوتية"
+msgstr "يُرجع الرسالة الصوتية"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "تقديم الرسالة الصوتية"
+msgstr "يُقدّم الرسالة الصوتية"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
@@ -686,9 +679,8 @@ msgid "Go to the list with search results"
 msgstr "الانتقال إلى القائمة التي تحتوي على نتائج البحث"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
-#, fuzzy
 msgid "No search results"
-msgstr "لا توجد نتيجة بحث تالية"
+msgstr "لا توجد نتائج بحث"
 
 #: appModules/unigram.py:3303
 msgid "Go to the next search result"
@@ -707,14 +699,12 @@ msgid "No previous search result"
 msgstr "انتقل إلى نتيجة البحث السابقة"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "نُطْقِ نوع الدردشة في قائمة الدردشات:"
+msgstr "الانتقال إلى الدردشة التالية في القائمة"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "نُطْقِ نوع الدردشة في قائمة الدردشات:"
+msgstr "الانتقال إلى الدردشة السابقة في القائمة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -759,6 +749,8 @@ msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
 msgstr ""
+"الإصدار الجديد من UnigramPlus غير متوافق مع هذا الإصدار من NVDA. يُرجى تحديث"
+" NVDA أولًا."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -769,13 +761,13 @@ msgid "Accept call"
 msgstr "قبول المكالمة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
-"اضغط على زر \"رفض المكالمة\" إذا كانت هناك مكالمة واردة أو زر \"إنهاء "
-"المكالمة\" إذا كانت هناك مكالمة جارية أو اترك الدردشة الصوتية إذا كانت نشطة."
+"الضغط على زر \"رفض المكالمة\" إذا كانت هناك مكالمة واردة، أو زر \"إنهاء "
+"المكالمة\" إذا كانت هناك مكالمة جارية، أو مغادرة الدردشة الصوتية إذا كانت "
+"نشطة."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -838,21 +830,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "نُطْقِ نوع الدردشة في قائمة الدردشات:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "نقل التركيز إلى قائمة الدردشات"
+msgstr "الإعلان في قائمة الدردشات:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "دردشة مكتومة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "دردشة مثبتة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "حالة الاتصال"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -867,13 +858,10 @@ msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "نطق \"لم تتم رؤيتها\" قبل قراءة محتويات الرسالة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:350
-#, fuzzy
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
-msgstr ""
-"نطق كلمة \"Administrator\" قبل اسماء المشرفين وكلمة \"Owner\" قبل اسم مُنشئ "
-"المجموعة"
+msgstr "الإعلان عن الأدوار مثل \"المشرف\" و\"المالك\" في رسائل المجتمعات"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -917,7 +905,7 @@ msgstr ""
 
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
+msgstr "تشغيل صوت أثناء كتابة الطرف الآخر في الدردشة المفتوحة"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -928,14 +916,14 @@ msgid "Check for &updates"
 msgstr "التحقق من وجود &تحديثات"
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is enabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is enabled."
 #~ msgstr ""
 #~ "تم تفعيل عرض وقت إرسال أو استلام الرسائل وقائمة الرموز التعبيرية المثبتة."
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is  disabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is  disabled."
 #~ msgstr ""
 #~ "تم تعطيل عرض وقت إرسال أو استلام الرسائل وقائمة الرموز التعبيرية المثبتة."
 
@@ -951,8 +939,8 @@ msgstr "التحقق من وجود &تحديثات"
 #~ msgid ""
 #~ "This add-on adds a lot of hotkeys for quick navigation through the main "
 #~ "elements of the Unigram application, convenient interaction with Chat "
-#~ "messages, and also adds many small improvements that make working in "
-#~ "Unigram much easier"
+#~ "messages, and also adds many small improvements that make working in Unigram"
+#~ " much easier"
 #~ msgstr ""
 #~ "تضيف هذه الإضافة الكثير من مفاتيح الاختصار للتنقل السريع عبر العناصر "
 #~ "الرئيسية للنافذة ، والتفاعل السهل مع رسائل الدردشة ، وتضيف أيضًا العديد من "
@@ -993,10 +981,8 @@ msgstr "التحقق من وجود &تحديثات"
 #~ msgid "Contains reaction"
 #~ msgstr "يحتوي على رد فعل"
 
-#~ msgid ""
-#~ "Announce all progress bars except voice message playback progress bar"
-#~ msgstr ""
-#~ "الإعلان عن جميع أشرطة التقدم باستثناء شريط تقدم تشغيل الرسائل الصوتية"
+#~ msgid "Announce all progress bars except voice message playback progress bar"
+#~ msgstr "الإعلان عن جميع أشرطة التقدم باستثناء شريط تقدم تشغيل الرسائل الصوتية"
 
 #~ msgid "The broadcast window is not found"
 #~ msgstr "لم يتم العثور على نافذة البث."
@@ -1011,13 +997,13 @@ msgstr "التحقق من وجود &تحديثات"
 #~ msgstr "الرد على الرسائل بالضغط على Enter"
 
 #~ msgid ""
-#~ "Read profile name and status in a public chat. Press twice to switch "
-#~ "between \"Turn on tracking chat activity until closing of the app\", "
-#~ "\"Turn tracking chat activity on\" and \"Turn tracking chat activity off\""
+#~ "Read profile name and status in a public chat. Press twice to switch between"
+#~ " \"Turn on tracking chat activity until closing of the app\", \"Turn "
+#~ "tracking chat activity on\" and \"Turn tracking chat activity off\""
 #~ msgstr ""
-#~ "قراءة اسم ملف التعريف وحالته في محادثة عامة. اضغط مرتين للتبديل بين "
-#~ "\"تشغيل تتبع نشاط الدردشة حتى إغلاق التطبيق\" و \"تشغيل تتبع نشاط "
-#~ "الدردشة\" و \"إيقاف تتبع نشاط الدردشة\""
+#~ "قراءة اسم ملف التعريف وحالته في محادثة عامة. اضغط مرتين للتبديل بين \"تشغيل "
+#~ "تتبع نشاط الدردشة حتى إغلاق التطبيق\" و \"تشغيل تتبع نشاط الدردشة\" و "
+#~ "\"إيقاف تتبع نشاط الدردشة\""
 
 #~ msgid "Chat activity tracking is on until closing of the app"
 #~ msgstr "تتبع نشاط الدردشة قيد التشغيل حتى إغلاق التطبيق"

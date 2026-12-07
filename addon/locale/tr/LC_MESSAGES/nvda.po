@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
@@ -10,28 +11,24 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Poedit 1.8.8\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "Açık sohbet yok"
+msgstr "Sohbetlere git"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "Mesajı yanıtla"
+msgstr "Mesajlara git"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "Mesaj giriş alanı bulunamadı"
+msgstr "Mesaj giriş alanına git"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -187,11 +184,11 @@ msgstr "Kapat"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "Sessize alındı"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "çevrimiçi"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -240,7 +237,7 @@ msgstr "Görüntülü mesaj"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "Medya"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -252,14 +249,12 @@ msgstr ""
 "seslendirir . Çift tıklamak bu bilginin  seslendirme modunu değiştirir."
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "Mesajlara bırakılan tepkileri bildir"
+msgstr "Mesaj zamanı ve tepkilerin seslendirilmesi etkinleştirildi."
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "Mesajlara bırakılan tepkileri bildir"
+msgstr "Mesaj zamanı ve tepkilerin seslendirilmesi devre dışı bırakıldı."
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -412,16 +407,15 @@ msgid "Copy messages with formatting preserved"
 msgstr "Metnin formatını koruyarak mesajı kopyala"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "Açık sohbette, sesli sohbette veya çağrı penceresinde \"daha fazla seçenek "
 "\" düğmesine tıklayın"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr ""
 "Odağı  metin alanına taşıyın. Odak zaten  metin alanındaysa, kısayol "
 "tuşlarına bastıktan sonra daha önce olduğu yere taşınır"
@@ -451,10 +445,10 @@ msgid "Open current chat profile"
 msgstr "Mevcut sohbetin profilini aç"
 
 #: appModules/unigram.py:1904
-#, fuzzy
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
-msgstr "Metin alanı boşalana kadar sesli mesaj kayıt edilmeyecektir"
+"Recording a voice message will not be available until the edit field is "
+"empty"
+msgstr "Metin alanı boşalana kadar sesli mesaj kaydı kullanılamaz"
 
 #: appModules/unigram.py:1913
 msgid "Record sent"
@@ -497,19 +491,17 @@ msgid "Selected"
 msgstr "Seçili"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
-#, fuzzy
 msgid "Premium account"
-msgstr "Premium"
+msgstr "Premium hesap"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
-#, fuzzy
 msgid "Verified account"
-msgstr "Doğrulandı"
+msgstr "Doğrulanmış hesap"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "Sabitlendi"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -525,7 +517,7 @@ msgstr "Herhangi bir Aşama çubuğu bildirimlerini  seslendirme"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "Tekrarla"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -572,9 +564,8 @@ msgid "Mark a chat as read"
 msgstr "Sohbeti okundu olarak işaretle"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "Dosyayı farklı kaydet..."
+msgstr "Dosyayı kaydeder"
 
 #: appModules/unigram.py:2830
 msgid "Pin a message or chat"
@@ -634,14 +625,12 @@ msgid "Rewind voice message"
 msgstr "Sesli mesajı geri sar"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "Sesli mesajı geri sar"
+msgstr "Sesli mesajı geri sarar"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "Sesli mesajı ileri sar"
+msgstr "Sesli mesajı ileri sarar"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
@@ -661,7 +650,8 @@ msgstr "Bu sesli mesajı dönüştürme işlemi zaten devam ediyor"
 
 #: appModules/unigram.py:3187
 msgid "Enable automatic reading of new messages in the current chat"
-msgstr "Mevcut sohbette yeni mesajların otomatik olarak okunmasını etkinleştir"
+msgstr ""
+"Mevcut sohbette yeni mesajların otomatik olarak okunmasını etkinleştir"
 
 #: appModules/unigram.py:3193
 msgid "Automatic reading of messages is enabled"
@@ -688,9 +678,8 @@ msgid "Go to the list with search results"
 msgstr "Arama sonuçlarını içeren listeye gid"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
-#, fuzzy
 msgid "No search results"
-msgstr "Sonraki arama sonucu yok"
+msgstr "Arama sonucu yok"
 
 #: appModules/unigram.py:3303
 msgid "Go to the next search result"
@@ -709,14 +698,12 @@ msgid "No previous search result"
 msgstr "Önceki arama sonucu yok"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "Sohbet türünü seslendir:"
+msgstr "Listedeki sonraki sohbete git"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "Sohbet türünü seslendir:"
+msgstr "Listedeki önceki sohbete git"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -761,6 +748,8 @@ msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
 msgstr ""
+"UnigramPlus'ın yeni sürümü bu NVDA sürümüyle uyumlu değil. Lütfen önce "
+"NVDA'yı güncelleyin."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -771,14 +760,13 @@ msgid "Accept call"
 msgstr "Aramayı Cevapla"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
-"Gelen bir çağrı geldiğinde \"aramayı Reddet\" düğmesine tıklayın arama  "
-"devam ederse\" aramayı Sonlandır \" düğmesine tıklayın veya sesli sohbet "
-"etkinse Sesli sohbetten ayrılın."
+"Gelen bir arama varsa \"Aramayı reddet\" düğmesine, devam eden bir arama "
+"varsa \"Aramayı sonlandır\" düğmesine bas veya etkin bir sesli sohbet varsa "
+"sesli sohbetten ayrıl."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -829,7 +817,6 @@ msgid "Activate editing of last sent message"
 msgstr "Gönderilen son mesajın düzenlenmesini etkinleştir"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:291
-#, fuzzy
 msgid "Move focus to the last message in a chat"
 msgstr "Odağı sohbetteki son mesaja taşı"
 
@@ -842,21 +829,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "Sohbet türünü seslendir:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "Odağı sohbet listesine taşı"
+msgstr "Sohbet listesinde seslendir:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "Sessize alınmış sohbet"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "Sabitlenmiş sohbet"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "Çevrimiçi durumu"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -871,11 +857,10 @@ msgid "Speak \"Not Seen\" before reading contents of a message"
 msgstr "Okunmadı bilgisini seslendir"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:350
-#, fuzzy
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
-msgstr "Gruplardaki mesajlarda \"Yönetici\" ve \"Sahip\" ifadelerini  oku"
+msgstr "Topluluklardaki mesajlarda \"Yönetici\" ve \"Sahip\" gibi rolleri seslendir"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -919,7 +904,7 @@ msgstr ""
 
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
+msgstr "Açık sohbette karşı taraf yazarken ses çal"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -930,15 +915,15 @@ msgid "Check for &updates"
 msgstr "Güncellemeleri kontrol et"
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is enabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is enabled."
 #~ msgstr ""
 #~ "Mesajların gönderilme veya alınma zamanının ve   tepkilerin  sayısının  "
 #~ "seslendirilmesi etkinleştirildi."
 
 #~ msgid ""
-#~ "The display of message sending or receiving time and the list of "
-#~ "installed emojis is  disabled."
+#~ "The display of message sending or receiving time and the list of installed "
+#~ "emojis is  disabled."
 #~ msgstr ""
 #~ "Mesajların gönderilme veya alınma zamanının ve   tepkilerin  sayısının  "
 #~ "seslendirilmesi devre dışı bırakıldı."
@@ -956,11 +941,11 @@ msgstr "Güncellemeleri kontrol et"
 #~ msgid ""
 #~ "This add-on adds a lot of hotkeys for quick navigation through the main "
 #~ "elements of the Unigram application, convenient interaction with Chat "
-#~ "messages, and also adds many small improvements that make working in "
-#~ "Unigram much easier"
+#~ "messages, and also adds many small improvements that make working in Unigram"
+#~ " much easier"
 #~ msgstr ""
-#~ "Bu eklenti, pencerenin ana öğelerinde hızlı bir şekilde gezinmek için "
-#~ "birçok kısayol tuşu ekler, sohbet mesajlarıyla kolay etkileşim sağlar ve "
+#~ "Bu eklenti, pencerenin ana öğelerinde hızlı bir şekilde gezinmek için birçok"
+#~ " kısayol tuşu ekler, sohbet mesajlarıyla kolay etkileşim sağlar ve "
 #~ "Unigram'da çalışmayı çok daha kolay hale getiren birçok küçük iyileştirme "
 #~ "ekler"
 
@@ -989,35 +974,28 @@ msgstr "Güncellemeleri kontrol et"
 #~ msgstr "Bazı  Aşama çubuklarını seslendir"
 
 #, fuzzy
-#~| msgid "Croatian"
 #~ msgid "Croata"
 #~ msgstr "Hırvatça"
 
 #, fuzzy
-#~| msgid "Italian"
 #~ msgid "Italiano"
 #~ msgstr "İtalyanca"
 
 #, fuzzy
-#~| msgid "Portuguese"
 #~ msgid "Portugués"
 #~ msgstr "Portekizce"
 
 #, fuzzy
-#~| msgid "Ukrainian"
 #~ msgid "Ucraniano"
 #~ msgstr "Ukraynaca"
 
 #, fuzzy
-#~| msgid "Accept call"
 #~ msgid "&Aceptar"
 #~ msgstr "Aramayı Cevapla"
 
-#~ msgid ""
-#~ "Announce all progress bars except voice message playback progress bar"
+#~ msgid "Announce all progress bars except voice message playback progress bar"
 #~ msgstr ""
-#~ "Sesli mesaj oynatma  Aşama çubuğu dışındaki tüm Aşama çubuklarını "
-#~ "seslendir"
+#~ "Sesli mesaj oynatma  Aşama çubuğu dışındaki tüm Aşama çubuklarını seslendir"
 
 #~ msgid "The broadcast window is not found"
 #~ msgstr "Yayın penceresi bulunamadı"
@@ -1038,14 +1016,14 @@ msgstr "Güncellemeleri kontrol et"
 #~ msgstr "Enter tuşuna basarak mesajları yanıtla"
 
 #~ msgid ""
-#~ "Read profile name and status in a public chat. Press twice to switch "
-#~ "between \"Turn on tracking chat activity until closing of the app\", "
-#~ "\"Turn tracking chat activity on\" and \"Turn tracking chat activity off\""
+#~ "Read profile name and status in a public chat. Press twice to switch between"
+#~ " \"Turn on tracking chat activity until closing of the app\", \"Turn "
+#~ "tracking chat activity on\" and \"Turn tracking chat activity off\""
 #~ msgstr ""
-#~ "Mevcut sohbetin adını ve durumunu seslendirin. Çift tıklandığında,  "
-#~ "Uygulama kapanana kadar sohbet etkinliği izlemeyi etkinleştirir, sohbet "
-#~ "etkinliği izlemeyi etkinleştir ve sohbet etkinliği izlemeyi devre dışı "
-#~ "bırak gibi değerler arasında geçiş yapar."
+#~ "Mevcut sohbetin adını ve durumunu seslendirin. Çift tıklandığında,  Uygulama"
+#~ " kapanana kadar sohbet etkinliği izlemeyi etkinleştirir, sohbet etkinliği "
+#~ "izlemeyi etkinleştir ve sohbet etkinliği izlemeyi devre dışı bırak gibi "
+#~ "değerler arasında geçiş yapar."
 
 #~ msgid "Chat activity tracking is on until closing of the app"
 #~ msgstr ""
