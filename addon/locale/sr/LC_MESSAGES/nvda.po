@@ -184,11 +184,11 @@ msgstr "Zatvori"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr "Utišano"
+msgstr "Искључено обавештење"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr "na mreži"
+msgstr "на мрежи"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -493,16 +493,16 @@ msgstr "Izabrano"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
 msgid "Premium account"
-msgstr "Premium nalog"
+msgstr "Премијум налог"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr "Verifikovan nalog"
+msgstr "Верификовано"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr "Zakačeno"
+msgstr "Закачено"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
