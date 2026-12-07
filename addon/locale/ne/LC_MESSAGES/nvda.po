@@ -619,7 +619,7 @@ msgstr "प्रसारण विन्डो फेला परेन"
 
 #: appModules/unigram.py:3043
 msgid "%url and %key copied to clipboard"
-msgstr "%url र % कुञ्जी क्लिपबोर्डमा प्रतिलिपि गरियो"
+msgstr "%url र %key क्लिपबोर्डमा प्रतिलिपि गरियो"
 
 #: appModules/unigram.py:3087
 msgid "Fast forward a voice message"

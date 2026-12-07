@@ -620,7 +620,7 @@ msgstr "Вікна з даними для трансляції не знайде
 
 #: appModules/unigram.py:3043
 msgid "%url and %key copied to clipboard"
-msgstr "%url і %ключ скопійовано до буферу обміну"
+msgstr "%url і %key скопійовано до буферу обміну"
 
 #: appModules/unigram.py:3087
 msgid "Fast forward a voice message"

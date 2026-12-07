@@ -624,7 +624,7 @@ msgstr "Prozor za emitovanje nije pronađen"
 
 #: appModules/unigram.py:3043
 msgid "%url and %key copied to clipboard"
-msgstr "%url and %ključ su kopirani u privremenu memoriju"
+msgstr "%url i %key su kopirani u privremenu memoriju"
 
 #: appModules/unigram.py:3087
 msgid "Fast forward a voice message"
