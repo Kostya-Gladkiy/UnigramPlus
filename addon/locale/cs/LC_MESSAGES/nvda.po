@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus\n"
@@ -13,24 +14,21 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n>=2 && n<=4 ? 1 : 2);\n"
 "X-Generator: Poedit 3.1\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-#, fuzzy
 msgid "Go to chats"
-msgstr "Žádná otevřená konverzace"
+msgstr "Přejít na konverzace"
 
 #: appModules/telegramDesctop.py:43
-#, fuzzy
 msgid "Go to messages"
-msgstr "Odpovědět na zprávu"
+msgstr "Přejít na zprávy"
 
 #: appModules/telegramDesctop.py:58
-#, fuzzy
 msgid "Go to message input field"
-msgstr "Vstupní pole zprávy nenalezeno"
+msgstr "Přejít do vstupního pole zprávy"
 
 #: appModules/cnf.py:12
 msgid "Arabic"
@@ -38,7 +36,7 @@ msgstr "Arabština"
 
 #: appModules/cnf.py:13
 msgid "Belarus"
-msgstr ""
+msgstr "Běloruština"
 
 #: appModules/cnf.py:14
 msgid "Czech"
@@ -114,7 +112,7 @@ msgstr "Čínština (tradiční)"
 
 #: appModules/cnf.py:32
 msgid "Romanian"
-msgstr ""
+msgstr "Rumunština"
 
 #: appModules/data.py:51
 msgid "Back"
@@ -126,7 +124,7 @@ msgstr "Nabídka"
 
 #: appModules/data.py:53
 msgid "Attach"
-msgstr "Připojit"
+msgstr "Připnout"
 
 #: appModules/data.py:54
 msgid "Edit"
@@ -153,9 +151,8 @@ msgid "Title field"
 msgstr "Pole Titulek"
 
 #: appModules/data.py:63
-#, fuzzy
 msgid "Go to next reaction"
-msgstr "Obsahuje reakci"
+msgstr "Přejít na další reakci"
 
 #: appModules/data.py:64
 msgid "Insert emojis"
@@ -187,11 +184,11 @@ msgstr "Zavřít"
 
 #: appModules/data.py:71 appModules/unigram.py:2115
 msgid "Muted"
-msgstr ""
+msgstr "Ztlumeno"
 
 #: appModules/data.py:144
 msgid "online"
-msgstr ""
+msgstr "online"
 
 #: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
@@ -202,9 +199,8 @@ msgid "Camera off"
 msgstr "Kamera vypnuta"
 
 #: appModules/unigram.py:444
-#, fuzzy
 msgid "Announce the original message, the message that was replied to"
-msgstr "Oznámit, že zpráva obsahuje reakci"
+msgstr "Oznámit původní zprávu, na kterou bylo odpovězeno"
 
 #: appModules/unigram.py:459
 msgid "Show message text in popup window"
@@ -241,7 +237,7 @@ msgstr "Video"
 
 #: appModules/unigram.py:549
 msgid "Media"
-msgstr ""
+msgstr "Média"
 
 #: appModules/unigram.py:569
 msgid ""
@@ -249,16 +245,16 @@ msgid ""
 "reactions. Double-clicking toggles the announcement mode for this "
 "information."
 msgstr ""
+"Oznamuje čas odeslání nebo přijetí zprávy a seznam reakcí. Dvojitým stiskem "
+"se přepíná režim oznamování těchto informací."
 
 #: appModules/unigram.py:579
-#, fuzzy
 msgid "Announcement of message time and reactions is enabled."
-msgstr "Oznámit, že zpráva obsahuje reakci"
+msgstr "Oznamování času zpráv a reakcí je zapnuto."
 
 #: appModules/unigram.py:582
-#, fuzzy
 msgid "Announcement of message time and reactions is disabled."
-msgstr "Oznámit, že zpráva obsahuje reakci"
+msgstr "Oznamování času zpráv a reakcí je vypnuto."
 
 #: appModules/unigram.py:1100
 msgid "Increase/decrease the playback speed of voice messages"
@@ -309,33 +305,29 @@ msgid "No open chat"
 msgstr "Žádná otevřená konverzace"
 
 #: appModules/unigram.py:1401
-#, fuzzy
 msgid "Move focus to list of chat folders"
-msgstr "Přemístit fokus do seznamu konverzací"
+msgstr "Přemístit fokus do seznamu složek konverzací"
 
 #: appModules/unigram.py:1413 appModules/unigram.py:1423
 #: appModules/unigram.py:1426
-#, fuzzy
 msgid "Chat folder list not found"
-msgstr "Seznam konverzací nenalezen"
+msgstr "Seznam složek konverzací nenalezen"
 
 #: appModules/unigram.py:1464
-#, fuzzy
 msgid "Move focus to the list of group threads"
-msgstr "Přemístit fokus na poslední zprávu v otevřené konverzaci"
+msgstr "Přemístit fokus do seznamu vláken skupiny"
 
 #: appModules/unigram.py:1472
 msgid "No list with threads was found"
-msgstr ""
+msgstr "Seznam vláken nenalezen"
 
 #: appModules/unigram.py:1495
-#, fuzzy
 msgid "Move focus to open profile"
-msgstr "Přemístit fokus do seznamu konverzací"
+msgstr "Přemístit fokus do otevřeného profilu"
 
 #: appModules/unigram.py:1503
 msgid "There is no open profile"
-msgstr ""
+msgstr "Žádný otevřený profil"
 
 #: appModules/unigram.py:1507
 msgid "Announce the name and status of an open chat"
@@ -343,11 +335,11 @@ msgstr "Oznámit název a stav otevřené konverzace"
 
 #: appModules/unigram.py:1514
 msgid "Chat activity tracking is enabled"
-msgstr ""
+msgstr "Sledování aktivity v konverzaci je zapnuto"
 
 #: appModules/unigram.py:1517
 msgid "Chat activity tracking is disabled"
-msgstr ""
+msgstr "Sledování aktivity v konverzaci je vypnuto"
 
 #: appModules/unigram.py:1539
 msgid "Move focus to 'unread messages' label"
@@ -414,16 +406,15 @@ msgid "Copy messages with formatting preserved"
 msgstr "Zkopírovat zprávy se zachováním formátování"
 
 #: appModules/unigram.py:1792
-msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "Stisknout tlačítko \"Více možností\" v otevřeném chatu, videohovoru nebo "
 "okně volání"
 
 #: appModules/unigram.py:1805
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
 msgstr ""
 "Přemístit fokus do editačního pole. Jestliže se fokus již v editačním poli "
 "nachází, po stisku této klávesové zkratky se vrátí na předchozí místo."
@@ -433,14 +424,12 @@ msgid "Message input field not found"
 msgstr "Vstupní pole zprávy nenalezeno"
 
 #: appModules/unigram.py:1830
-#, fuzzy
 msgid "Press \"Attach file\" button"
-msgstr "Stisknout tlačítko Zahájit videohovor"
+msgstr "Stisknout tlačítko \"Připojit soubor\""
 
 #: appModules/unigram.py:1842
-#, fuzzy
 msgid "Press \"New conversation\" button"
-msgstr "Stisknout tlačítko \"Povolit/Zakázat kameru\""
+msgstr "Stisknout tlačítko \"Nová konverzace\""
 
 #: appModules/unigram.py:1854
 msgid "Open navigation menu"
@@ -455,10 +444,11 @@ msgid "Open current chat profile"
 msgstr "Otevřít profil aktuální konverzace"
 
 #: appModules/unigram.py:1904
-#, fuzzy
 msgid ""
-"Recording a voice message will not be available until the edit field is empty"
-msgstr "Dokud nesmažete editační pole, nebude možné nahrát hlasovou zprávu"
+"Recording a voice message will not be available until the edit field is "
+"empty"
+msgstr ""
+"Dokud nebude editační pole prázdné, nebude možné nahrát hlasovou zprávu"
 
 #: appModules/unigram.py:1913
 msgid "Record sent"
@@ -481,14 +471,12 @@ msgid "Recording voice messages has standard behavior"
 msgstr "Nastaveno standardní chování nahrávání hlasových zpráv"
 
 #: appModules/unigram.py:1961
-#, fuzzy
 msgid "Reply canceled"
-msgstr "Nahrávání zrušeno"
+msgstr "Odpověď zrušena"
 
 #: appModules/unigram.py:1964
-#, fuzzy
 msgid "Edit canceled"
-msgstr "Nahrávání zrušeno"
+msgstr "Úprava zrušena"
 
 #: appModules/unigram.py:2008
 msgid "Answer options"
@@ -504,16 +492,16 @@ msgstr "Vybráno"
 
 #: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
 msgid "Premium account"
-msgstr ""
+msgstr "Prémiový účet"
 
 #: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
 msgid "Verified account"
-msgstr ""
+msgstr "Ověřený účet"
 
 #: appModules/unigram.py:2126 appModules/unigram.py:2135
 #: appModules/unigram.py:2137 appModules/unigram.py:2140
 msgid "Pinned"
-msgstr ""
+msgstr "Připnuto"
 
 #: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
@@ -529,7 +517,7 @@ msgstr "Neoznamovat žádné indikátory průběhu"
 
 #: appModules/unigram.py:2328
 msgid "Repeat"
-msgstr ""
+msgstr "Opakovat"
 
 #: appModules/unigram.py:2425
 msgid "Editing"
@@ -576,14 +564,12 @@ msgid "Mark a chat as read"
 msgstr "Označit konverzaci jako přečtenou"
 
 #: appModules/unigram.py:2727
-#, fuzzy
 msgid "Saves file"
-msgstr "Uložit soubor jako..."
+msgstr "Uloží soubor"
 
 #: appModules/unigram.py:2830
-#, fuzzy
 msgid "Pin a message or chat"
-msgstr "Odstranit zprávu nebo konverzaci"
+msgstr "Připnout zprávu nebo konverzaci"
 
 #: appModules/unigram.py:2947
 msgid "Message deleted on both sides"
@@ -639,90 +625,84 @@ msgid "Rewind voice message"
 msgstr "Převinout zpět hlasovou zprávu"
 
 #: appModules/unigram.py:3103
-#, fuzzy
 msgid "Rewinds voice message"
-msgstr "Převinout zpět hlasovou zprávu"
+msgstr "Převine hlasovou zprávu zpět"
 
 #: appModules/unigram.py:3111
-#, fuzzy
 msgid "Fast forwards voice message"
-msgstr "Převinout vpřed hlasovou zprávu"
+msgstr "Převine hlasovou zprávu vpřed"
 
 #: appModules/unigram.py:3124
 msgid "Right answer"
 msgstr "Správná odpověď"
 
 #: appModules/unigram.py:3160
-#, fuzzy
 msgid "Convert voice message to text"
-msgstr "Zkopírovat zprávu, obsahuje-li text"
+msgstr "Převést hlasovou zprávu na text"
 
 #: appModules/unigram.py:3170
-#, fuzzy
 msgid "This voice message is already converted to text"
-msgstr "Tato zpráva neobsahuje text"
+msgstr "Tato hlasová zpráva již byla převedena na text"
 
 #: appModules/unigram.py:3173
 msgid "Converting this voice message is already in process"
-msgstr ""
+msgstr "Převod této hlasové zprávy již probíhá"
 
 #: appModules/unigram.py:3187
 msgid "Enable automatic reading of new messages in the current chat"
-msgstr ""
+msgstr "Zapnout automatické čtení nových zpráv v aktuální konverzaci"
 
 #: appModules/unigram.py:3193
 msgid "Automatic reading of messages is enabled"
-msgstr ""
+msgstr "Automatické čtení zpráv je zapnuto"
 
 #: appModules/unigram.py:3196
 msgid "Automatic reading of new messages is disabled"
-msgstr ""
+msgstr "Automatické čtení nových zpráv je vypnuto"
 
 #: appModules/unigram.py:3200
 msgid "Show a list of all UnigramPlus shortcuts"
-msgstr ""
+msgstr "Zobrazit seznam všech klávesových zkratek UnigramPlus"
 
 #: appModules/unigram.py:3217
 msgid "List of shortcuts"
-msgstr ""
+msgstr "Seznam klávesových zkratek"
 
 #: appModules/unigram.py:3222
 msgid "Go to the end"
-msgstr ""
+msgstr "Přejít na konec"
 
 #: appModules/unigram.py:3234
 msgid "Go to the list with search results"
-msgstr ""
+msgstr "Přejít na seznam výsledků hledání"
 
 #: appModules/unigram.py:3282 appModules/unigram.py:3295
 msgid "No search results"
-msgstr ""
+msgstr "Žádné výsledky hledání"
 
 #: appModules/unigram.py:3303
 msgid "Go to the next search result"
-msgstr ""
+msgstr "Přejít na další výsledek hledání"
 
 #: appModules/unigram.py:3312
 msgid "No next search result"
-msgstr ""
+msgstr "Žádný další výsledek hledání"
 
 #: appModules/unigram.py:3319
 msgid "Go to the previous search result"
-msgstr ""
+msgstr "Přejít na předchozí výsledek hledání"
 
 #: appModules/unigram.py:3328
 msgid "No previous search result"
-msgstr ""
+msgstr "Žádný předchozí výsledek hledání"
 
 #: appModules/unigram.py:3335
-#, fuzzy
 msgid "Navigate to next chat in the list"
-msgstr "Vyslovovat typ konverzace v seznamu konverzací"
+msgstr "Přejít na další konverzaci v seznamu"
 
 #: appModules/unigram.py:3374
-#, fuzzy
 msgid "Navigate to previous chat in the list"
-msgstr "Vyslovovat typ konverzace v seznamu konverzací"
+msgstr "Přejít na předchozí konverzaci v seznamu"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:50
 msgid "No updates available"
@@ -767,6 +747,8 @@ msgid ""
 "The new version of UnigramPlus is not compatible with this version of NVDA. "
 "Please update NVDA first."
 msgstr ""
+"Nová verze doplňku UnigramPlus není kompatibilní s touto verzí NVDA. Nejprve"
+" prosím aktualizujte NVDA."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:223
 msgid "Open UnigramPlus settings window"
@@ -777,14 +759,13 @@ msgid "Accept call"
 msgstr "Přijmout hovor"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:247
-#, fuzzy
 msgid ""
 "Press \"Decline call\" button if there is an incoming call, \"End call\" "
 "button if a call is in progress or leave voice chat if it is active."
 msgstr ""
 "Stisknout tlačítko \"Odmítnout hovor\" při příchozím hovoru, tlačítko "
-"\"Ukončit hovor\" při probíhajícím hlasovém hovoru nebo pro opuštění "
-"aktivního videohovoru."
+"\"Ukončit hovor\" při probíhajícím hovoru, nebo opustit hlasový chat, je-li "
+"aktivní."
 
 #: GlobalPlugins/UnigramPlus/__init__.py:269
 msgid "Before chat name"
@@ -828,16 +809,15 @@ msgstr "Ve všech zprávách"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:289
 msgid "Do nothing"
-msgstr ""
+msgstr "Nedělat nic"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:290
 msgid "Activate editing of last sent message"
-msgstr ""
+msgstr "Upravit poslední odeslanou zprávu"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:291
-#, fuzzy
 msgid "Move focus to the last message in a chat"
-msgstr "Přemístit fokus na poslední zprávu v otevřené konverzaci"
+msgstr "Přemístit fokus na poslední zprávu v konverzaci"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:307
 msgid "Interface language in Unigram:"
@@ -848,21 +828,20 @@ msgid "Speak the type of chat in the chat list:"
 msgstr "Vyslovovat typ konverzace v seznamu konverzací"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:314
-#, fuzzy
 msgid "Announce on chat list:"
-msgstr "Přemístit fokus do seznamu konverzací"
+msgstr "Oznamovat v seznamu konverzací:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:322
 msgid "Muted chat"
-msgstr ""
+msgstr "Ztlumená konverzace"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:323
 msgid "Pinned chat"
-msgstr ""
+msgstr "Připnutá konverzace"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:326
 msgid "Online status"
-msgstr ""
+msgstr "Stav online"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:339
 msgid "Say the sender's name in:"
@@ -870,7 +849,7 @@ msgstr "Vyslovovat jméno odesílatele:"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:343
 msgid "Action when pressing the up arrow in the message edit field"
-msgstr ""
+msgstr "Akce při stisku šipky nahoru v editačním poli zprávy"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:346
 msgid "Speak \"Not Seen\" before reading contents of a message"
@@ -880,7 +859,7 @@ msgstr "Vyslovovat \"Neviděno\" před přečtením obsahu zprávy"
 msgid ""
 "Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
 "communities"
-msgstr ""
+msgstr "Oznamovat role jako \"Správce\" a \"Vlastník\" u zpráv v komunitách"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:354
 msgid "Speak folder names when switching between them"
@@ -924,7 +903,7 @@ msgstr ""
 
 #: GlobalPlugins/UnigramPlus/__init__.py:382
 msgid "Play a sound while the other side is typing in the open chat"
-msgstr ""
+msgstr "Přehrávat zvuk, když druhá strana píše v otevřené konverzaci"
 
 #: GlobalPlugins/UnigramPlus/__init__.py:385
 msgid "Check for UnigramPlus updates on NVDA startup"
@@ -955,8 +934,7 @@ msgstr "Zkontrolovat &aktualizace"
 #~ msgid "Inline results not detected"
 #~ msgstr "Vložené výsledky nerozpoznány"
 
-#~ msgid ""
-#~ "Announce all progress bars except voice message playback progress bar"
+#~ msgid "Announce all progress bars except voice message playback progress bar"
 #~ msgstr ""
 #~ "Oznamovat všechny indikátory průběhu kromě indikátoru průběhu přehrávané "
 #~ "hlasové zprávy"
