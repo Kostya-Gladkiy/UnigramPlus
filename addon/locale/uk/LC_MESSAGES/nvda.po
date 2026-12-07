@@ -19,15 +19,15 @@ msgstr ""
 "X-Poedit-SourceCharset: UTF-8\n"
 
 #: appModules/telegramDesctop.py:29
-msgid "Перейти до чатів"
+msgid "Go to chats"
 msgstr "Перейти до чатів"
 
 #: appModules/telegramDesctop.py:43
-msgid "Перейти до повідомлень"
+msgid "Go to messages"
 msgstr "Перейти до повідомлень"
 
 #: appModules/telegramDesctop.py:58
-msgid "Перейти до поля вводу повідомлень"
+msgid "Go to message input field"
 msgstr "Перейти до поля введення повідомлень"
 
 #: appModules/cnf.py:12

@@ -26,7 +26,7 @@ class AppModule(appModuleHandler.AppModule):
 		self.message_input = None
 		print("Initializing Telegram Desktop AppModule")
 		
-	@script(description=_("Перейти до чатів"), gesture="kb:ALT+1")
+	@script(description=_("Go to chats"), gesture="kb:ALT+1")
 	def script_go_to_list_chats(self, gesture):
 		if self.chat_list and self.chat_list.location:
 			self.chat_list.setFocus()
@@ -40,7 +40,7 @@ class AppModule(appModuleHandler.AppModule):
 				return
 			el = el.simpleNext
 	
-	@script(description=_("Перейти до повідомлень"), gesture="kb:ALT+2")
+	@script(description=_("Go to messages"), gesture="kb:ALT+2")
 	def script_go_to_list_messages(self, gesture):
 		if self.list_messages and self.list_messages.location:
 			self.list_messages.setFocus()
@@ -55,7 +55,7 @@ class AppModule(appModuleHandler.AppModule):
 				return
 			el = el.simpleNext
 	
-	@script(description=_("Перейти до поля вводу повідомлень"), gesture="kb:ALT+d")
+	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
 		if self.message_input and self.message_input.location:
 			self.message_input.setFocus()
