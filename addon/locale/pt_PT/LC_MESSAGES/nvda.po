@@ -1,11 +1,12 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: UnigramPlus1.9\n"
-"POT-Creation-Date: 2022-06-19 18:49+0300\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-07 14:37+0000\n"
 "PO-Revision-Date: 2022-06-19 18:49+0300\n"
 "Last-Translator: Ângelo Abrantes <ampa4374@gmail.com>\n"
-"Language-Team: Equipa Portuguesa do NVDA: Ângelo Abrantes <ampa4374@gmail."
-"com> e Rui Fontes <Rui Fontes <rui.fontes@tiflotecnia.com> (14-08-2021)\n"
+"Language-Team: Equipa Portuguesa do NVDA: Ângelo Abrantes <ampa4374@gmail.com> e Rui Fontes <Rui Fontes <rui.fontes@tiflotecnia.com> (14-08-2021)\n"
 "Language: pt_PT\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -13,689 +14,932 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: Poedit 3.1\n"
 "X-Poedit-Basepath: ../../..\n"
-"X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-SearchPath-0: appModules\n"
 "X-Poedit-SearchPath-1: GlobalPlugins/UnigramPlus\n"
+"X-Poedit-SourceCharset: UTF-8\n"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:18
+#: appModules/telegramDesctop.py:29
+msgid "Go to chats"
+msgstr "Ir para as conversas"
+
+#: appModules/telegramDesctop.py:43
+msgid "Go to messages"
+msgstr "Ir para as mensagens"
+
+#: appModules/telegramDesctop.py:58
+msgid "Go to message input field"
+msgstr "Ir para o campo de introdução de mensagem"
+
+#: appModules/cnf.py:12
 msgid "Arabic"
-msgstr ""
+msgstr "Árabe"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:19
+#: appModules/cnf.py:13
+msgid "Belarus"
+msgstr "Bielorrusso"
+
+#: appModules/cnf.py:14
 msgid "Czech"
-msgstr ""
+msgstr "Checo"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:20
+#: appModules/cnf.py:15
 msgid "English"
-msgstr ""
+msgstr "Inglês"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:21
+#: appModules/cnf.py:16
 msgid "French"
-msgstr ""
+msgstr "Francês"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:22
+#: appModules/cnf.py:17
+msgid "Finnish"
+msgstr "Finlandês"
+
+#: appModules/cnf.py:18
+msgid "Slovak"
+msgstr "Eslovaco"
+
+#: appModules/cnf.py:19
+msgid "Norwegian"
+msgstr "Norueguês"
+
+#: appModules/cnf.py:20
 msgid "German"
-msgstr ""
+msgstr "Alemão"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:23
+#: appModules/cnf.py:21
 msgid "Italian"
-msgstr ""
+msgstr "Italiano"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:24
+#: appModules/cnf.py:22
 msgid "Persian"
-msgstr ""
+msgstr "Persa"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:25
+#: appModules/cnf.py:23
 msgid "Polish"
-msgstr ""
+msgstr "Polaco"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:26
+#: appModules/cnf.py:24
 msgid "Portuguese"
-msgstr ""
+msgstr "Português"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:27
+#: appModules/cnf.py:25
 msgid "Russian"
-msgstr ""
+msgstr "Russo"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:28
+#: appModules/cnf.py:26
 msgid "Spanish"
-msgstr ""
+msgstr "Espanhol"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:29
+#: appModules/cnf.py:27
 msgid "Turkish"
-msgstr ""
+msgstr "Turco"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:30
+#: appModules/cnf.py:28
 msgid "Ukrainian"
-msgstr ""
+msgstr "Ucraniano"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:31
+#: appModules/cnf.py:29
 msgid "Croatian"
-msgstr ""
+msgstr "Croata"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:32
+#: appModules/cnf.py:30
 msgid "Serbian"
-msgstr ""
+msgstr "Sérvio"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:74
-#, fuzzy
-#| msgid "Video call unavailable"
-msgid "No updates available"
-msgstr "Videochamada indisponível"
+#: appModules/cnf.py:31
+msgid "Chinese (Traditional)"
+msgstr "Chinês (Tradicional)"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:75
-#: GlobalPlugins/UnigramPlus/__init__.py:86
-#: GlobalPlugins/UnigramPlus/__init__.py:94
-msgid "UnigramPlus update"
-msgstr ""
+#: appModules/cnf.py:32
+msgid "Romanian"
+msgstr "Romeno"
 
-#: GlobalPlugins/UnigramPlus/__init__.py:85
-msgid ""
-"A new version of the add-on is available. Do you want to update UnigramPlus "
-"to version %version?"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:144
-msgid "Before chat name"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:145
-msgid "After chat name"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:146
-msgid "Do not speak chat type"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:149
-#, fuzzy
-#| msgid "Voice message recording has standard behavior"
-msgid "Revert to standard voice message recording behavior"
-msgstr "A gravação de mensagens de voz tem um comportamento padrão"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:150
-msgid "Text notification"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:151
-msgid "sound notification"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:154 appModules/unigram.py:629
-msgid "Announce all progress bars"
-msgstr "Anunciar todas as barras de progresso"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:155 appModules/unigram.py:635
-msgid "Do not announce any progress bars"
-msgstr "Não anunciar nenhuma barra de progresso"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:156
-#, fuzzy
-#| msgid "Announce all progress bars"
-msgid "Announce some progress bars"
-msgstr "Anunciar todas as barras de progresso"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:159
-msgid "Do not say at all"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:160
-msgid "Only in sent messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:161
-msgid "Only in received messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:162
-msgid "In all messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:167
-msgid "Interface language in Unigram:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:170
-msgid "Speak the type of chat in the chat list:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:173
-msgid "Say the sender's name in:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:176
-msgid "Speak \"Not Seen\" before reading contents of a message"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:180
-msgid "Speak folder names when switching between them"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:184
-msgid "Notify about deleting a message and chat with a sound"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:188
-msgid "Display confirmation dialog when deleting messages and chats"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:192
-#, fuzzy
-#| msgid "Voice message recording notifications are set to sounds"
-msgid "Set voice message recording notification method as:"
-msgstr ""
-"As notificações de gravação de mensagens de voz estão definidas para sons"
-
-#: GlobalPlugins/UnigramPlus/__init__.py:195
-msgid "Select the progress bar notification level:"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:198
-msgid "Read description of URLs attached to messages"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:202
-msgid "Read full video description in YouTube URLs"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:206
-msgid "Announce if there is a reply in the group"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:210
-msgid "Announce if the message contains a reaction"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:214
-msgid ""
-"Check this box if the voice message recording function or the voice message "
-"playback speed change function does not work properly"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:218
-msgid "Check for UnigramPlus updates on NVDA startup"
-msgstr ""
-
-#: GlobalPlugins/UnigramPlus/__init__.py:223
-msgid "Check for &updates"
-msgstr ""
-
-#: appModules/data.py:31
+#: appModules/data.py:51
 msgid "Back"
-msgstr ""
+msgstr "Voltar"
 
-#: appModules/data.py:32
+#: appModules/data.py:52
 msgid "Menu"
-msgstr ""
+msgstr "Menu"
 
-#: appModules/data.py:33
+#: appModules/data.py:53
 msgid "Attach"
-msgstr ""
+msgstr "Anexar"
 
-#: appModules/data.py:34
+#: appModules/data.py:54
 msgid "Edit"
-msgstr ""
+msgstr "Editar"
 
-#: appModules/data.py:35
+#: appModules/data.py:55 appModules/unigram.py:534 appModules/unigram.py:547
 msgid "Photo"
-msgstr ""
+msgstr "Fotografia"
 
-#: appModules/data.py:36 appModules/unigram.py:731
+#: appModules/data.py:56 appModules/unigram.py:2415
 msgid "Image"
-msgstr ""
+msgstr "Imagem"
 
-#: appModules/data.py:37
+#: appModules/data.py:57
 msgid "Invite link"
-msgstr ""
+msgstr "Ligação de convite"
 
-#: appModules/data.py:38
+#: appModules/data.py:58
 msgid "Choose time"
-msgstr ""
+msgstr "Escolher hora"
 
-#: appModules/data.py:39
+#: appModules/data.py:59
 msgid "Title field"
-msgstr ""
+msgstr "Campo de título"
 
-#: appModules/data.py:43
+#: appModules/data.py:63
+msgid "Go to next reaction"
+msgstr "Ir para a reação seguinte"
+
+#: appModules/data.py:64
 msgid "Insert emojis"
-msgstr ""
+msgstr "Inserir emojis"
 
-#: appModules/data.py:44
+#: appModules/data.py:65
 msgid "Done"
-msgstr ""
+msgstr "Concluído"
 
-#: appModules/data.py:45
+#: appModules/data.py:66
 msgid "Next"
-msgstr ""
+msgstr "Seguinte"
 
-#: appModules/data.py:46
+#: appModules/data.py:67
 msgid "Merge files"
-msgstr ""
+msgstr "Juntar ficheiros"
 
-#: appModules/data.py:47
+#: appModules/data.py:68
 msgid "Search"
-msgstr ""
+msgstr "Pesquisar"
 
-#: appModules/data.py:48
+#: appModules/data.py:69
 msgid "Delete"
-msgstr ""
+msgstr "Eliminar"
 
-#: appModules/data.py:49
+#: appModules/data.py:70
 msgid "Close"
-msgstr ""
+msgstr "Fechar"
 
-#: appModules/unigram.py:40 appModules/unigram.py:368
+#: appModules/data.py:71 appModules/unigram.py:2115
+msgid "Muted"
+msgstr "Silenciado"
+
+#: appModules/data.py:144
+msgid "online"
+msgstr "online"
+
+#: appModules/unigram.py:425 appModules/unigram.py:1737
 msgid "Camera on"
 msgstr "Câmera ligada"
 
-#: appModules/unigram.py:40 appModules/unigram.py:370
+#: appModules/unigram.py:425 appModules/unigram.py:1740
 msgid "Camera off"
 msgstr "Câmera desligada"
 
-#: appModules/unigram.py:51
-msgid "Edit message"
-msgstr ""
+#: appModules/unigram.py:444
+msgid "Announce the original message, the message that was replied to"
+msgstr "Anunciar a mensagem original, a mensagem à qual se respondeu"
 
-#: appModules/unigram.py:56
-msgid "Reply to message"
-msgstr ""
+#: appModules/unigram.py:459
+msgid "Show message text in popup window"
+msgstr "Mostrar o texto da mensagem numa janela pop-up"
 
-#: appModules/unigram.py:127
-msgid "Chat list not found"
-msgstr "Lista de conversação não encontrada"
-
-#: appModules/unigram.py:141
-#, fuzzy
-#| msgid "Increase/decrease voice message playback speed"
-msgid "Increase/decrease the playback speed of voice messages"
-msgstr "Aumentar/diminuir a velocidade de reprodução de mensagens de voz"
-
-#: appModules/unigram.py:149 appModules/unigram.py:161
-#: appModules/unigram.py:171
-msgid "Nothing is playing right now"
-msgstr "Nada está a tocar neste momento"
-
-#: appModules/unigram.py:152
-msgid "Close audio player"
-msgstr "Fechar o leitor de áudio"
-
-#: appModules/unigram.py:160
-#, fuzzy
-#| msgid "Audio player has been closed"
-msgid "The audio player has been closed"
-msgstr "O leitor de áudio foi encerrado"
-
-#: appModules/unigram.py:164
-#, fuzzy
-#| msgid "Play/pause the voice message that is currently playing"
-msgid "Play/pause the voice message currently playing"
-msgstr "Reproduzir/pausar a mensagem de voz que está actualmente a tocar"
-
-#: appModules/unigram.py:195
-msgid "Move focus to chat list"
-msgstr "Mover o foco para a lista de conversação"
-
-#: appModules/unigram.py:206
-msgid "Chat list is empty"
-msgstr "A lista de conversação está vazia"
-
-#: appModules/unigram.py:209
-msgid "Move focus to the last message in the chat"
-msgstr "Mover o foco para a última mensagem na conversação."
-
-#: appModules/unigram.py:221 appModules/unigram.py:250
-#: appModules/unigram.py:647 appModules/unigram.py:660
-msgid "This chat is empty"
-msgstr "Esta conversa está vazia"
-
-#: appModules/unigram.py:222 appModules/unigram.py:241
-#: appModules/unigram.py:249 appModules/unigram.py:456
-#: appModules/unigram.py:643
-msgid "No open chat"
-msgstr "Sem conversa aberta"
-
-#: appModules/unigram.py:226
-msgid "Announce the name and status of an open chat"
-msgstr ""
-
-#: appModules/unigram.py:244
-msgid "Move focus to 'unread messages' label"
-msgstr "Mover o foco para o rótulo de 'mensagens não lidas"
-
-#: appModules/unigram.py:259
-msgid "There are no unread messages in this chat"
-msgstr "Não há mensagens não lidas nesta conversação"
-
-#: appModules/unigram.py:262
-#, fuzzy
-#| msgid "Call  if it is a contact or enter voice chat if it is a group"
-msgid "Call if it's a contact, or enter a voice chat if it's a group"
-msgstr ""
-"Telefonar se for um contacto ou entrar na conversação de voz se for um grupo"
-
-#: appModules/unigram.py:267
-msgid "Call unavailable"
-msgstr "Chamada indisponível"
-
-#: appModules/unigram.py:270
-#, fuzzy
-#| msgid "Press video call button"
-msgid "Press the video call button"
-msgstr "Pressionar o botão de videochamada"
-
-#: appModules/unigram.py:274
-#, fuzzy
-#| msgid "Video call unavailable"
-msgid "Video call not available"
-msgstr "Videochamada indisponível"
-
-#: appModules/unigram.py:277
-#, fuzzy
-#| msgid ""
-#| "Press \"Instant view\" button, if it is contained in the current message"
-msgid "Press \"Instant view\" button, if it is included in the current message"
-msgstr ""
-"Pressione o botão \"Visão instantânea\", se estiver contido na mensagem "
-"actual"
-
-#: appModules/unigram.py:294
-msgid "Accept call"
-msgstr "Aceitar chamada"
-
-#: appModules/unigram.py:303
-msgid ""
-"Press \"Decline call\" button  if there is an incoming call, \"End call\" "
-"button if a call is in progress or leave voice chat if it is active."
-msgstr ""
-"Premir botão \"Declinar chamada\" se houver uma chamada recebida, botão "
-"\"Terminar chamada\" se uma chamada estiver em curso ou deixar conversa por "
-"voz se estiver activa."
-
-#: appModules/unigram.py:322
-#, fuzzy
-#| msgid "Press \"Enable/disable microphone\" button"
-msgid "Press \"Mute/unmute microphone\" button"
-msgstr "Pressionar o botão \"Activar/desactivar microfone\""
-
-#: appModules/unigram.py:349
-msgid "Press \"Enable/disable camera\" button"
-msgstr "Pressionar o botão \"Activar/desactivar câmera"
-
-#: appModules/unigram.py:380
-#, fuzzy
-#| msgid "Copy message if it contains text"
-msgid "Copy the message if it contains text"
-msgstr "Copiar mensagem se contiver texto"
-
-#: appModules/unigram.py:386
-msgid "Message copied"
-msgstr "Mensagem copiada"
-
-#: appModules/unigram.py:389
-msgid "Link copied"
-msgstr ""
-
-#: appModules/unigram.py:394
+#: appModules/unigram.py:466 appModules/unigram.py:1768
 msgid "This message does not contain text"
 msgstr "Esta mensagem não contém texto"
 
-#: appModules/unigram.py:396
-#, fuzzy
-#| msgid "Copy message if it contains text"
-msgid "Copy messages with formatting preserved"
-msgstr "Copiar mensagem se contiver texto"
+#: appModules/unigram.py:469
+msgid "message text"
+msgstr "texto da mensagem"
 
-#: appModules/unigram.py:401
-#, fuzzy
-#| msgid ""
-#| "Move focus to the edit field. If focus is already in the edit field, "
-#| "after pressing the hotkeys it will move to where it was previously"
+#: appModules/unigram.py:473
+msgid "Open comments"
+msgstr "Abrir comentários"
+
+#: appModules/unigram.py:487
+msgid "Button to open comments not found"
+msgstr "Botão para abrir comentários não encontrado"
+
+#: appModules/unigram.py:491
+msgid "Edit message"
+msgstr "Editar mensagem"
+
+#: appModules/unigram.py:503
+msgid "Reply to message"
+msgstr "Responder à mensagem"
+
+#: appModules/unigram.py:536 appModules/unigram.py:547
+#: appModules/unigram.py:1922
+msgid "Video"
+msgstr "Vídeo"
+
+#: appModules/unigram.py:549
+msgid "Media"
+msgstr "Multimédia"
+
+#: appModules/unigram.py:569
 msgid ""
-"Move the focus to the edit field. If the focus is already in the edit field, "
-"then after pressing the hotkey, it will move to where it was before"
+"Announces the time a message was sent or received, as well as a list of "
+"reactions. Double-clicking toggles the announcement mode for this "
+"information."
 msgstr ""
-"Mover o foco para o campo de edição. Se o foco já estiver no campo de "
-"edição, depois de premir as teclas de atalho, irá deslocar-se para onde "
-"estava anteriormente"
+"Anuncia a hora a que uma mensagem foi enviada ou recebida, bem como a lista "
+"de reações. Premir duas vezes alterna o modo de anúncio desta informação."
 
-#: appModules/unigram.py:417
-msgid "Message input field not found"
-msgstr "Campo de entrada de mensagens não encontrado"
+#: appModules/unigram.py:579
+msgid "Announcement of message time and reactions is enabled."
+msgstr "Anúncio da hora e das reações das mensagens ativado."
 
-#: appModules/unigram.py:420
+#: appModules/unigram.py:582
+msgid "Announcement of message time and reactions is disabled."
+msgstr "Anúncio da hora e das reações das mensagens desativado."
+
+#: appModules/unigram.py:1100
+msgid "Increase/decrease the playback speed of voice messages"
+msgstr "Aumentar/diminuir a velocidade de reprodução das mensagens de voz"
+
+#: appModules/unigram.py:1112 appModules/unigram.py:1149
+#: appModules/unigram.py:1164 appModules/unigram.py:3078
+msgid "Nothing is playing right now"
+msgstr "Nada está a tocar neste momento"
+
+#: appModules/unigram.py:1136
+msgid "Close audio player"
+msgstr "Fechar o leitor de áudio"
+
+#: appModules/unigram.py:1146
+msgid "The audio player has been closed"
+msgstr "O leitor de áudio foi fechado"
+
+#: appModules/unigram.py:1153
+msgid "Play/pause the voice message currently playing"
+msgstr "Reproduzir/pausar a mensagem de voz que está a ser reproduzida"
+
+#: appModules/unigram.py:1333
+msgid "Move focus to chat list"
+msgstr "Mover o foco para a lista de conversação"
+
+#: appModules/unigram.py:1352
+msgid "Chat list not found"
+msgstr "Lista de conversação não encontrada"
+
+#: appModules/unigram.py:1362
+msgid "Chat list is empty"
+msgstr "A lista de conversação está vazia"
+
+#: appModules/unigram.py:1366
+msgid "Move focus to the last message in an open chat"
+msgstr "Mover o foco para a última mensagem da conversa aberta"
+
+#: appModules/unigram.py:1382 appModules/unigram.py:1551
+#: appModules/unigram.py:2187 appModules/unigram.py:2201
+msgid "This chat is empty"
+msgstr "Esta conversa está vazia"
+
+#: appModules/unigram.py:1397 appModules/unigram.py:1535
+#: appModules/unigram.py:1548 appModules/unigram.py:1885
+#: appModules/unigram.py:2182
+msgid "No open chat"
+msgstr "Sem conversa aberta"
+
+#: appModules/unigram.py:1401
+msgid "Move focus to list of chat folders"
+msgstr "Mover o foco para a lista de pastas de conversas"
+
+#: appModules/unigram.py:1413 appModules/unigram.py:1423
+#: appModules/unigram.py:1426
+msgid "Chat folder list not found"
+msgstr "Lista de pastas de conversas não encontrada"
+
+#: appModules/unigram.py:1464
+msgid "Move focus to the list of group threads"
+msgstr "Mover o foco para a lista de tópicos do grupo"
+
+#: appModules/unigram.py:1472
+msgid "No list with threads was found"
+msgstr "Não foi encontrada nenhuma lista de tópicos"
+
+#: appModules/unigram.py:1495
+msgid "Move focus to open profile"
+msgstr "Mover o foco para o perfil aberto"
+
+#: appModules/unigram.py:1503
+msgid "There is no open profile"
+msgstr "Não há nenhum perfil aberto"
+
+#: appModules/unigram.py:1507
+msgid "Announce the name and status of an open chat"
+msgstr "Anunciar o nome e o estado da conversa aberta"
+
+#: appModules/unigram.py:1514
+msgid "Chat activity tracking is enabled"
+msgstr "Acompanhamento da atividade da conversa ativado"
+
+#: appModules/unigram.py:1517
+msgid "Chat activity tracking is disabled"
+msgstr "Acompanhamento da atividade da conversa desativado"
+
+#: appModules/unigram.py:1539
+msgid "Move focus to 'unread messages' label"
+msgstr "Mover o foco para o rótulo de 'mensagens não lidas"
+
+#: appModules/unigram.py:1563
+msgid "There are no unread messages in this chat"
+msgstr "Não há mensagens não lidas nesta conversação"
+
+#: appModules/unigram.py:1567
+msgid "Call if it's a contact, or enter a voice chat if it's a group"
+msgstr ""
+"Telefonar se for um contacto ou entrar na conversa de voz se for um grupo"
+
+#: appModules/unigram.py:1576
+msgid "Call unavailable"
+msgstr "Chamada indisponível"
+
+#: appModules/unigram.py:1580
+msgid "Press the video call button"
+msgstr "Premir o botão de videochamada"
+
+#: appModules/unigram.py:1588
+msgid "Video call not available"
+msgstr "Videochamada indisponível"
+
+#: appModules/unigram.py:1592
+msgid "Press \"Instant view\" button, if it is included in the current message"
+msgstr ""
+"Premir o botão \"Vista instantânea\", se estiver presente na mensagem atual"
+
+#: appModules/unigram.py:1607 appModules/unigram.py:1710
+#: appModules/unigram.py:1744 appModules/unigram.py:1801
+#: appModules/unigram.py:1838 appModules/unigram.py:1850
+#: appModules/unigram.py:3182 appModules/unigram.py:3298
+#: appModules/unigram.py:3315 appModules/unigram.py:3331
+msgid "Button not found"
+msgstr "Botão não encontrado"
+
+#: appModules/unigram.py:1685
+msgid "Press \"Mute/unmute microphone\" button"
+msgstr "Premir o botão \"Ativar/desativar microfone\""
+
+#: appModules/unigram.py:1714
+msgid "Press \"Enable/disable camera\" button"
+msgstr "Pressionar o botão \"Activar/desactivar câmera"
+
+#: appModules/unigram.py:1749
 msgid ""
-"Press \"More Options\" button in an open chat, voice chat, or call window"
+"Copy the message if it contains text. If the focus is on a link, the link "
+"will be copied"
+msgstr ""
+"Copiar a mensagem, se contiver texto. Se o foco estiver numa ligação, a "
+"ligação será copiada"
+
+#: appModules/unigram.py:1760
+msgid "Link copied"
+msgstr "Ligação copiada"
+
+#: appModules/unigram.py:1774
+msgid "Message copied"
+msgstr "Mensagem copiada"
+
+#: appModules/unigram.py:1783
+msgid "Copy messages with formatting preserved"
+msgstr "Copiar mensagens mantendo a formatação"
+
+#: appModules/unigram.py:1792
+msgid "Press \"More Options\" button in an open chat, voice chat, or call window"
 msgstr ""
 "Prima o botão \"Mais Opções\" numa conversação aberta, conversa por voz, ou "
 "janela de chamada"
 
-#: appModules/unigram.py:428
-msgid "Button not found"
-msgstr "Botão não encontrado"
+#: appModules/unigram.py:1805
+msgid ""
+"Move the focus to the edit field. If the focus is already in the edit field,"
+" then after pressing the hotkey, it will move to where it was before"
+msgstr ""
+"Mover o foco para o campo de edição. Se o foco já estiver no campo de "
+"edição, ao premir o atalho, regressará para onde estava anteriormente"
 
-#: appModules/unigram.py:431
+#: appModules/unigram.py:1826
+msgid "Message input field not found"
+msgstr "Campo de entrada de mensagens não encontrado"
+
+#: appModules/unigram.py:1830
+msgid "Press \"Attach file\" button"
+msgstr "Premir o botão \"Anexar ficheiro\""
+
+#: appModules/unigram.py:1842
+msgid "Press \"New conversation\" button"
+msgstr "Premir o botão \"Nova conversa\""
+
+#: appModules/unigram.py:1854
 msgid "Open navigation menu"
 msgstr "Abrir menu de navegação"
 
-#: appModules/unigram.py:437
-#, fuzzy
-#| msgid "Navigation menu unavailable"
+#: appModules/unigram.py:1865
 msgid "Navigation menu not available"
 msgstr "Menu de navegação indisponível"
 
-#: appModules/unigram.py:440
-msgid "Open comments"
-msgstr ""
-
-#: appModules/unigram.py:447
-#, fuzzy
-#| msgid "Button not found"
-msgid "Button to open comments not found"
-msgstr "Botão não encontrado"
-
-#: appModules/unigram.py:450
+#: appModules/unigram.py:1869
 msgid "Open current chat profile"
-msgstr ""
+msgstr "Abrir o perfil da conversa atual"
 
-#: appModules/unigram.py:472
-#, fuzzy
-#| msgid ""
-#| "Recording a voice message will not be possible until the edit field "
-#| "becomes empty"
+#: appModules/unigram.py:1904
 msgid ""
-"It will not be possible to record a voice message until the edit field is "
+"Recording a voice message will not be available until the edit field is "
 "empty"
 msgstr ""
-"A gravação de uma mensagem de voz não será possível até que o campo de "
-"edição fique vazio"
+"A gravação de mensagens de voz só estará disponível quando o campo de edição"
+" estiver vazio"
 
-#: appModules/unigram.py:479
+#: appModules/unigram.py:1913
 msgid "Record sent"
 msgstr "Gravação enviada"
 
-#: appModules/unigram.py:484
-msgid "Video"
-msgstr ""
-
-#: appModules/unigram.py:485
+#: appModules/unigram.py:1925
 msgid "Audio"
-msgstr ""
+msgstr "Áudio"
 
-#: appModules/unigram.py:502
-#, fuzzy
-#| msgid "Voice message recording notifications are set to text"
+#: appModules/unigram.py:1941
 msgid "Voice recording notifications set to text"
-msgstr ""
-"As notificações de gravação de mensagens de voz estão definidas para texto"
+msgstr "Notificações de gravação de voz definidas para texto"
 
-#: appModules/unigram.py:505
-#, fuzzy
-#| msgid "Voice message recording notifications are set to sounds"
+#: appModules/unigram.py:1945
 msgid "Voice recording notifications set to sounds"
-msgstr ""
-"As notificações de gravação de mensagens de voz estão definidas para sons"
+msgstr "Notificações de gravação de voz definidas para sons"
 
-#: appModules/unigram.py:508
-#, fuzzy
-#| msgid "Voice message recording has standard behavior"
+#: appModules/unigram.py:1949
 msgid "Recording voice messages has standard behavior"
-msgstr "A gravação de mensagens de voz tem um comportamento padrão"
+msgstr "A gravação de mensagens de voz tem o comportamento predefinido"
 
-#: appModules/unigram.py:516
-#, fuzzy
-#| msgid "Record canceled"
-msgid "Recording canceled"
-msgstr "Gravação cancelada"
+#: appModules/unigram.py:1961
+msgid "Reply canceled"
+msgstr "Resposta cancelada"
 
-#: appModules/unigram.py:544
-msgid "Right answer"
-msgstr ""
+#: appModules/unigram.py:1964
+msgid "Edit canceled"
+msgstr "Edição cancelada"
 
-#: appModules/unigram.py:547
+#: appModules/unigram.py:2008
 msgid "Answer options"
-msgstr ""
+msgstr "Opções de resposta"
 
-#: appModules/unigram.py:564
+#: appModules/unigram.py:2031
 msgid "You"
-msgstr ""
+msgstr "Você"
 
-#: appModules/unigram.py:577
-msgid "Not sent"
-msgstr "Não enviado"
-
-#: appModules/unigram.py:593
-msgid "Contains reaction"
-msgstr ""
-
-#: appModules/unigram.py:595
+#: appModules/unigram.py:2070
 msgid "Selected"
 msgstr "Seleccionado"
 
-#: appModules/unigram.py:620
-msgid "there are replies for you"
-msgstr ""
+#: appModules/unigram.py:2099 GlobalPlugins/UnigramPlus/__init__.py:324
+msgid "Premium account"
+msgstr "Conta Premium"
 
-#: appModules/unigram.py:625
+#: appModules/unigram.py:2107 GlobalPlugins/UnigramPlus/__init__.py:325
+msgid "Verified account"
+msgstr "Conta verificada"
+
+#: appModules/unigram.py:2126 appModules/unigram.py:2135
+#: appModules/unigram.py:2137 appModules/unigram.py:2140
+msgid "Pinned"
+msgstr "Afixado"
+
+#: appModules/unigram.py:2162
 msgid "Toggle progress bar announcements"
 msgstr "Alternar anúncios da barra de progresso"
 
-#: appModules/unigram.py:632
-msgid "Announce all progress bars except voice message playback progress bar"
-msgstr ""
-"Anunciar todas as barras de progresso excepto a barra de progresso de "
-"reprodução de mensagens de voz"
+#: appModules/unigram.py:2169 GlobalPlugins/UnigramPlus/__init__.py:279
+msgid "Announce all progress bars"
+msgstr "Anunciar todas as barras de progresso"
 
-#: appModules/unigram.py:739
+#: appModules/unigram.py:2173 GlobalPlugins/UnigramPlus/__init__.py:280
+msgid "Do not announce any progress bars"
+msgstr "Não anunciar nenhuma barra de progresso"
+
+#: appModules/unigram.py:2328
+msgid "Repeat"
+msgstr "Repetir"
+
+#: appModules/unigram.py:2425
 msgid "Editing"
-msgstr ""
+msgstr "A editar"
 
-#: appModules/unigram.py:740
+#: appModules/unigram.py:2428
 msgid "Reply"
-msgstr ""
+msgstr "Responder"
 
-#: appModules/unigram.py:748
+#: appModules/unigram.py:2439
 msgid "Duration"
-msgstr ""
+msgstr "Duração"
 
-#: appModules/unigram.py:749
+#: appModules/unigram.py:2442
 msgid "Size"
-msgstr ""
+msgstr "Tamanho"
 
-#: appModules/unigram.py:760
+#: appModules/unigram.py:2456
 msgid "Enable video"
-msgstr ""
+msgstr "Ativar vídeo"
 
-#: appModules/unigram.py:761
+#: appModules/unigram.py:2459
 msgid "Disable video"
-msgstr ""
+msgstr "Desativar vídeo"
 
-#: appModules/unigram.py:846
+#: appModules/unigram.py:2681
 msgid "Delete a message or chat"
-msgstr ""
+msgstr "Eliminar uma mensagem ou conversa"
 
-#: appModules/unigram.py:849
+#: appModules/unigram.py:2689
 msgid "Delete message or chat from both sides"
-msgstr ""
+msgstr "Eliminar mensagem ou conversa para ambos os lados"
 
-#: appModules/unigram.py:867
-#, fuzzy
-#| msgid "Chat list not found"
-msgid "Inline results not found"
-msgstr "Lista de conversação não encontrada"
-
-#: appModules/unigram.py:878
-msgid "Inline results not detected"
-msgstr ""
-
-#: appModules/unigram.py:881
+#: appModules/unigram.py:2698
 msgid "Switch to selection mode"
-msgstr ""
+msgstr "Mudar para o modo de seleção"
 
-#: appModules/unigram.py:884
+#: appModules/unigram.py:2711
 msgid "Forward message"
-msgstr ""
+msgstr "Reencaminhar mensagem"
 
-#: appModules/unigram.py:887
+#: appModules/unigram.py:2719
 msgid "Mark a chat as read"
-msgstr ""
+msgstr "Marcar conversa como lida"
 
-#: appModules/unigram.py:890
-msgid "Save file as..."
-msgstr ""
+#: appModules/unigram.py:2727
+msgid "Saves file"
+msgstr "Guarda o ficheiro"
 
-#: appModules/unigram.py:914
+#: appModules/unigram.py:2830
+msgid "Pin a message or chat"
+msgstr "Afixar uma mensagem ou conversa"
+
+#: appModules/unigram.py:2947
 msgid "Message deleted on both sides"
-msgstr ""
+msgstr "Mensagem eliminada para ambos os lados"
 
-#: appModules/unigram.py:915
-#, fuzzy
-#| msgid "Message copied"
+#: appModules/unigram.py:2950
 msgid "Message deleted"
-msgstr "Mensagem copiada"
+msgstr "Mensagem eliminada"
 
-#: appModules/unigram.py:918
+#: appModules/unigram.py:2955
 msgid "You left the group"
-msgstr ""
+msgstr "Saiu do grupo"
 
-#: appModules/unigram.py:919
+#: appModules/unigram.py:2958
 msgid "You left the channel"
-msgstr ""
+msgstr "Saiu do canal"
 
-#: appModules/unigram.py:920
+#: appModules/unigram.py:2961
 msgid "Bot removed and blocked"
-msgstr ""
+msgstr "Bot removido e bloqueado"
 
-#: appModules/unigram.py:921
+#: appModules/unigram.py:2964
 msgid "Bot removed"
-msgstr ""
+msgstr "Bot removido"
 
-#: appModules/unigram.py:922
+#: appModules/unigram.py:2967
 msgid "Chat deleted on both sides"
-msgstr ""
+msgstr "Conversa eliminada para ambos os lados"
 
-#: appModules/unigram.py:923
+#: appModules/unigram.py:2970
 msgid "Chat deleted"
-msgstr ""
+msgstr "Conversa eliminada"
 
-#: appModules/unigram.py:953
+#: appModules/unigram.py:3020
 msgid "Copy data for broadcasting to the clipboard"
-msgstr ""
+msgstr "Copiar os dados de transmissão para a área de transferência"
 
-#: appModules/unigram.py:957
-#, fuzzy
-#| msgid "Chat list not found"
+#: appModules/unigram.py:3027 appModules/unigram.py:3032
+#: appModules/unigram.py:3038
 msgid "Broadcast window not found"
-msgstr "Lista de conversação não encontrada"
+msgstr "Janela de transmissão não encontrada"
 
-#: appModules/unigram.py:961
-#, fuzzy
-#| msgid "Chat list not found"
-msgid "The broadcast window is not found"
-msgstr "Lista de conversação não encontrada"
+#: appModules/unigram.py:3043
+msgid "%url and %key copied to clipboard"
+msgstr "%url e %key copiados para a área de transferência"
 
-#: appModules/unigram.py:967
-msgid "%url and %key copied to the clipboard"
+#: appModules/unigram.py:3087
+msgid "Fast forward a voice message"
+msgstr "Avançar a mensagem de voz"
+
+#: appModules/unigram.py:3095
+msgid "Rewind voice message"
+msgstr "Recuar a mensagem de voz"
+
+#: appModules/unigram.py:3103
+msgid "Rewinds voice message"
+msgstr "Recua a mensagem de voz"
+
+#: appModules/unigram.py:3111
+msgid "Fast forwards voice message"
+msgstr "Avança a mensagem de voz"
+
+#: appModules/unigram.py:3124
+msgid "Right answer"
+msgstr "Resposta correta"
+
+#: appModules/unigram.py:3160
+msgid "Convert voice message to text"
+msgstr "Converter mensagem de voz em texto"
+
+#: appModules/unigram.py:3170
+msgid "This voice message is already converted to text"
+msgstr "Esta mensagem de voz já foi convertida em texto"
+
+#: appModules/unigram.py:3173
+msgid "Converting this voice message is already in process"
+msgstr "A conversão desta mensagem de voz já está em curso"
+
+#: appModules/unigram.py:3187
+msgid "Enable automatic reading of new messages in the current chat"
+msgstr "Ativar a leitura automática de novas mensagens na conversa atual"
+
+#: appModules/unigram.py:3193
+msgid "Automatic reading of messages is enabled"
+msgstr "Leitura automática de mensagens ativada"
+
+#: appModules/unigram.py:3196
+msgid "Automatic reading of new messages is disabled"
+msgstr "Leitura automática de novas mensagens desativada"
+
+#: appModules/unigram.py:3200
+msgid "Show a list of all UnigramPlus shortcuts"
+msgstr "Mostrar a lista de todos os atalhos do UnigramPlus"
+
+#: appModules/unigram.py:3217
+msgid "List of shortcuts"
+msgstr "Lista de atalhos"
+
+#: appModules/unigram.py:3222
+msgid "Go to the end"
+msgstr "Ir para o fim"
+
+#: appModules/unigram.py:3234
+msgid "Go to the list with search results"
+msgstr "Ir para a lista de resultados da pesquisa"
+
+#: appModules/unigram.py:3282 appModules/unigram.py:3295
+msgid "No search results"
+msgstr "Sem resultados da pesquisa"
+
+#: appModules/unigram.py:3303
+msgid "Go to the next search result"
+msgstr "Ir para o resultado seguinte da pesquisa"
+
+#: appModules/unigram.py:3312
+msgid "No next search result"
+msgstr "Não há resultado seguinte da pesquisa"
+
+#: appModules/unigram.py:3319
+msgid "Go to the previous search result"
+msgstr "Ir para o resultado anterior da pesquisa"
+
+#: appModules/unigram.py:3328
+msgid "No previous search result"
+msgstr "Não há resultado anterior da pesquisa"
+
+#: appModules/unigram.py:3335
+msgid "Navigate to next chat in the list"
+msgstr "Ir para a conversa seguinte da lista"
+
+#: appModules/unigram.py:3374
+msgid "Navigate to previous chat in the list"
+msgstr "Ir para a conversa anterior da lista"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:50
+msgid "No updates available"
+msgstr "Não há atualizações disponíveis"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:50
+#: GlobalPlugins/UnigramPlus/__init__.py:109
+#: GlobalPlugins/UnigramPlus/__init__.py:192
+msgid "UnigramPlus update"
+msgstr "Atualização do UnigramPlus"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:111
+msgid ""
+"A new version of the add-on is available. Do you want to update UnigramPlus "
+"to version %version?"
 msgstr ""
+"Está disponível uma nova versão do extra. Pretende atualizar o UnigramPlus "
+"para a versão %version?"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:114
+msgid "Changes in this version:"
+msgstr "Alterações nesta versão:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:117
+msgid "No update information"
+msgstr "Sem informações sobre a atualização"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:128
+msgid "Yes, update"
+msgstr "Sim, atualizar"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:130
+msgid "No, not now"
+msgstr "Não, agora não"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:145
+msgid "Download in progress"
+msgstr "Transferência em curso"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:191
+msgid ""
+"The new version of UnigramPlus is not compatible with this version of NVDA. "
+"Please update NVDA first."
+msgstr ""
+"A nova versão do UnigramPlus não é compatível com esta versão do NVDA. "
+"Atualize primeiro o NVDA."
+
+#: GlobalPlugins/UnigramPlus/__init__.py:223
+msgid "Open UnigramPlus settings window"
+msgstr "Abrir a janela de definições do UnigramPlus"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:232
+msgid "Accept call"
+msgstr "Aceitar chamada"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:247
+msgid ""
+"Press \"Decline call\" button if there is an incoming call, \"End call\" "
+"button if a call is in progress or leave voice chat if it is active."
+msgstr ""
+"Premir o botão \"Recusar chamada\" se houver uma chamada recebida, o botão "
+"\"Terminar chamada\" se estiver uma chamada em curso ou sair da conversa de "
+"voz se estiver ativa."
+
+#: GlobalPlugins/UnigramPlus/__init__.py:269
+msgid "Before chat name"
+msgstr "Antes do nome da conversa"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:270
+msgid "After chat name"
+msgstr "Depois do nome da conversa"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:271
+msgid "Do not speak chat type"
+msgstr "Não anunciar o tipo de conversa"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:274
+msgid "Revert to standard voice message recording behavior"
+msgstr "Repor o comportamento predefinido de gravação de mensagens de voz"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:275
+msgid "Text notification"
+msgstr "Notificação por texto"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:276
+msgid "sound notification"
+msgstr "notificação sonora"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:283
+msgid "Do not say at all"
+msgstr "Não anunciar"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:284
+msgid "Only in sent messages"
+msgstr "Apenas nas mensagens enviadas"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:285
+msgid "Only in received messages"
+msgstr "Apenas nas mensagens recebidas"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:286
+msgid "In all messages"
+msgstr "Em todas as mensagens"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:289
+msgid "Do nothing"
+msgstr "Não fazer nada"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:290
+msgid "Activate editing of last sent message"
+msgstr "Ativar a edição da última mensagem enviada"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:291
+msgid "Move focus to the last message in a chat"
+msgstr "Mover o foco para a última mensagem de uma conversa"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:307
+msgid "Interface language in Unigram:"
+msgstr "Idioma da interface do Unigram:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:310
+msgid "Speak the type of chat in the chat list:"
+msgstr "Anunciar o tipo de conversa na lista de conversas:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:314
+msgid "Announce on chat list:"
+msgstr "Anunciar na lista de conversas:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:322
+msgid "Muted chat"
+msgstr "Conversa silenciada"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:323
+msgid "Pinned chat"
+msgstr "Conversa afixada"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:326
+msgid "Online status"
+msgstr "Estado online"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:339
+msgid "Say the sender's name in:"
+msgstr "Anunciar o nome do remetente:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:343
+msgid "Action when pressing the up arrow in the message edit field"
+msgstr "Ação ao premir a seta para cima no campo de edição de mensagem"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:346
+msgid "Speak \"Not Seen\" before reading contents of a message"
+msgstr "Anunciar \"Não vista\" antes de ler o conteúdo de uma mensagem"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:350
+msgid ""
+"Announce the roles such as \"Administrator\" and \"Owner\" on messages in "
+"communities"
+msgstr ""
+"Anunciar funções como \"Administrador\" e \"Proprietário\" nas mensagens em "
+"comunidades"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:354
+msgid "Speak folder names when switching between them"
+msgstr "Anunciar o nome das pastas ao alternar entre elas"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:357
+msgid "Notify about deleting a message and chat with a sound"
+msgstr "Notificar com um som a eliminação de mensagens e conversas"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:360
+msgid "Display confirmation dialog when deleting messages and chats"
+msgstr ""
+"Mostrar caixa de diálogo de confirmação ao eliminar mensagens e conversas"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:363
+msgid "Set voice message recording notification method as:"
+msgstr "Definir o método de notificação de gravação de mensagens de voz como:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:366
+msgid "Select the progress bar notification level:"
+msgstr "Selecione o nível de notificação das barras de progresso:"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:369
+msgid "Read description of URLs attached to messages"
+msgstr "Ler a descrição das ligações anexadas às mensagens"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:372
+msgid "Read full video description in YouTube URLs"
+msgstr "Ler a descrição completa dos vídeos em ligações do YouTube"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:375
+msgid "Announce if the message contains a reaction"
+msgstr "Anunciar se a mensagem contém uma reação"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:379
+msgid ""
+"Check this box if the voice message recording function or the voice message "
+"playback speed change function does not work properly"
+msgstr ""
+"Assinale esta caixa se a função de gravação de mensagens de voz ou a de "
+"alteração da velocidade de reprodução não funcionar corretamente"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:382
+msgid "Play a sound while the other side is typing in the open chat"
+msgstr ""
+"Reproduzir um som enquanto o outro lado estiver a escrever na conversa "
+"aberta"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:385
+msgid "Check for UnigramPlus updates on NVDA startup"
+msgstr "Procurar atualizações do UnigramPlus ao iniciar o NVDA"
+
+#: GlobalPlugins/UnigramPlus/__init__.py:388
+msgid "Check for &updates"
+msgstr "Procurar &atualizações"
+
+#, fuzzy
+#~ msgid "Announce some progress bars"
+#~ msgstr "Anunciar todas as barras de progresso"
+
+#~ msgid "Not sent"
+#~ msgstr "Não enviado"
+
+#~ msgid "Announce all progress bars except voice message playback progress bar"
+#~ msgstr ""
+#~ "Anunciar todas as barras de progresso excepto a barra de progresso de "
+#~ "reprodução de mensagens de voz"
+
+#, fuzzy
+#~ msgid "Inline results not found"
+#~ msgstr "Lista de conversação não encontrada"
+
+#, fuzzy
+#~ msgid "The broadcast window is not found"
+#~ msgstr "Lista de conversação não encontrada"
 
 #~ msgid ""
 #~ "Play/Stop voice or video message in focus or open media attached to the "
@@ -705,25 +949,19 @@ msgstr ""
 #~ "anexados à mensagem actual"
 
 #~ msgid ""
-#~ "Read profile name and status in a public chat. Press twice to switch "
-#~ "between \"Turn on tracking chat activity until closing of the app\", "
-#~ "\"Turn tracking chat activity on\" and \"Turn tracking chat activity off\""
+#~ "Read profile name and status in a public chat. Press twice to switch between"
+#~ " \"Turn on tracking chat activity until closing of the app\", \"Turn "
+#~ "tracking chat activity on\" and \"Turn tracking chat activity off\""
 #~ msgstr ""
 #~ "Ler o nome e o estado do perfil numa conversação pública. pressione duas "
 #~ "vezes para alternar entre \"Ligar seguimento de actividade de conversação "
-#~ "até ao fecho da aplicação\", \"Ligar seguimento da actividade de "
-#~ "conversação \" e \"Desligar seguimento da actividade de conversação \""
+#~ "até ao fecho da aplicação\", \"Ligar seguimento da actividade de conversação"
+#~ " \" e \"Desligar seguimento da actividade de conversação \""
 
 #~ msgid "Record"
 #~ msgstr "Gravação"
 
-#~ msgid "Chat activity tracking disabled"
-#~ msgstr "Seguimento da actividade de conversação desactivado"
-
 #~ msgid "Chat activity tracking is on until closing of the app"
 #~ msgstr ""
-#~ "O seguimento da actividade de conversação está ligado até ao encerramento "
-#~ "da aplicação"
-
-#~ msgid "Chat activity tracking enabled"
-#~ msgstr "Seguimento da actividade de conversação activado"
+#~ "O seguimento da actividade de conversação está ligado até ao encerramento da"
+#~ " aplicação"
