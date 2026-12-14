@@ -41,6 +41,9 @@ _UIA_ProcessIdPropertyId = getattr(UIAHandler, "UIA_ProcessIdPropertyId", 30002)
 _UIA_MenuControlTypeId = getattr(UIAHandler, "UIA_MenuControlTypeId", 50009)
 _UIA_MenuItemControlTypeId = getattr(UIAHandler, "UIA_MenuItemControlTypeId", 50011)
 _UIA_SelectionPatternId = getattr(UIAHandler, "UIA_SelectionPatternId", 10001)
+_UIA_NamePropertyId = getattr(UIAHandler, "UIA_NamePropertyId", 30005)
+_UIA_ValueValuePropertyId = getattr(UIAHandler, "UIA_ValueValuePropertyId", 30045)
+_AutomationElementMode_None = getattr(UIAHandler, "AutomationElementMode_None", 0)
 
 # Waiting for the context menu of a message to open: a check every _MENU_POLL_MS, at most _MENU_POLLS times
 _MENU_POLL_MS = 50
@@ -84,11 +87,39 @@ def _list_item_class(obj):
 	return None
 
 
+# What a request for the cells of a row brings: their names and values, nothing more (_cells)
+_cells_request = None
+
+
 def _cells(obj):
+	"""The cells of a row. A row is read every time the focus moves, so all its cells are asked of Telegram
+	in one request, which takes a third of the time of NVDA's children, an object and a request for the
+	value of each, and none of the time those objects take to be made."""
+	global _cells_request
 	try:
-		return [Cell(child.name or "", child.value or "") for child in obj.children]
+		if _cells_request is None:
+			request = UIAHandler.handler.clientObject.CreateCacheRequest()
+			request.AddProperty(_UIA_NamePropertyId)
+			request.AddProperty(_UIA_ValueValuePropertyId)
+			request.TreeScope = _TreeScope_Children
+			# The cells are only read, so no reference to them is kept
+			request.AutomationElementMode = _AutomationElementMode_None
+			_cells_request = request
+		children = obj.UIAElement.BuildUpdatedCache(_cells_request).GetCachedChildren()
+		elements = [children.GetElement(index) for index in range(children.Length if children else 0)]
+		return [
+			Cell(_text(element.GetCachedPropertyValue(_UIA_NamePropertyId)),
+				_text(element.GetCachedPropertyValue(_UIA_ValueValuePropertyId)))
+			for element in elements
+		]
 	except Exception:
+		log.debugWarning("Telegram Desktop: cells of %r" % obj, exc_info=True)
 		return []
+
+
+def _text(value):
+	"""A property's value as text: UIA gives something else when there is none."""
+	return value if isinstance(value, str) else ""
 
 
 def _neighbor_rows(obj):
