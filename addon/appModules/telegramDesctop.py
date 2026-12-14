@@ -1,4 +1,5 @@
 # -*- coding:utf-8 -*-
+from collections import namedtuple
 import appModuleHandler
 import api
 from controlTypes import Role, State
@@ -51,14 +52,20 @@ _PRESS_SETTLE_MS = 150
 # Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
 # automation id, the same in every language, and the end of the path tells the place. The control type
 # narrows the UIA search to a few elements, whose ids are then compared.
+# rightmost: several elements end alike and the place is the one farthest to the right
+Place = namedtuple("Place", ("control_type", "id_endings", "rightmost"), defaults=(False,))
+_LIST = getattr(UIAHandler, "UIA_ListControlTypeId", 50008)
+_BUTTON = getattr(UIAHandler, "UIA_ButtonControlTypeId", 50000)
 _PLACES = {
-	"chat_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), (_CHAT_LIST_ID,)),
-	"message_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), _MESSAGE_LIST_IDS),
+	"chat_list": Place(_LIST, (_CHAT_LIST_ID,)),
+	"message_list": Place(_LIST, _MESSAGE_LIST_IDS),
 	# The chat folders in the side bar
-	"chat_folders": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), ("::TabListLayout",)),
-	# The playback speed of the player of voice messages and music, shown while something plays
-	"speed_button": (getattr(UIAHandler, "UIA_ButtonControlTypeId", 50000), ("class Media::Player::SpeedButton",)),
-	"message_input": (
+	"chat_folders": Place(_LIST, ("::TabListLayout",)),
+	# The player of voice messages and music, shown while something plays: its speed button, and its
+	# close button, the rightmost of its own buttons (play, previous and next are on the left)
+	"speed_button": Place(_BUTTON, ("class Media::Player::SpeedButton",)),
+	"player_close_button": Place(_BUTTON, ("class Media::Player::Widget.class Ui::IconButton",), rightmost=True),
+	"message_input": Place(
 		getattr(UIAHandler, "UIA_EditControlTypeId", 50004),
 		("class HistoryWidget.class Ui::InputField.class Ui::InputField::Inner",),
 	),
@@ -236,18 +243,20 @@ class AppModule(appModuleHandler.AppModule):
 
 	def _find_place(self, place):
 		"""The element of a place in the foreground window (see _PLACES), or None."""
-		control_type, id_endings = _PLACES[place]
+		spec = _PLACES[place]
 		try:
 			window = api.getForegroundObject()
 			client = UIAHandler.handler.clientObject
 			root = client.ElementFromHandle(window.windowHandle)
-			condition = client.CreatePropertyCondition(_UIA_ControlTypePropertyId, control_type)
+			condition = client.CreatePropertyCondition(_UIA_ControlTypePropertyId, spec.control_type)
 			# NVDA builds its objects from cached properties, so the search caches them
 			found = root.FindAllBuildCache(_TreeScope_Descendants, condition, UIAHandler.handler.baseCacheRequest)
-			for index in range(found.Length if found else 0):
-				element = found.GetElement(index)
-				if (element.CurrentAutomationId or "").endswith(id_endings):
-					return UIA(UIAElement=element)
+			elements = (found.GetElement(index) for index in range(found.Length if found else 0))
+			matching = [element for element in elements if (element.CurrentAutomationId or "").endswith(spec.id_endings)]
+			if spec.rightmost:
+				matching.sort(key=lambda element: element.CurrentBoundingRectangle.right, reverse=True)
+			if matching:
+				return UIA(UIAElement=matching[0])
 		except Exception:
 			log.error("Telegram Desktop: search for %s failed" % place, exc_info=True)
 		return None
@@ -331,6 +340,20 @@ class AppModule(appModuleHandler.AppModule):
 	def _end_quiet_press(self, press):
 		if self._quiet_press is press:
 			self._quiet_press = None
+
+	@script(
+		# TRANSLATORS: Input help message for closing audio player
+		description=_("Close audio player"),
+		gesture="kb:ALT+E"
+	)
+	def script_close_player(self, gesture):
+		button = self._place("player_close_button")
+		if not button:
+			# TRANSLATORS: Message spoken when nothing is playing
+			message(_("Nothing is playing right now"))
+			return
+		# TRANSLATORS: Message spoken when audio player is closed
+		self._press_keeping_focus(button, lambda: _("The audio player has been closed"))
 
 	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
