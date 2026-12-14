@@ -20,7 +20,9 @@ Cell = namedtuple("Cell", ("label", "value"))
 # Words of Telegram's language that the add-on learns from the chats, as it cannot know them beforehand
 # from_me is the sender of one's own messages ("Me"), seen the read state of a read one ("Seen");
 # the chat_ words are labels of the cells of the chat list (see telegram_desktop_chat)
-Vocabulary = namedtuple("Vocabulary", ("reply_label", "from_me", "seen", "chat_name_label", "chat_delivery_label"))
+Vocabulary = namedtuple(
+	"Vocabulary", ("reply_label", "from_me", "seen", "chat_name_label", "chat_delivery_label", "chat_muted_label")
+)
 Vocabulary.__new__.__defaults__ = ("",) * len(Vocabulary._fields)
 
 # How many cells after the sender can hold the reply: a "via @bot" cell may stand before it

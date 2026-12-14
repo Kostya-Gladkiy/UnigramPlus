@@ -72,6 +72,7 @@ spec = (
     "telegram_desktop_seen = string(default='')",
     "telegram_desktop_chat_name_label = string(default='')",
     "telegram_desktop_chat_delivery_label = string(default='')",
+    "telegram_desktop_chat_muted_label = string(default='')",
 )
 
 # Values that the builds of the fork (5.5-5.8.7, the same add-on id) saved and this version

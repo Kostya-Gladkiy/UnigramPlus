@@ -25,6 +25,8 @@ _MESSAGE_LIST_IDS = ("class HistoryInner", "class HistoryView::ListWidget")
 _CHAT_LIST_ID = "class Dialogs::InnerWidget"
 # How many messages on each side of the focused one show the label of the reply cell
 _LEARNING_NEIGHBORS = 15
+# How many chats from the top of the chat list show the labels of a chat's cells
+_LEARNING_CHATS = 40
 # Each word of the Vocabulary is kept in the settings under this prefix and its name
 _VOCABULARY_KEY_PREFIX = "telegram_desktop_"
 
@@ -76,6 +78,17 @@ def _neighbor_rows(obj):
 				break
 			if current.role == Role.LISTITEM:
 				rows.append(_cells(current))
+	return rows
+
+
+def _rows_from_top(obj, count):
+	"""The cells of the first rows of the list that holds obj."""
+	rows = []
+	current = getattr(obj.parent, "firstChild", None) if obj.parent else None
+	while current is not None and len(rows) < count:
+		if current.role == Role.LISTITEM:
+			rows.append(_cells(current))
+		current = current.next
 	return rows
 
 
@@ -148,15 +161,17 @@ class Chat(_ParsedListItem):
 		# Once a session, as Telegram's language may have changed
 		if app.is_checked("chat_name_label"):
 			return
-		name_label, delivery_label = learn_chat_labels(_neighbor_rows(self))
+		name_label, delivery_label, muted_label = learn_chat_labels(_rows_from_top(self, _LEARNING_CHATS))
 		if name_label and delivery_label:
 			app.remember("chat_name_label", name_label, checked=True)
 			app.remember("chat_delivery_label", delivery_label, checked=True)
+			app.remember("chat_muted_label", muted_label)
 
 	def _parse(self, cells, raw_name, vocabulary):
 		return ParsedChat(
 			cells, raw_name, vocabulary.chat_name_label, vocabulary.chat_delivery_label, vocabulary.seen,
 			type_position=conf.get("voiceTypeAfterChatName"),
+			muted_label=None if conf.get("announce_muted_chats", True) else vocabulary.chat_muted_label,
 		)
 
 

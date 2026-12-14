@@ -67,28 +67,70 @@ def _learn_delivery_label(rows, time_label):
 	return label if count >= 2 else None
 
 
+def _learn_muted_label(rows, name_label):
+	"""The label of "Muted". It is one of the marks after the name, cells whose value is the same in
+	every row (premium, verified, online, muted, pinned, draft); the marks end where a cell with
+	changing values (the unread count, the sender, the message) begins. Premium and online are
+	marks of people, so only the rows of groups, channels and bots, which start with their type,
+	are counted. Pinned chats are a block at the top of the list, so a mark that only the first rows
+	have is left out. Of the rest the most common one is taken.
+	rows must be the rows of the list from its top."""
+	values = {}
+	for row in rows:
+		for cell in row:
+			values.setdefault(cell.label, set()).add(cell.value)
+	constant = {label for label, found in values.items() if len(found) == 1}
+	counts = Counter()
+	for row in rows:
+		if len(row) < 2 or row[1].label != name_label or row[0].label == name_label:
+			continue
+		for cell in row[2:]:
+			if cell.label not in constant:
+				break
+			counts[cell.label] += 1
+	positions = {}
+	for position, row in enumerate(rows):
+		for cell in row:
+			positions.setdefault(cell.label, []).append(position)
+	for label in list(counts):
+		found = positions[label]
+		if found == list(range(len(found))) and len(found) < len(rows):
+			# Only the first rows have it: the pinned chats
+			del counts[label]
+	ranked = counts.most_common(2)
+	if not ranked or ranked[0][1] < 2 or (len(ranked) > 1 and ranked[1][1] == ranked[0][1]):
+		return None
+	return ranked[0][0]
+
+
 def learn_chat_labels(rows):
-	"""The labels of the name and of the delivery status, from the rows around the focused one.
-	Returns (name_label, delivery_label), either None when the rows do not show it."""
+	"""The labels of the name, of the delivery status and of "Muted", from the rows of the list from
+	its top. Returns (name_label, delivery_label, muted_label), any None when the rows do not show it."""
 	rows = [row for row in rows if len(row) >= 2]
 	if len(rows) < _MIN_ROWS:
-		return None, None
+		return None, None, None
 	name_label = _learn_name_label(rows)
 	with_message = [row for row in rows if len(row) > 2]
 	time_label = _learn_time_label(with_message) if len(with_message) >= _MIN_ROWS else None
 	delivery_label = _learn_delivery_label(with_message, time_label) if time_label else None
-	return name_label, delivery_label
+	muted_label = _learn_muted_label(rows, name_label) if name_label else None
+	return name_label, delivery_label, muted_label
 
 
 class ParsedChat:
 	"""What the add-on says for a chat: without "Received" and "Seen", and with the type where the
 	settings put it."""
 
-	def __init__(self, cells, raw_name, name_label, delivery_label, seen, type_position=TYPE_BEFORE_NAME):
+	def __init__(
+		self, cells, raw_name, name_label, delivery_label, seen, type_position=TYPE_BEFORE_NAME,
+		muted_label=None,
+	):
+		"""muted_label: given when "Muted" is not to be said."""
 		self.cells = cells
 		self.raw_name = raw_name or ""
 		name = self.raw_name
 		name = self._drop_status(name, delivery_label, seen)
+		name = self._drop_muted(name, name_label, muted_label)
 		name = self._place_type(name, name_label, type_position)
 		self.name = name
 
@@ -115,6 +157,22 @@ class ParsedChat:
 		if seen and status == seen and name[:message_at].endswith(part + ", "):
 			start = message_at - len(part) - 2
 			return name[:start] + name[start + len(part):]
+		return name
+
+	def _drop_muted(self, name, name_label, muted_label):
+		"""Drops "Muted", a part after the chat's name."""
+		if not muted_label or not name_label:
+			return name
+		title = next((cell.value for cell in self.cells if cell.label == name_label), None)
+		muted = next((cell.value for cell in self.cells if cell.label == muted_label), None)
+		title_at = name.find(title) if title else -1
+		if not muted or title_at < 0:
+			return name
+		part = ", " + muted
+		at = name.find(part, title_at + len(title))
+		end = at + len(part)
+		if at >= 0 and (end == len(name) or name.startswith(", ", end)):
+			return name[:at] + name[end:]
 		return name
 
 	def _place_type(self, name, name_label, type_position):
