@@ -2512,14 +2512,8 @@ class AppModule(appModuleHandler.AppModule):
         if obj.role != Role.LISTITEM:
             return False
         
-        # Provjeri da li ima samo jedno dijete koje je BUTTON
-        if obj.childCount != 1:
-            return False
-        
-        child = obj.firstChild
-        if child.role != Role.BUTTON:
-            return False
-        
+        # The name is checked first: it is at hand, while counting the children asks Unigram for all of
+        # them, and every message, which is focused far more often than a date, fails here
         # Provjeri da li se naziv podudara (datum)
         # Datumi su obično kratki nazivi bez novog reda
         if '\n' in obj.name:
@@ -2527,6 +2521,14 @@ class AppModule(appModuleHandler.AppModule):
         
         # Provjeri da li je naziv kratak (manje od 30 znakova)
         if len(obj.name) > 30:
+            return False
+        
+        # Provjeri da li ima samo jedno dijete koje je BUTTON
+        if obj.childCount != 1:
+            return False
+        
+        child = obj.firstChild
+        if child.role != Role.BUTTON:
             return False
         
         # Datumi često sadrže naziv mjeseca i broj
