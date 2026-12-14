@@ -62,7 +62,9 @@ spec = (
     "announce_muted_chats = boolean(default=True)",
     "announce_pinned_chats = boolean(default=True)",
     # TRANSLATORS: Setting for announcing online status in chat list
-    "announce_online_status = boolean(default=True)"
+    "announce_online_status = boolean(default=True)",
+    # The label of the reply part of a message in Telegram Desktop, in its language, learned from the chats
+    "telegram_desktop_reply_label = string(default='')",
 )
 
 # Values that the builds of the fork (5.5-5.8.7, the same add-on id) saved and this version
