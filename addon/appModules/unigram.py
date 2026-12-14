@@ -539,8 +539,11 @@ class Message_list_item(ListItem):
 
     @staticmethod
     def _album_item_name(obj):
-        """Photo, video, or a file's/song's title (from PR #18). Since Unigram 13.0 the item's only
-        child is its "Button"; a video holds an "Overlay" download button inside it, a file or song a "Title"."""
+        """Photo, video, or a file's/song's title (from PR #18). A file or song shows its "Title".
+        Since Unigram 13.4 a photo or video item is named by Unigram itself ("Photo, <caption>",
+        "Video, 00:11, 3.6 MB,"), already in the app's language: its type is the part before the first comma.
+        Older versions leave the item unnamed and the type is guessed from its children: before 13.0
+        a "Subtitle" or "Texture", since 13.0 a "Button" that holds an "Overlay" for a video."""
         first_child = _relative(obj, "firstChild")
         first_child_id = getattr(first_child, "UIAAutomationId", "")
         # TRANSLATORS: Label for photo media type
@@ -555,6 +558,8 @@ class Message_list_item(ListItem):
             try:
                 if item.UIAAutomationId == "Title" and item.name: return item.name
             except Exception: pass
+        media_type = (getattr(obj, "name", "") or "").split(",", 1)[0].strip()
+        if media_type: return media_type
         if first_child_id == "Button":
             ids = {getattr(item, "UIAAutomationId", "") for item in parts}
             return _("Video") if "Overlay" in ids else _("Photo")
