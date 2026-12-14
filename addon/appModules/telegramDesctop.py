@@ -17,7 +17,7 @@ import UIAHandler
 import winUser
 from .cnf import conf
 from .telegram_desktop_message import (
-	Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage, shows_reply_label,
+	Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage,
 )
 from .telegram_desktop_chat import learn_chat_labels, ParsedChat
 from . import telegram_desktop_phrases as phrases
@@ -35,6 +35,8 @@ _LEARNING_NEIGHBORS = 15
 _LEARNING_CHATS = 40
 # Each word of the Vocabulary is kept in the settings under this prefix and its name
 _VOCABULARY_KEY_PREFIX = "telegram_desktop_"
+# Words learned from every message for free: when one of them changes, so has Telegram's language
+_LANGUAGE_WORDS = ("from_me", "seen")
 
 # UIA constants; fallback values are taken from UIAutomationClient.h
 _UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
@@ -209,19 +211,13 @@ class Message(_ParsedListItem):
 		app = self.appModule
 		app.remember("from_me", learn_from_me(cells))
 		app.remember("seen", learn_seen(cells))
-		# The label is checked once a session, as Telegram's language may have changed, on a message
-		# that may be a reply, and so may show it
-		if app.is_checked("reply_label") or not may_be_reply(cells):
+		# The label is looked for in the messages around, which takes as long as reading thirty of them,
+		# so only while it is not known (remember forgets it when Telegram's language changes), on a
+		# message that may be a reply, and at most once a session in a chat
+		if app.vocabulary().reply_label or not may_be_reply(cells):
 			return
-		kept = app.vocabulary().reply_label
-		if shows_reply_label(cells, kept):
-			app.remember("reply_label", kept, checked=True)
-		# Else it is looked for in the messages around, which takes as long as reading thirty of them,
-		# and so at most once a session in a chat
-		elif app.first_try("reply_label", _chat_title()):
-			learned = learn_reply_label(_neighbor_rows(self))
-			if learned:
-				app.remember("reply_label", learned, checked=True)
+		if app.first_try("reply_label", _chat_title()):
+			app.remember("reply_label", learn_reply_label(_neighbor_rows(self)))
 
 	def _parse(self, cells, raw_name, vocabulary):
 		return ParsedMessage(
@@ -446,10 +442,15 @@ class AppModule(appModuleHandler.AppModule):
 		if checked:
 			self._checked.add(word)
 		key = _VOCABULARY_KEY_PREFIX + word
-		if learned == conf.get(key):
+		kept = conf.get(key)
+		if learned == kept:
 			return
 		try:
 			conf.set(key, learned)
+			if word in _LANGUAGE_WORDS and kept:
+				# Telegram's language has changed: the reply label, which is not checked again while it is
+				# known, is learned anew
+				conf.set(_VOCABULARY_KEY_PREFIX + "reply_label", "")
 		except Exception:
 			log.error("Telegram Desktop: could not save %s" % key, exc_info=True)
 
