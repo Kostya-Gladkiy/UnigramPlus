@@ -18,8 +18,10 @@ from collections import namedtuple
 
 Cell = namedtuple("Cell", ("label", "value"))
 # Words of Telegram's language that the add-on learns from the chats, as it cannot know them beforehand
-# from_me is the sender of one's own messages ("Me")
-Vocabulary = namedtuple("Vocabulary", ("reply_label", "from_me"))
+# from_me is the sender of one's own messages ("Me"), seen the read state of a read one ("Seen");
+# the chat_ words are labels of the cells of the chat list (see telegram_desktop_chat)
+Vocabulary = namedtuple("Vocabulary", ("reply_label", "from_me", "seen", "chat_name_label", "chat_delivery_label"))
+Vocabulary.__new__.__defaults__ = ("",) * len(Vocabulary._fields)
 
 # How many cells after the sender can hold the reply: a "via @bot" cell may stand before it
 _REPLY_SEARCH_SPAN = 2
@@ -35,6 +37,11 @@ def learn_from_me(cells):
 	"""The sender of one's own messages, from a message that has been read: its sender follows
 	the read state. None for any other message."""
 	return cells[1].value if _seen_is_read(cells) else None
+
+
+def learn_seen(cells):
+	"""The read state of a message that has been read ("Seen"). None for any other message."""
+	return cells[0].value if _seen_is_read(cells) else None
 
 
 def _is_own(cells, from_me=None):

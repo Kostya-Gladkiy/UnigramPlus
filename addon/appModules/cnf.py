@@ -67,6 +67,11 @@ spec = (
     "telegram_desktop_reply_label = string(default='')",
     # The sender of one's own messages in Telegram Desktop ("Me"), in its language, learned from the chats
     "telegram_desktop_from_me = string(default='')",
+    # Further words of Telegram Desktop's language learned from the chats: the read state of a read
+    # message, and the labels of the name and of the delivery status of a chat in the chat list
+    "telegram_desktop_seen = string(default='')",
+    "telegram_desktop_chat_name_label = string(default='')",
+    "telegram_desktop_chat_delivery_label = string(default='')",
 )
 
 # Values that the builds of the fork (5.5-5.8.7, the same add-on id) saved and this version

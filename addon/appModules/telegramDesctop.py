@@ -13,13 +13,16 @@ import addonHandler
 from NVDAObjects.UIA import UIA
 import UIAHandler
 from .cnf import conf
-from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, may_be_reply, ParsedMessage
+from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage
+from .telegram_desktop_chat import learn_chat_labels, ParsedChat
 
 addonHandler.initTranslation()
 
 # The message lists of Telegram Desktop, by the end of their automation id, which is the same in every
 # language: the chat (HistoryInner) and the lists of replies, topics and scheduled messages (ListWidget)
 _MESSAGE_LIST_IDS = ("class HistoryInner", "class HistoryView::ListWidget")
+# The chat list, by the same end of its automation id
+_CHAT_LIST_ID = "class Dialogs::InnerWidget"
 # How many messages on each side of the focused one show the label of the reply cell
 _LEARNING_NEIGHBORS = 15
 # Each word of the Vocabulary is kept in the settings under this prefix and its name
@@ -33,7 +36,7 @@ _TreeScope_Descendants = getattr(UIAHandler, "TreeScope_Descendants", 4)
 # automation id, the same in every language, and the end of the path tells the place. The control type
 # narrows the UIA search to a few elements, whose ids are then compared.
 _PLACES = {
-	"chat_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), ("class Dialogs::InnerWidget",)),
+	"chat_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), (_CHAT_LIST_ID,)),
 	"message_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), _MESSAGE_LIST_IDS),
 	"message_input": (
 		getattr(UIAHandler, "UIA_EditControlTypeId", 50004),
@@ -42,11 +45,16 @@ _PLACES = {
 }
 
 
-def _is_message(obj):
+def _list_item_class(obj):
+	"""The class for a row of a list of Telegram Desktop that the add-on reads, by the list's id."""
 	if obj.role != Role.LISTITEM:
-		return False
+		return None
 	automation_id = getattr(obj, "UIAAutomationId", "") or ""
-	return automation_id.endswith(_MESSAGE_LIST_IDS)
+	if automation_id.endswith(_MESSAGE_LIST_IDS):
+		return Message
+	if automation_id.endswith(_CHAT_LIST_ID):
+		return Chat
+	return None
 
 
 def _cells(obj):
@@ -106,6 +114,7 @@ class Message(_ParsedListItem):
 	def _learn(self, cells):
 		app = self.appModule
 		app.remember("from_me", learn_from_me(cells))
+		app.remember("seen", learn_seen(cells))
 		# The messages around are read only when the focused one may be a reply, and so may show
 		# the label; once a session, as Telegram's language may have changed
 		if not app.is_checked("reply_label") and may_be_reply(cells):
@@ -126,6 +135,27 @@ class Message(_ParsedListItem):
 		reply = self._parsed().reply
 		if reply:
 			message(reply)
+
+
+class Chat(_ParsedListItem):
+	"""A chat of the chat list. Its name drops "Received" and "Seen" and puts the type of the chat where
+	the add-on's setting for Unigram puts it."""
+
+	def _learn(self, cells):
+		app = self.appModule
+		# Once a session, as Telegram's language may have changed
+		if app.is_checked("chat_name_label"):
+			return
+		name_label, delivery_label = learn_chat_labels(_neighbor_rows(self))
+		if name_label and delivery_label:
+			app.remember("chat_name_label", name_label, checked=True)
+			app.remember("chat_delivery_label", delivery_label, checked=True)
+
+	def _parse(self, cells, raw_name, vocabulary):
+		return ParsedChat(
+			cells, raw_name, vocabulary.chat_name_label, vocabulary.chat_delivery_label, vocabulary.seen,
+			type_position=conf.get("voiceTypeAfterChatName"),
+		)
 
 
 class AppModule(appModuleHandler.AppModule):
@@ -200,8 +230,10 @@ class AppModule(appModuleHandler.AppModule):
 			log.error("Telegram Desktop: could not save %s" % key, exc_info=True)
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
-		if UIA in clsList and _is_message(obj):
-			clsList.insert(0, Message)
+		if UIA in clsList:
+			cls = _list_item_class(obj)
+			if cls:
+				clsList.insert(0, cls)
 
 	def get_object(self, name):
 		window = api.getForegroundObject().children
