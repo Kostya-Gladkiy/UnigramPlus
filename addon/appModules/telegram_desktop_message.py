@@ -18,7 +18,8 @@ from collections import namedtuple
 
 Cell = namedtuple("Cell", ("label", "value"))
 # Words of Telegram's language that the add-on learns from the chats, as it cannot know them beforehand
-Vocabulary = namedtuple("Vocabulary", ("reply_label",))
+# from_me is the sender of one's own messages ("Me")
+Vocabulary = namedtuple("Vocabulary", ("reply_label", "from_me"))
 
 # How many cells after the sender can hold the reply: a "via @bot" cell may stand before it
 _REPLY_SEARCH_SPAN = 2
@@ -30,8 +31,21 @@ def _seen_is_read(cells):
 	return len(cells) > 2 and cells[0].label == cells[0].value and cells[1].label != cells[0].label
 
 
-def _sender_index(cells):
-	return 1 if _seen_is_read(cells) else 0
+def learn_from_me(cells):
+	"""The sender of one's own messages, from a message that has been read: its sender follows
+	the read state. None for any other message."""
+	return cells[1].value if _seen_is_read(cells) else None
+
+
+def _is_own(cells, from_me=None):
+	"""One's own message: it starts with the read state. An unread one is told by its sender."""
+	if _seen_is_read(cells):
+		return True
+	return bool(from_me) and len(cells) > 2 and cells[1].value == from_me and cells[0].label != cells[1].label
+
+
+def _sender_index(cells, from_me=None):
+	return 1 if _is_own(cells, from_me) else 0
 
 
 def _is_via_bot(cell):
@@ -101,40 +115,51 @@ def learn_reply_label(rows):
 class ParsedMessage:
 	"""What the add-on says for a message, and the reply it keeps for the Left arrow."""
 
-	def __init__(self, cells, raw_name, vocabulary):
+	def __init__(self, cells, raw_name, vocabulary, you=None):
+		"""you: what to say instead of Telegram's "Me" for the sender of one's own messages."""
 		self.cells = cells
 		self.raw_name = raw_name or ""
 		self.seen_read = _seen_is_read(cells)
+		self.own = _is_own(cells, vocabulary.from_me)
+		self.sender_index = 1 if self.own else 0
 		self.reply = self._find_reply(vocabulary.reply_label)
-		self.name = self._build_name()
+		self.name = self._build_name(you)
 
 	def _find_reply(self, reply_label):
 		if not reply_label:
 			return None
-		start = _sender_index(self.cells) + 1
+		start = self.sender_index + 1
 		for cell in self.cells[start:start + _REPLY_SEARCH_SPAN + 1]:
 			if cell.label == reply_label:
 				return cell.value
 		return None
 
-	def _build_name(self):
+	def _build_name(self, you):
 		name = self.raw_name
+		if self.own and you:
+			# The sender is the first line or, under "not read", the second; the first such line is it
+			sender = self.cells[self.sender_index].value
+			name = _replace_line(name, sender, you, at_start=self.sender_index == 0)
 		if self.seen_read:
 			# Only "not read" is worth hearing; Telegram already puts it first
-			name = _drop_line(name, self.cells[0].value, at_start=True)
+			name = _replace_line(name, self.cells[0].value, None, at_start=True)
 		if self.reply:
-			name = _drop_line(name, self.reply)
+			name = _replace_line(name, self.reply, None)
 		return name
 
 
-def _drop_line(text, line, at_start=False):
-	"""Removes one line of the name. Telegram joins the parts with line breaks, so a part is found
-	whole between them and the text of the message, which can have its own line breaks, is left as is."""
+def _replace_line(text, line, new, at_start=False):
+	"""Replaces one line of the name, or removes it when new is None. Telegram joins the parts with
+	line breaks, so a part is found whole between them and the text of the message, which can have
+	its own line breaks, is left as is."""
 	if at_start:
-		return text[len(line) + 1:] if text.startswith(line + "\n") else text
+		if not text.startswith(line + "\n"):
+			return text
+		rest = text[len(line) + 1:]
+		return rest if new is None else new + "\n" + rest
 	marker = "\n" + line + "\n"
 	if marker in text:
-		return text.replace(marker, "\n", 1)
+		return text.replace(marker, "\n" if new is None else "\n" + new + "\n", 1)
 	if text.endswith("\n" + line):
-		return text[:-len(line) - 1]
+		return text[:-len(line) - 1] + ("" if new is None else "\n" + new)
 	return text

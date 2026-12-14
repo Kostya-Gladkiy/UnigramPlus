@@ -65,6 +65,8 @@ spec = (
     "announce_online_status = boolean(default=True)",
     # The label of the reply part of a message in Telegram Desktop, in its language, learned from the chats
     "telegram_desktop_reply_label = string(default='')",
+    # The sender of one's own messages in Telegram Desktop ("Me"), in its language, learned from the chats
+    "telegram_desktop_from_me = string(default='')",
 )
 
 # Values that the builds of the fork (5.5-5.8.7, the same add-on id) saved and this version

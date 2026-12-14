@@ -13,7 +13,7 @@ import addonHandler
 from NVDAObjects.UIA import UIA
 import UIAHandler
 from .cnf import conf
-from .telegram_desktop_message import Cell, Vocabulary, learn_reply_label, may_be_reply, ParsedMessage
+from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, may_be_reply, ParsedMessage
 
 addonHandler.initTranslation()
 
@@ -23,6 +23,7 @@ _MESSAGE_LIST_IDS = ("class HistoryInner", "class HistoryView::ListWidget")
 # How many messages on each side of the focused one show the label of the reply cell
 _LEARNING_NEIGHBORS = 15
 _REPLY_LABEL_KEY = "telegram_desktop_reply_label"
+_FROM_ME_KEY = "telegram_desktop_from_me"
 
 # UIA constants; fallback values are taken from UIAutomationClient.h
 _UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
@@ -78,7 +79,8 @@ class Message(UIA):
 		if cached and cached.raw_name == raw_name:
 			return cached
 		cells = _cells(self)
-		parsed = ParsedMessage(cells, raw_name, self.appModule.vocabulary(self, cells))
+		# TRANSLATORS: Sender of the user's own messages
+		parsed = ParsedMessage(cells, raw_name, self.appModule.vocabulary(self, cells), you=_("You"))
 		self._parsed_cache = parsed
 		return parsed
 
@@ -149,7 +151,19 @@ class AppModule(appModuleHandler.AppModule):
 		"""The words of Telegram's language learned so far, updated from the focused message. They are
 		kept in the settings, as a chat may not show them."""
 		self._learn_reply_label(message_obj, cells)
-		return Vocabulary(reply_label=conf.get(_REPLY_LABEL_KEY, ""))
+		self._learn_from_me(cells)
+		return Vocabulary(
+			reply_label=conf.get(_REPLY_LABEL_KEY, ""),
+			from_me=conf.get(_FROM_ME_KEY, ""),
+		)
+
+	@staticmethod
+	def _learn_from_me(cells):
+		"""The sender of one's own messages, taken from each read one, so a change of Telegram's
+		language is followed at once. Unread ones are told by it."""
+		learned = learn_from_me(cells)
+		if learned and learned != conf.get(_FROM_ME_KEY):
+			conf.set(_FROM_ME_KEY, learned)
 
 	def _learn_reply_label(self, message_obj, cells):
 		"""The label of the reply cell. The messages around are read only when the focused one may be
