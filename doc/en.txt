@@ -1,3 +1,8 @@
-* Alt+1 and Alt+2 again move the focus to the chat list and the message list in Unigram 13.4.
-* In a message with several photos and videos, the arrows again announce which one is a photo and which one is a video.
-* Completed the translations into all languages.
+* Telegram Desktop: Alt+4 moves the focus to the list of chat folders.
+* Telegram Desktop: Alt+S changes the playback speed of a voice message and announces the new speed, while the focus stays where it is.
+* Telegram Desktop: Alt+E closes the audio player.
+* Telegram Desktop: on a message, Enter replies to it, Backspace edits it, and the Left arrow announces the message it replies to.
+* Telegram Desktop: Alt+1, Alt+2 and Alt+D now work in any interface language.
+* Telegram Desktop: messages are announced without "Seen" ("Not seen" comes first), with "You" instead of "Me", without the replied-to message before the text, and with the text of a post before the description of its media; the sender's name follows the "Say the sender's name in" setting.
+* Telegram Desktop: the chat list no longer announces "Received" and "Seen", and the chat type and muted notifications follow the add-on's settings.
+* Optimized the processing of messages and chats in Unigram and Telegram Desktop: speech starts with less delay when you scroll through messages quickly.
