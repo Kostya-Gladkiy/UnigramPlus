@@ -95,7 +95,7 @@ _CHOICES = {
 class cnf:
     def __init__(self):
         self.path = os.path.join(globalVars.appArgs.configPath, "UnigramPlus.ini")
-        self.conf = ConfigObj(self.path, configspec=spec)
+        self.conf = ConfigObj(self.path, configspec=spec, encoding="utf-8")
         validator = Validator()
         self.conf.validate(validator, copy=True)
         if self._fix_unknown_choices():
