@@ -22,8 +22,8 @@ addonHandler.initTranslation()
 _MESSAGE_LIST_IDS = ("class HistoryInner", "class HistoryView::ListWidget")
 # How many messages on each side of the focused one show the label of the reply cell
 _LEARNING_NEIGHBORS = 15
-_REPLY_LABEL_KEY = "telegram_desktop_reply_label"
-_FROM_ME_KEY = "telegram_desktop_from_me"
+# Each word of the Vocabulary is kept in the settings under this prefix and its name
+_VOCABULARY_KEY_PREFIX = "telegram_desktop_"
 
 # UIA constants; fallback values are taken from UIAutomationClient.h
 _UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
@@ -88,7 +88,7 @@ class Message(UIA):
 		try:
 			return self._parsed().name
 		except Exception:
-			log.debugWarning("Telegram Desktop message", exc_info=True)
+			log.error("Telegram Desktop message", exc_info=True)
 			return super()._get_name()
 
 	@script(
@@ -152,19 +152,21 @@ class AppModule(appModuleHandler.AppModule):
 		"""The words of Telegram's language learned so far, updated from the focused message. They are
 		kept in the settings, as a chat may not show them."""
 		self._learn_reply_label(message_obj, cells)
-		self._learn_from_me(cells)
-		return Vocabulary(
-			reply_label=conf.get(_REPLY_LABEL_KEY, ""),
-			from_me=conf.get(_FROM_ME_KEY, ""),
-		)
+		self._remember("from_me", learn_from_me(cells))
+		return Vocabulary(**{word: conf.get(_VOCABULARY_KEY_PREFIX + word, "") for word in Vocabulary._fields})
 
 	@staticmethod
-	def _learn_from_me(cells):
-		"""The sender of one's own messages, taken from each read one, so a change of Telegram's
-		language is followed at once. Unread ones are told by it."""
-		learned = learn_from_me(cells)
-		if learned and learned != conf.get(_FROM_ME_KEY):
-			conf.set(_FROM_ME_KEY, learned)
+	def _remember(word, learned):
+		"""Keeps a learned word of the Vocabulary. A word taken again replaces the kept one, so a change
+		of Telegram's language is followed. If the settings cannot be written, the word still holds
+		until NVDA restarts: the message is read right all the same."""
+		key = _VOCABULARY_KEY_PREFIX + word
+		if not learned or learned == conf.get(key):
+			return
+		try:
+			conf.set(key, learned)
+		except Exception:
+			log.error("Telegram Desktop: could not save %s" % key, exc_info=True)
 
 	def _learn_reply_label(self, message_obj, cells):
 		"""The label of the reply cell. The messages around are read only when the focused one may be
@@ -174,8 +176,7 @@ class AppModule(appModuleHandler.AppModule):
 		learned = learn_reply_label(_neighbor_rows(message_obj))
 		if learned:
 			self._reply_label_checked = True
-			if learned != conf.get(_REPLY_LABEL_KEY):
-				conf.set(_REPLY_LABEL_KEY, learned)
+			self._remember("reply_label", learned)
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if UIA in clsList and _is_message(obj):
