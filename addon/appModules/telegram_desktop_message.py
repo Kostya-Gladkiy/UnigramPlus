@@ -177,6 +177,29 @@ class ParsedMessage:
 			name = _replace_line(name, self.cells[0].value, None, at_start=True)
 		if self.reply:
 			name = _replace_line(name, self.reply, None)
+		return self._text_before_media(name)
+
+	def _text_before_media(self, name):
+		"""Puts the text of a message with media (the caption of a video, a post with a photo) before
+		the media's line, which Telegram puts first ("Video, Not downloaded, clip.mp4, 01:00, 12.4 MB").
+		That line joins the values of the media cells with ", ", and the text is the cell after them,
+		so the line is found as such a join of two or more cells in a row."""
+		cells = self.cells
+		padded = "\n" + name + "\n"
+		for start in range(self.sender_index + 1, len(cells) - 2):
+			# The longest join first: a shorter one could match a part of the line only by chance
+			for end in range(len(cells) - 2, start, -1):
+				media = ", ".join(cell.value for cell in cells[start:end + 1])
+				media_at = padded.find("\n" + media + "\n")
+				if media_at < 0:
+					continue
+				text = cells[end + 1].value
+				after_media = media_at + len(media) + 1
+				if not text or not padded.startswith(text + "\n", after_media + 1):
+					return name
+				end_of_text = after_media + 1 + len(text)
+				moved = padded[:media_at] + "\n" + text + "\n" + media + padded[end_of_text:]
+				return moved[1:-1]
 		return name
 
 
