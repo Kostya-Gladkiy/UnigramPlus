@@ -3,7 +3,8 @@ import appModuleHandler
 import api
 from controlTypes import Role, State
 import speech
-import speech
+import core
+from keyboardHandler import KeyboardInputGesture
 import ui
 from ui import message
 from logHandler import log
@@ -15,6 +16,7 @@ import UIAHandler
 from .cnf import conf
 from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage
 from .telegram_desktop_chat import learn_chat_labels, ParsedChat
+from . import telegram_desktop_phrases as phrases
 
 addonHandler.initTranslation()
 
@@ -33,6 +35,15 @@ _VOCABULARY_KEY_PREFIX = "telegram_desktop_"
 # UIA constants; fallback values are taken from UIAutomationClient.h
 _UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
 _TreeScope_Descendants = getattr(UIAHandler, "TreeScope_Descendants", 4)
+_TreeScope_Children = getattr(UIAHandler, "TreeScope_Children", 2)
+_UIA_ProcessIdPropertyId = getattr(UIAHandler, "UIA_ProcessIdPropertyId", 30002)
+_UIA_MenuControlTypeId = getattr(UIAHandler, "UIA_MenuControlTypeId", 50009)
+_UIA_MenuItemControlTypeId = getattr(UIAHandler, "UIA_MenuItemControlTypeId", 50011)
+_UIA_SelectionPatternId = getattr(UIAHandler, "UIA_SelectionPatternId", 10001)
+
+# Waiting for the context menu of a message to open: a check every _MENU_POLL_MS, at most _MENU_POLLS times
+_MENU_POLL_MS = 50
+_MENU_POLLS = 30
 
 # Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
 # automation id, the same in every language, and the end of the path tells the place. The control type
@@ -90,6 +101,17 @@ def _rows_from_top(obj, count):
 			rows.append(_cells(current))
 		current = current.next
 	return rows
+
+
+def _has_selected_items(row):
+	"""Messages are selected in the list of the row (Telegram's selection mode)."""
+	try:
+		pattern = row.parent._getUIAPattern(_UIA_SelectionPatternId, UIAHandler.IUIAutomationSelectionPattern)
+		if pattern:
+			return pattern.GetCurrentSelection().Length > 0
+	except Exception:
+		log.debugWarning("Telegram Desktop: selection of the list", exc_info=True)
+	return State.SELECTED in row.states
 
 
 class _ParsedListItem(UIA):
@@ -151,6 +173,26 @@ class Message(_ParsedListItem):
 		if reply:
 			message(reply)
 
+	@script(
+		# TRANSLATORS: Input help message for replying to a message
+		description=_("Reply to message"),
+		gesture="kb:enter"
+	)
+	def script_reply_to_message(self, gesture):
+		self.appModule.run_menu_command(phrases.REPLY, self.appModule.vocabulary().reply_label)
+
+	@script(
+		# TRANSLATORS: Input help message for editing a message
+		description=_("Edit message"),
+		gesture="kb:backspace"
+	)
+	def script_edit_message(self, gesture):
+		if _has_selected_items(self):
+			# Telegram deletes the selected messages with Backspace
+			gesture.send()
+			return
+		self.appModule.run_menu_command(phrases.EDIT)
+
 
 class Chat(_ParsedListItem):
 	"""A chat of the chat list. Its name drops "Received" and "Seen" and puts the type of the chat where
@@ -182,6 +224,8 @@ class AppModule(appModuleHandler.AppModule):
 		self._places = {}
 		# The words of the Vocabulary already learned in this session
 		self._checked = set()
+		# The command of a context menu being run (run_menu_command), or None
+		self._menu_command = None
 
 	def _find_place(self, place):
 		"""The element of a place in the foreground window (see _PLACES), or None."""
@@ -279,8 +323,69 @@ class AppModule(appModuleHandler.AppModule):
 				return child
 		return None
 
+	def run_menu_command(self, *names):
+		"""Opens the context menu of the focused message and presses the item with one of the names,
+		given as sets of phrases (telegram_desktop_phrases) or single words. Without such an item (Edit on
+		someone else's message) the menu is closed."""
+		wanted = set()
+		for name in names:
+			if isinstance(name, str):
+				name = (name,)
+			wanted.update(phrases.normalize(item) for item in name or ())
+		wanted.discard("")
+		command = self._menu_command = {"wanted": wanted}
+		KeyboardInputGesture.fromName("applications").send()
+		core.callLater(_MENU_POLL_MS, self._run_menu_command, command, _MENU_POLLS)
+
+	def _run_menu_command(self, command, polls):
+		if self._menu_command is not command:
+			return
+		items = self._open_menu_items()
+		if not items:
+			if polls > 1:
+				core.callLater(_MENU_POLL_MS, self._run_menu_command, command, polls - 1)
+			else:
+				self._menu_command = None
+			return
+		self._menu_command = None
+		target = next((item for item in items if phrases.normalize(item.name) in command["wanted"]), None)
+		try:
+			if target:
+				target.doAction()
+			else:
+				KeyboardInputGesture.fromName("escape").send()
+		except Exception:
+			log.error("Telegram Desktop: menu command", exc_info=True)
+
+	def _open_menu_items(self):
+		"""The items of the open context menu, a window of its own: by the focus when an item has it,
+		else by a UIA search for a menu of Telegram among the top windows."""
+		focus = api.getFocusObject()
+		if focus.role == Role.MENUITEM and focus.parent:
+			return [item for item in focus.parent.children if item.role == Role.MENUITEM]
+		try:
+			client = UIAHandler.handler.clientObject
+			condition = client.CreateAndCondition(
+				client.CreatePropertyCondition(_UIA_ProcessIdPropertyId, self.processID),
+				client.CreatePropertyCondition(_UIA_ControlTypePropertyId, _UIA_MenuControlTypeId),
+			)
+			menu = client.GetRootElement().FindFirst(_TreeScope_Children, condition)
+			if not menu:
+				return []
+			found = menu.FindAllBuildCache(
+				_TreeScope_Descendants,
+				client.CreatePropertyCondition(_UIA_ControlTypePropertyId, _UIA_MenuItemControlTypeId),
+				UIAHandler.handler.baseCacheRequest,
+			)
+			return [UIA(UIAElement=found.GetElement(index)) for index in range(found.Length if found else 0)]
+		except Exception:
+			log.error("Telegram Desktop: search for the context menu", exc_info=True)
+			return []
+
 	def event_gainFocus(self, obj, nextHandler):
-		# print(obj.name, obj.role)
+		if self._menu_command and obj.role in (Role.MENUITEM, Role.POPUPMENU, Role.MENU):
+			# The menu that run_menu_command opened: it closes at once, so it is not announced
+			return
 		if obj.role == Role.LISTITEM:
 			speech.cancelSpeech()
 		nextHandler()
