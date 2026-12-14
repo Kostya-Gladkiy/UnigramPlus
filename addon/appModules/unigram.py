@@ -2667,7 +2667,8 @@ class AppModule(appModuleHandler.AppModule):
                 ):
                     # Unigram 12.10.1+: Saved Messages topic rows also contain "Sent at"; only rows inside
                     # a chat's "Messages" list are messages (from PR #18). None (cannot be told, see _inside_messages) keeps the old behavior.
-                    if _inside_messages(obj) is not False:
+                    # A row whose list is already known to be Messages needs no walk up the tree.
+                    if list_id == "Messages" or _inside_messages(obj) is not False:
                         clsList.insert(0, Message_list_item)
             elif conf.get("action_when_pressing_up_arrow_in_text_field") != "normal" and obj.role == Role.EDITABLETEXT and obj.UIAAutomationId == "TextField":
                 # Add processing for pressing the up arrow key to the message input field
