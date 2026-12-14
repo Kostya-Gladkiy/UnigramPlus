@@ -69,9 +69,17 @@ def _neighbor_rows(obj):
 	return rows
 
 
-class Message(UIA):
-	"""A message in a chat. Its name drops "Read" and the replied message, which the Left arrow tells."""
+class _ParsedListItem(UIA):
+	"""A row of a Telegram Desktop list whose name the add-on makes from Telegram's own, by its cells.
+	A subclass learns words of Telegram's language from the cells (_learn) and parses the row (_parse)
+	into an object with the name to say and the raw name it was made from."""
 	scriptCategory = "UnigramPlus"
+
+	def _learn(self, cells):
+		pass
+
+	def _parse(self, cells, raw_name, vocabulary):
+		raise NotImplementedError
 
 	def _parsed(self):
 		raw_name = super()._get_name()
@@ -79,8 +87,8 @@ class Message(UIA):
 		if cached and cached.raw_name == raw_name:
 			return cached
 		cells = _cells(self)
-		# TRANSLATORS: Sender of the user's own messages
-		parsed = ParsedMessage(cells, raw_name, self.appModule.vocabulary(self, cells), you=_("You"))
+		self._learn(cells)
+		parsed = self._parse(cells, raw_name, self.appModule.vocabulary())
 		self._parsed_cache = parsed
 		return parsed
 
@@ -88,8 +96,26 @@ class Message(UIA):
 		try:
 			return self._parsed().name
 		except Exception:
-			log.error("Telegram Desktop message", exc_info=True)
+			log.error("Telegram Desktop: %s" % type(self).__name__, exc_info=True)
 			return super()._get_name()
+
+
+class Message(_ParsedListItem):
+	"""A message in a chat. Its name drops "Read" and the replied message, which the Left arrow tells."""
+
+	def _learn(self, cells):
+		app = self.appModule
+		app.remember("from_me", learn_from_me(cells))
+		# The messages around are read only when the focused one may be a reply, and so may show
+		# the label; once a session, as Telegram's language may have changed
+		if not app.is_checked("reply_label") and may_be_reply(cells):
+			learned = learn_reply_label(_neighbor_rows(self))
+			if learned:
+				app.remember("reply_label", learned, checked=True)
+
+	def _parse(self, cells, raw_name, vocabulary):
+		# TRANSLATORS: Sender of the user's own messages
+		return ParsedMessage(cells, raw_name, vocabulary, you=_("You"))
 
 	@script(
 		# TRANSLATORS: Input help message for announcing the original message that was replied to
@@ -107,8 +133,8 @@ class AppModule(appModuleHandler.AppModule):
 		super().__init__(*args, **kwargs)
 		# The elements found by place, kept while they are still on screen
 		self._places = {}
-		# The reply label is checked against the open chat once a session: Telegram's language may have changed
-		self._reply_label_checked = False
+		# The words of the Vocabulary already learned in this session
+		self._checked = set()
 
 	def _find_place(self, place):
 		"""The element of a place in the foreground window (see _PLACES), or None."""
@@ -148,35 +174,30 @@ class AppModule(appModuleHandler.AppModule):
 	def script_go_to_message_input(self, gesture):
 		self._focus_place("message_input")
 
-	def vocabulary(self, message_obj, cells):
-		"""The words of Telegram's language learned so far, updated from the focused message. They are
-		kept in the settings, as a chat may not show them."""
-		self._learn_reply_label(message_obj, cells)
-		self._remember("from_me", learn_from_me(cells))
+	def vocabulary(self):
+		"""The words of Telegram's language learned so far. They are kept in the settings, as a chat
+		may not show them."""
 		return Vocabulary(**{word: conf.get(_VOCABULARY_KEY_PREFIX + word, "") for word in Vocabulary._fields})
 
-	@staticmethod
-	def _remember(word, learned):
-		"""Keeps a learned word of the Vocabulary. A word taken again replaces the kept one, so a change
-		of Telegram's language is followed. If the settings cannot be written, the word still holds
-		until NVDA restarts: the message is read right all the same."""
+	def is_checked(self, word):
+		return word in self._checked
+
+	def remember(self, word, learned, checked=False):
+		"""Keeps a learned word of the Vocabulary; checked marks it learned for this session. A word
+		taken again replaces the kept one, so a change of Telegram's language is followed. If the
+		settings cannot be written, the word still holds until NVDA restarts: rows are read right
+		all the same."""
+		if not learned:
+			return
+		if checked:
+			self._checked.add(word)
 		key = _VOCABULARY_KEY_PREFIX + word
-		if not learned or learned == conf.get(key):
+		if learned == conf.get(key):
 			return
 		try:
 			conf.set(key, learned)
 		except Exception:
 			log.error("Telegram Desktop: could not save %s" % key, exc_info=True)
-
-	def _learn_reply_label(self, message_obj, cells):
-		"""The label of the reply cell. The messages around are read only when the focused one may be
-		a reply, and so may show the label."""
-		if self._reply_label_checked or not may_be_reply(cells):
-			return
-		learned = learn_reply_label(_neighbor_rows(message_obj))
-		if learned:
-			self._reply_label_checked = True
-			self._remember("reply_label", learned)
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if UIA in clsList and _is_message(obj):
