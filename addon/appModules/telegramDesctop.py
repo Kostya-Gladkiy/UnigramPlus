@@ -44,8 +44,9 @@ _UIA_SelectionPatternId = getattr(UIAHandler, "UIA_SelectionPatternId", 10001)
 # Waiting for the context menu of a message to open: a check every _MENU_POLL_MS, at most _MENU_POLLS times
 _MENU_POLL_MS = 50
 _MENU_POLLS = 30
-# Telegram renames the speed button right after the press; the name is read a little later
-_SPEED_NAME_DELAY_MS = 150
+# A button pressed for a shortcut acts at once (the speed button gets its new name); what it did
+# is read a little later
+_PRESS_SETTLE_MS = 150
 
 # Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
 # automation id, the same in every language, and the end of the path tells the place. The control type
@@ -230,8 +231,8 @@ class AppModule(appModuleHandler.AppModule):
 		self._checked = set()
 		# The command of a context menu being run (run_menu_command), or None
 		self._menu_command = None
-		# A press of the speed button by Alt+S: the button and the focus before it, or None
-		self._speed_press = None
+		# A button pressed by _press_keeping_focus: the button and the focus before it, or None
+		self._quiet_press = None
 
 	def _find_place(self, place):
 		"""The element of a place in the foreground window (see _PLACES), or None."""
@@ -294,38 +295,42 @@ class AppModule(appModuleHandler.AppModule):
 	)
 	def script_change_playback_speed(self, gesture):
 		"""Presses the speed button of the player, which switches between 1x and the last other speed,
-		and says its new name ("Playback speed: 1.5x"). Pressing it moves Telegram's focus to it, so the
-		focus is put back where it was, and neither move is announced (event_gainFocus)."""
+		and says its new name ("Playback speed: 1.5x")."""
 		button = self._place("speed_button")
 		if not button:
 			# TRANSLATORS: Message spoken when nothing is playing
 			message(_("Nothing is playing right now"))
 			return
-		press = self._speed_press = {"button": button, "focus": api.getFocusObject()}
+		# The NVDA object keeps the name it was found with, so the new one is asked of UIA
+		self._press_keeping_focus(button, lambda: button.UIAElement.CurrentName)
+
+	def _press_keeping_focus(self, button, announcement):
+		"""Presses a button and says announcement(), keeping the focus where it is. Pressing a button moves
+		Telegram's focus to it, so the focus is put back, and neither move is announced (event_gainFocus)."""
+		press = self._quiet_press = {"button": button, "focus": api.getFocusObject()}
 		try:
 			button.doAction()
 		except Exception:
-			self._speed_press = None
-			log.error("Telegram Desktop: speed button", exc_info=True)
+			self._quiet_press = None
+			log.error("Telegram Desktop: pressing %r" % button, exc_info=True)
 			return
-		core.callLater(_SPEED_NAME_DELAY_MS, self._after_speed_press, press)
+		core.callLater(_PRESS_SETTLE_MS, self._after_quiet_press, press, announcement)
 
-	def _after_speed_press(self, press):
-		if self._speed_press is not press:
+	def _after_quiet_press(self, press, announcement):
+		if self._quiet_press is not press:
 			return
 		try:
-			# The NVDA object keeps the name it was found with, so the new one is asked of UIA
-			message(press["button"].UIAElement.CurrentName)
+			message(announcement())
 			if api.getFocusObject() != press["focus"]:
 				press["focus"].setFocus()
 		except Exception:
-			log.error("Telegram Desktop: after the speed button", exc_info=True)
+			log.error("Telegram Desktop: after pressing a button", exc_info=True)
 		# The focus events of the press and of the return come a little later
-		core.callLater(_SPEED_NAME_DELAY_MS * 2, self._end_speed_press, press)
+		core.callLater(_PRESS_SETTLE_MS * 2, self._end_quiet_press, press)
 
-	def _end_speed_press(self, press):
-		if self._speed_press is press:
-			self._speed_press = None
+	def _end_quiet_press(self, press):
+		if self._quiet_press is press:
+			self._quiet_press = None
 
 	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
@@ -429,9 +434,9 @@ class AppModule(appModuleHandler.AppModule):
 			return []
 
 	def event_gainFocus(self, obj, nextHandler):
-		press = self._speed_press
+		press = self._quiet_press
 		if press and (obj == press["button"] or obj == press["focus"]):
-			# Alt+S moves the focus to the speed button and back; only the new speed is said
+			# _press_keeping_focus moves the focus to the button and back; only what it did is said
 			return
 		if self._menu_command and obj.role in (Role.MENUITEM, Role.POPUPMENU, Role.MENU):
 			# The menu that run_menu_command opened: it closes at once, so it is not announced
