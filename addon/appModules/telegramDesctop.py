@@ -118,13 +118,14 @@ class AppModule(appModuleHandler.AppModule):
 			client = UIAHandler.handler.clientObject
 			root = client.ElementFromHandle(window.windowHandle)
 			condition = client.CreatePropertyCondition(_UIA_ControlTypePropertyId, control_type)
-			found = root.FindAll(_TreeScope_Descendants, condition)
+			# NVDA builds its objects from cached properties, so the search caches them
+			found = root.FindAllBuildCache(_TreeScope_Descendants, condition, UIAHandler.handler.baseCacheRequest)
 			for index in range(found.Length if found else 0):
 				element = found.GetElement(index)
 				if (element.CurrentAutomationId or "").endswith(id_endings):
 					return UIA(UIAElement=element)
 		except Exception:
-			log.debugWarning("Telegram Desktop: search for %s failed" % place, exc_info=True)
+			log.error("Telegram Desktop: search for %s failed" % place, exc_info=True)
 		return None
 
 	def _focus_place(self, place):
