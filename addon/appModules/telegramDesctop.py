@@ -11,16 +11,11 @@ from scriptHandler import script
 import scriptHandler
 import addonHandler
 from NVDAObjects.UIA import UIA
+import UIAHandler
 from .cnf import conf
 from .telegram_desktop_message import Cell, learn_reply_label, may_be_reply, ParsedMessage
 
 addonHandler.initTranslation()
-
-names = {
-	"list_messages": ("Messages", "Повідомлення"),
-	"message_input": ("Message...", "Повідомлення..."),
-	"chat_list": ("Chats", "Чати"),
-}
 
 # The message lists of Telegram Desktop, by the end of their automation id, which is the same in every
 # language: the chat (HistoryInner) and the lists of replies, topics and scheduled messages (ListWidget)
@@ -28,6 +23,22 @@ _MESSAGE_LIST_IDS = ("class HistoryInner", "class HistoryView::ListWidget")
 # How many messages on each side of the focused one show the label of the reply cell
 _LEARNING_NEIGHBORS = 15
 _REPLY_LABEL_KEY = "telegram_desktop_reply_label"
+
+# UIA constants; fallback values are taken from UIAutomationClient.h
+_UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
+_TreeScope_Descendants = getattr(UIAHandler, "TreeScope_Descendants", 4)
+
+# Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
+# automation id, the same in every language, and the end of the path tells the place. The control type
+# narrows the UIA search to a few elements, whose ids are then compared.
+_PLACES = {
+	"chat_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), ("class Dialogs::InnerWidget",)),
+	"message_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), _MESSAGE_LIST_IDS),
+	"message_input": (
+		getattr(UIAHandler, "UIA_EditControlTypeId", 50004),
+		("class HistoryWidget.class Ui::InputField.class Ui::InputField::Inner",),
+	),
+}
 
 
 def _is_message(obj):
@@ -92,57 +103,47 @@ class Message(UIA):
 class AppModule(appModuleHandler.AppModule):
 	def __init__(self, *args, **kwargs):
 		super().__init__(*args, **kwargs)
-		self.chat_list = None
-		self.list_messages = None
-		self.window = None
-		self.message_input = None
+		# The elements found by place, kept while they are still on screen
+		self._places = {}
 		# The reply label is checked against the open chat once a session: Telegram's language may have changed
 		self._reply_label_checked = False
-		print("Initializing Telegram Desktop AppModule")
-		
+
+	def _find_place(self, place):
+		"""The element of a place in the foreground window (see _PLACES), or None."""
+		control_type, id_endings = _PLACES[place]
+		try:
+			window = api.getForegroundObject()
+			client = UIAHandler.handler.clientObject
+			root = client.ElementFromHandle(window.windowHandle)
+			condition = client.CreatePropertyCondition(_UIA_ControlTypePropertyId, control_type)
+			found = root.FindAll(_TreeScope_Descendants, condition)
+			for index in range(found.Length if found else 0):
+				element = found.GetElement(index)
+				if (element.CurrentAutomationId or "").endswith(id_endings):
+					return UIA(UIAElement=element)
+		except Exception:
+			log.debugWarning("Telegram Desktop: search for %s failed" % place, exc_info=True)
+		return None
+
+	def _focus_place(self, place):
+		element = self._places.get(place)
+		if not (element and element.location):
+			element = self._find_place(place)
+			self._places[place] = element
+		if element:
+			element.setFocus()
+
 	@script(description=_("Go to chats"), gesture="kb:ALT+1")
 	def script_go_to_list_chats(self, gesture):
-		if self.chat_list and self.chat_list.location:
-			self.chat_list.setFocus()
-			return
-		window = self.get_window()
-		el = window.simpleFirstChild
-		while el:
-			if el.name in names["chat_list"] and el.role == Role.LIST:
-				el.setFocus();
-				self.chat_list = el
-				return
-			el = el.simpleNext
-	
+		self._focus_place("chat_list")
+
 	@script(description=_("Go to messages"), gesture="kb:ALT+2")
 	def script_go_to_list_messages(self, gesture):
-		if self.list_messages and self.list_messages.location:
-			self.list_messages.setFocus()
-			return
-		window = self.get_window()
-		el = window.simpleFirstChild
-		while el:
-			if el.name in names["list_messages"] and el.role == Role.LIST:
-				el.name = ""
-				el.setFocus();
-				self.list_messages = el
-				return
-			el = el.simpleNext
-	
+		self._focus_place("message_list")
+
 	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
-		if self.message_input and self.message_input.location:
-			self.message_input.setFocus()
-			return
-		window = self.get_window()
-		el = window.simpleFirstChild
-		while el:
-			if el.name in names["message_input"] and el.role == Role.EDITABLETEXT:
-				el.setFocus();
-				self.message_input = el
-				return
-			el = el.simpleNext
-	
+		self._focus_place("message_input")
 
 	def reply_label(self, message_obj, cells):
 		"""The label of the reply cell, in Telegram's language. Learned from the messages and kept in
@@ -172,14 +173,3 @@ class AppModule(appModuleHandler.AppModule):
 		if obj.role == Role.LISTITEM:
 			speech.cancelSpeech()
 		nextHandler()
-
-	def get_window(self):
-		if self.window and self.window.location:
-			return self.window
-		focus = api.getFocusObject().simpleParent
-		while focus:
-			if focus.role == Role.WINDOW:
-				window = focus
-				self.window = window
-				return window
-			focus = focus.simpleParent
