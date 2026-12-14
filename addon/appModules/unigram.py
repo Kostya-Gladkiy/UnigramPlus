@@ -2143,9 +2143,8 @@ class AppModule(appModuleHandler.AppModule):
         
         # Handle chat type ordering based on voiceTypeAfterChatName setting
         # This part remains the same as before
-        item = obj.firstChild
-        while item:
-            if item.UIAAutomationId == "TitleLabel":
+        for item in _child_parts(obj):
+            if item.automation_id == "TitleLabel":
                 title = item.name
                 type = obj.name.split(", ")[0] if not obj.name.startswith(title) else ""
                 if not type: break
@@ -2154,7 +2153,6 @@ class AppModule(appModuleHandler.AppModule):
                 elif type and conf.get("voiceTypeAfterChatName") == "don'tVoice":
                     obj.name = obj.name.replace(type+", ", "", 1)
                 break
-            item = item.next
         
         # Now process Premium, Verified, Muted, Pinned, and Online based on settings
         # These are added at the end of the chat name
