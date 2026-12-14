@@ -49,10 +49,23 @@ def _version_tuple(version):
     return tuple(int(number) for number in numbers) if numbers else None
 
 
+_CONTENT_HOST_CLASSES = ("Microsoft.UI.Content.DesktopChildSiteBridge", "Windows.UI.Core.CoreWindow")
+
+
 def _get_ui_root():
-    """Returns the Unigram CoreWindow (foreground.lastChild.previous), the root of the app's UIA tree."""
-    try: return api.getForegroundObject().lastChild.previous
+    """Returns the host of the Unigram content, the root of the app's UIA tree.
+    It is found by window class, not by position: the number of the window's other children
+    (caption buttons, title bar, popup hosts) changes between Unigram versions, and since 13.4
+    the content host is the last child instead of the one before it."""
+    try: foreground = api.getForegroundObject()
     except Exception: return None
+    try:
+        host = next((child for child in foreground.children if child.windowClassName in _CONTENT_HOST_CLASSES), None)
+        if host: return host
+    except Exception:
+        pass
+    # Older layouts: the content is the second to last child
+    return _relative(foreground, "lastChild", "previous")
 
 
 def _uia_find_first(root, automation_id, scope=_TreeScope_Subtree, non_empty_name=False):
