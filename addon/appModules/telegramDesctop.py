@@ -38,6 +38,8 @@ _TreeScope_Descendants = getattr(UIAHandler, "TreeScope_Descendants", 4)
 _PLACES = {
 	"chat_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), (_CHAT_LIST_ID,)),
 	"message_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), _MESSAGE_LIST_IDS),
+	# The chat folders in the side bar
+	"chat_folders": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), ("::TabListLayout",)),
 	"message_input": (
 		getattr(UIAHandler, "UIA_EditControlTypeId", 50004),
 		("class HistoryWidget.class Ui::InputField.class Ui::InputField::Inner",),
@@ -184,11 +186,16 @@ class AppModule(appModuleHandler.AppModule):
 			log.error("Telegram Desktop: search for %s failed" % place, exc_info=True)
 		return None
 
-	def _focus_place(self, place):
+	def _place(self, place):
+		"""The element of a place, kept while it is still on screen."""
 		element = self._places.get(place)
 		if not (element and element.location):
 			element = self._find_place(place)
 			self._places[place] = element
+		return element
+
+	def _focus_place(self, place):
+		element = self._place(place)
 		if element:
 			element.setFocus()
 
@@ -199,6 +206,21 @@ class AppModule(appModuleHandler.AppModule):
 	@script(description=_("Go to messages"), gesture="kb:ALT+2")
 	def script_go_to_list_messages(self, gesture):
 		self._focus_place("message_list")
+
+	@script(
+		# TRANSLATORS: Input help message for moving focus to chat folders list
+		description=_("Move focus to list of chat folders"),
+		gesture="kb:ALT+4"
+	)
+	def script_go_to_chat_folders(self, gesture):
+		"""Focuses the selected folder, as in Unigram."""
+		folders = self._place("chat_folders")
+		selected = next((item for item in folders.children if State.SELECTED in item.states), None) if folders else None
+		if selected:
+			selected.setFocus()
+		else:
+			# TRANSLATORS: Message spoken when chat folder list is not found
+			message(_("Chat folder list not found"))
 
 	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
