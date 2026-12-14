@@ -416,30 +416,31 @@ def _is_inside(obj, ancestor, max_depth=4):
 _MESSAGE_TEXT_AUTOMATION_IDS = ("TextBlock", "Message", "Question", "QuestionText", "RecognizedText")
 
 
-# A child of a message as action_message_focus reads it; element is its UIA element
-_MessagePart = namedtuple("_MessagePart", ("automation_id", "is_link", "name", "element"))
-# What a request for the children of a message brings (_message_parts)
-_message_parts_request = None
+# A child of a message or a chat as the focus handlers read it; element is its UIA element
+_ChildPart = namedtuple("_ChildPart", ("automation_id", "is_link", "name", "element"))
+# What a request for the children of a row brings (_child_parts)
+_child_parts_request = None
 
 
-def _message_parts(obj):
-    """The children of a message (texts, buttons, the header, a link preview...). A message is read every
-    time the focus moves, so all its children are asked of Unigram in one request: walking them as NVDA
-    objects (firstChild, next) asked for each in turn and made an object of each, 6-58 ms a message."""
-    global _message_parts_request
+def _child_parts(obj):
+    """The children of a row of a list (of a message: texts, buttons, the header, a link preview...).
+    A row is read every time the focus moves, so all its children are asked of Unigram in one request:
+    walking them as NVDA objects (firstChild, next) asked for each in turn and made an object of each,
+    6-58 ms a message."""
+    global _child_parts_request
     try:
-        if _message_parts_request is None:
+        if _child_parts_request is None:
             request = UIAHandler.handler.clientObject.CreateCacheRequest()
             for property_id in (_UIA_AutomationIdPropertyId, _UIA_ControlTypePropertyId, _UIA_NamePropertyId):
                 request.AddProperty(property_id)
             request.TreeScope = _TreeScope_Children
             # The same children as NVDA's firstChild and next give
             request.TreeFilter = UIAHandler.handler.baseTreeWalker.Condition
-            _message_parts_request = request
-        children = obj.UIAElement.BuildUpdatedCache(_message_parts_request).GetCachedChildren()
+            _child_parts_request = request
+        children = obj.UIAElement.BuildUpdatedCache(_child_parts_request).GetCachedChildren()
         elements = [children.GetElement(index) for index in range(children.Length if children else 0)]
         return [
-            _MessagePart(
+            _ChildPart(
                 element.CachedAutomationId or "",
                 element.CachedControlType == _UIA_HyperlinkControlTypeId,
                 element.CachedName or "",
@@ -2060,7 +2061,7 @@ class AppModule(appModuleHandler.AppModule):
         reactions = []
         sender_message = getattr(obj, "sender_message", "") or ""
         end_text = getattr(obj, "end_text", "") or ""
-        for item in _message_parts(obj):
+        for item in _child_parts(obj):
             if item.automation_id in ("Question", "QuestionText"):
                 # Processing messages containing a poll (Unigram 12.7 renamed Question to QuestionText)
                 options, votes = "", ""
