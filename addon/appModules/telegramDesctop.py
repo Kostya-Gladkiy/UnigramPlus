@@ -14,6 +14,7 @@ import scriptHandler
 import addonHandler
 from NVDAObjects.UIA import UIA
 import UIAHandler
+import winUser
 from .cnf import conf
 from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage
 from .telegram_desktop_chat import learn_chat_labels, ParsedChat
@@ -147,9 +148,10 @@ def _rows_from_top(obj, count):
 
 
 def _chat_title():
-	"""The name of the open chat, from the title of Telegram's window ("<chat> – (<unread>)")."""
+	"""The name of the open chat, from the title of Telegram's window ("<chat> – (<unread>)"). Windows
+	keeps the title, so it is taken at once, without a request to Telegram, and always as it is now."""
 	try:
-		title = api.getForegroundObject().name or ""
+		title = winUser.getWindowText(api.getForegroundObject().windowHandle) or ""
 	except Exception:
 		return None
 	title = title.strip("\u200e\u200f ")
