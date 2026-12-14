@@ -76,6 +76,12 @@ And remember that everyone who read this line thought that someone will definite
 
 ## List of changes:
 
+### Version 6.1.6
+
+* Alt+1 and Alt+2 again move the focus to the chat list and the message list in Unigram 13.4.
+* In a message with several photos and videos, the arrows again announce which one is a photo and which one is a video.
+* Completed the translations into all languages.
+
 ### Version 6.1.5
 
 * Removed the NVDA+Shift+F1 command, which got into version 6.1.4 by mistake: it was only needed for testing.
