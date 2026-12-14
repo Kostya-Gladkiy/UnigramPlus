@@ -97,6 +97,11 @@ def may_be_reply(cells):
 	return len(cells) > 2 and any(": " in cells[index].value for index in _reply_candidates(cells))
 
 
+def shows_reply_label(cells, label):
+	"""The message is a reply whose cell has this label: the label is still Telegram's."""
+	return bool(label) and any(cells[index].label == label for index in _reply_candidates(cells))
+
+
 def learn_reply_label(rows):
 	"""Finds the label of the reply cell from the messages around the focused one.
 

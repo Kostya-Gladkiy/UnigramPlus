@@ -16,7 +16,9 @@ from NVDAObjects.UIA import UIA
 import UIAHandler
 import winUser
 from .cnf import conf
-from .telegram_desktop_message import Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage
+from .telegram_desktop_message import (
+	Cell, Vocabulary, learn_from_me, learn_reply_label, learn_seen, may_be_reply, ParsedMessage, shows_reply_label,
+)
 from .telegram_desktop_chat import learn_chat_labels, ParsedChat
 from . import telegram_desktop_phrases as phrases
 
@@ -207,9 +209,16 @@ class Message(_ParsedListItem):
 		app = self.appModule
 		app.remember("from_me", learn_from_me(cells))
 		app.remember("seen", learn_seen(cells))
-		# The messages around are read only when the focused one may be a reply, and so may show
-		# the label; once a session, as Telegram's language may have changed
-		if not app.is_checked("reply_label") and may_be_reply(cells):
+		# The label is checked once a session, as Telegram's language may have changed, on a message
+		# that may be a reply, and so may show it
+		if app.is_checked("reply_label") or not may_be_reply(cells):
+			return
+		kept = app.vocabulary().reply_label
+		if shows_reply_label(cells, kept):
+			app.remember("reply_label", kept, checked=True)
+		# Else it is looked for in the messages around, which takes as long as reading thirty of them,
+		# and so at most once a session in a chat
+		elif app.first_try("reply_label", _chat_title()):
 			learned = learn_reply_label(_neighbor_rows(self))
 			if learned:
 				app.remember("reply_label", learned, checked=True)
@@ -263,6 +272,16 @@ class Chat(_ParsedListItem):
 		# Once a session, as Telegram's language may have changed
 		if app.is_checked("chat_name_label"):
 			return
+		kept = app.vocabulary()
+		known = kept.chat_name_label and kept.chat_delivery_label and kept.chat_muted_label
+		if known and any(cell.label == kept.chat_name_label for cell in cells):
+			# The labels kept from before are still Telegram's: the chat shows the name's
+			app.remember("chat_name_label", kept.chat_name_label, checked=True)
+			return
+		# Else they are learned from the chats at the top, which takes as long as reading forty of them,
+		# and so at most once a session
+		if not app.first_try("chat_labels"):
+			return
 		name_label, delivery_label, muted_label = learn_chat_labels(_rows_from_top(self, _LEARNING_CHATS))
 		if name_label and delivery_label:
 			app.remember("chat_name_label", name_label, checked=True)
@@ -284,6 +303,8 @@ class AppModule(appModuleHandler.AppModule):
 		self._places = {}
 		# The words of the Vocabulary already learned in this session
 		self._checked = set()
+		# The words looked for in this session, with where (first_try)
+		self._tried = set()
 		# The command of a context menu being run (run_menu_command), or None
 		self._menu_command = None
 		# A button pressed by _press_keeping_focus: the button and the focus before it, or None
@@ -406,6 +427,14 @@ class AppModule(appModuleHandler.AppModule):
 
 	def is_checked(self, word):
 		return word in self._checked
+
+	def first_try(self, word, where=None):
+		"""Whether a word may be looked for here (where: a chat, or None for anywhere): looking reads many
+		rows, so it is done once a session for each place, found or not."""
+		if (word, where) in self._tried:
+			return False
+		self._tried.add((word, where))
+		return True
 
 	def remember(self, word, learned, checked=False):
 		"""Keeps a learned word of the Vocabulary; checked marks it learned for this session. A word
