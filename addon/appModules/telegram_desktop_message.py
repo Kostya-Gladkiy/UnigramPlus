@@ -17,6 +17,8 @@ This module does not import NVDA, so it can be checked on its own.
 from collections import namedtuple
 
 Cell = namedtuple("Cell", ("label", "value"))
+# Words of Telegram's language that the add-on learns from the chats, as it cannot know them beforehand
+Vocabulary = namedtuple("Vocabulary", ("reply_label",))
 
 # How many cells after the sender can hold the reply: a "via @bot" cell may stand before it
 _REPLY_SEARCH_SPAN = 2
@@ -99,11 +101,11 @@ def learn_reply_label(rows):
 class ParsedMessage:
 	"""What the add-on says for a message, and the reply it keeps for the Left arrow."""
 
-	def __init__(self, cells, raw_name, reply_label):
+	def __init__(self, cells, raw_name, vocabulary):
 		self.cells = cells
 		self.raw_name = raw_name or ""
 		self.seen_read = _seen_is_read(cells)
-		self.reply = self._find_reply(reply_label)
+		self.reply = self._find_reply(vocabulary.reply_label)
 		self.name = self._build_name()
 
 	def _find_reply(self, reply_label):

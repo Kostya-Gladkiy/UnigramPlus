@@ -13,7 +13,7 @@ import addonHandler
 from NVDAObjects.UIA import UIA
 import UIAHandler
 from .cnf import conf
-from .telegram_desktop_message import Cell, learn_reply_label, may_be_reply, ParsedMessage
+from .telegram_desktop_message import Cell, Vocabulary, learn_reply_label, may_be_reply, ParsedMessage
 
 addonHandler.initTranslation()
 
@@ -78,7 +78,7 @@ class Message(UIA):
 		if cached and cached.raw_name == raw_name:
 			return cached
 		cells = _cells(self)
-		parsed = ParsedMessage(cells, raw_name, self.appModule.reply_label(self, cells))
+		parsed = ParsedMessage(cells, raw_name, self.appModule.vocabulary(self, cells))
 		self._parsed_cache = parsed
 		return parsed
 
@@ -145,17 +145,22 @@ class AppModule(appModuleHandler.AppModule):
 	def script_go_to_message_input(self, gesture):
 		self._focus_place("message_input")
 
-	def reply_label(self, message_obj, cells):
-		"""The label of the reply cell, in Telegram's language. Learned from the messages and kept in
-		the settings, as a chat with no replies in sight does not show it. The messages around are read
-		only when the focused one may be a reply, and so may show the label."""
-		if not self._reply_label_checked and may_be_reply(cells):
-			learned = learn_reply_label(_neighbor_rows(message_obj))
-			if learned:
-				self._reply_label_checked = True
-				if learned != conf.get(_REPLY_LABEL_KEY):
-					conf.set(_REPLY_LABEL_KEY, learned)
-		return conf.get(_REPLY_LABEL_KEY, "")
+	def vocabulary(self, message_obj, cells):
+		"""The words of Telegram's language learned so far, updated from the focused message. They are
+		kept in the settings, as a chat may not show them."""
+		self._learn_reply_label(message_obj, cells)
+		return Vocabulary(reply_label=conf.get(_REPLY_LABEL_KEY, ""))
+
+	def _learn_reply_label(self, message_obj, cells):
+		"""The label of the reply cell. The messages around are read only when the focused one may be
+		a reply, and so may show the label."""
+		if self._reply_label_checked or not may_be_reply(cells):
+			return
+		learned = learn_reply_label(_neighbor_rows(message_obj))
+		if learned:
+			self._reply_label_checked = True
+			if learned != conf.get(_REPLY_LABEL_KEY):
+				conf.set(_REPLY_LABEL_KEY, learned)
 
 	def chooseNVDAObjectOverlayClasses(self, obj, clsList):
 		if UIA in clsList and _is_message(obj):
