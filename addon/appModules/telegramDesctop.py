@@ -44,6 +44,8 @@ _UIA_SelectionPatternId = getattr(UIAHandler, "UIA_SelectionPatternId", 10001)
 # Waiting for the context menu of a message to open: a check every _MENU_POLL_MS, at most _MENU_POLLS times
 _MENU_POLL_MS = 50
 _MENU_POLLS = 30
+# Telegram renames the speed button right after the press; the name is read a little later
+_SPEED_NAME_DELAY_MS = 150
 
 # Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
 # automation id, the same in every language, and the end of the path tells the place. The control type
@@ -53,6 +55,8 @@ _PLACES = {
 	"message_list": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), _MESSAGE_LIST_IDS),
 	# The chat folders in the side bar
 	"chat_folders": (getattr(UIAHandler, "UIA_ListControlTypeId", 50008), ("::TabListLayout",)),
+	# The playback speed of the player of voice messages and music, shown while something plays
+	"speed_button": (getattr(UIAHandler, "UIA_ButtonControlTypeId", 50000), ("class Media::Player::SpeedButton",)),
 	"message_input": (
 		getattr(UIAHandler, "UIA_EditControlTypeId", 50004),
 		("class HistoryWidget.class Ui::InputField.class Ui::InputField::Inner",),
@@ -226,6 +230,8 @@ class AppModule(appModuleHandler.AppModule):
 		self._checked = set()
 		# The command of a context menu being run (run_menu_command), or None
 		self._menu_command = None
+		# A press of the speed button by Alt+S: the button and the focus before it, or None
+		self._speed_press = None
 
 	def _find_place(self, place):
 		"""The element of a place in the foreground window (see _PLACES), or None."""
@@ -280,6 +286,46 @@ class AppModule(appModuleHandler.AppModule):
 		else:
 			# TRANSLATORS: Message spoken when chat folder list is not found
 			message(_("Chat folder list not found"))
+
+	@script(
+		# TRANSLATORS: Input help message for changing voice message playback speed
+		description=_("Increase/decrease the playback speed of voice messages"),
+		gesture="kb:ALT+S"
+	)
+	def script_change_playback_speed(self, gesture):
+		"""Presses the speed button of the player, which switches between 1x and the last other speed,
+		and says its new name ("Playback speed: 1.5x"). Pressing it moves Telegram's focus to it, so the
+		focus is put back where it was, and neither move is announced (event_gainFocus)."""
+		button = self._place("speed_button")
+		if not button:
+			# TRANSLATORS: Message spoken when nothing is playing
+			message(_("Nothing is playing right now"))
+			return
+		press = self._speed_press = {"button": button, "focus": api.getFocusObject()}
+		try:
+			button.doAction()
+		except Exception:
+			self._speed_press = None
+			log.error("Telegram Desktop: speed button", exc_info=True)
+			return
+		core.callLater(_SPEED_NAME_DELAY_MS, self._after_speed_press, press)
+
+	def _after_speed_press(self, press):
+		if self._speed_press is not press:
+			return
+		try:
+			# The NVDA object keeps the name it was found with, so the new one is asked of UIA
+			message(press["button"].UIAElement.CurrentName)
+			if api.getFocusObject() != press["focus"]:
+				press["focus"].setFocus()
+		except Exception:
+			log.error("Telegram Desktop: after the speed button", exc_info=True)
+		# The focus events of the press and of the return come a little later
+		core.callLater(_SPEED_NAME_DELAY_MS * 2, self._end_speed_press, press)
+
+	def _end_speed_press(self, press):
+		if self._speed_press is press:
+			self._speed_press = None
 
 	@script(description=_("Go to message input field"), gesture="kb:ALT+d")
 	def script_go_to_message_input(self, gesture):
@@ -383,6 +429,10 @@ class AppModule(appModuleHandler.AppModule):
 			return []
 
 	def event_gainFocus(self, obj, nextHandler):
+		press = self._speed_press
+		if press and (obj == press["button"] or obj == press["focus"]):
+			# Alt+S moves the focus to the speed button and back; only the new speed is said
+			return
 		if self._menu_command and obj.role in (Role.MENUITEM, Role.POPUPMENU, Role.MENU):
 			# The menu that run_menu_command opened: it closes at once, so it is not announced
 			return
