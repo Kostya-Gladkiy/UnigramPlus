@@ -101,6 +101,9 @@ class cnf:
         if self._fix_unknown_choices():
             # Puts the defaults in place of the removed values
             self.conf.validate(validator, copy=True)
+        # validate(copy=True) gives the file the encoding of the spec, which has none, and the file
+        # was then written as ASCII, failing on any other letter
+        self.conf.encoding = "utf-8"
         self.conf.write()
 
     def _fix_unknown_choices(self):
