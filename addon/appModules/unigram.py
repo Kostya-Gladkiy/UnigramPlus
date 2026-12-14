@@ -26,6 +26,7 @@ from logHandler import log
 import queueHandler
 import sys
 import re
+from collections import namedtuple
 import UIAHandler
 sys.path.insert(0, ".")
 from .data import *
@@ -40,6 +41,9 @@ _UIA_AutomationIdPropertyId = getattr(UIAHandler, "UIA_AutomationIdPropertyId", 
 _UIA_NamePropertyId = getattr(UIAHandler, "UIA_NamePropertyId", 30005)
 _TreeScope_Descendants = getattr(UIAHandler, "TreeScope_Descendants", 4)
 _TreeScope_Subtree = getattr(UIAHandler, "TreeScope_Subtree", 7)
+_TreeScope_Children = getattr(UIAHandler, "TreeScope_Children", 2)
+_UIA_ControlTypePropertyId = getattr(UIAHandler, "UIA_ControlTypePropertyId", 30003)
+_UIA_HyperlinkControlTypeId = getattr(UIAHandler, "UIA_HyperlinkControlTypeId", 50005)
 
 
 def _version_tuple(version):
@@ -410,6 +414,51 @@ def _is_inside(obj, ancestor, max_depth=4):
 # Parts of a message that hold its text. Unigram 12.7 renamed the poll question "Question" to "QuestionText";
 # "RecognizedText" is a voice message converted to text.
 _MESSAGE_TEXT_AUTOMATION_IDS = ("TextBlock", "Message", "Question", "QuestionText", "RecognizedText")
+
+
+# A child of a message as action_message_focus reads it; element is its UIA element
+_MessagePart = namedtuple("_MessagePart", ("automation_id", "is_link", "name", "element"))
+# What a request for the children of a message brings (_message_parts)
+_message_parts_request = None
+
+
+def _message_parts(obj):
+    """The children of a message (texts, buttons, the header, a link preview...). A message is read every
+    time the focus moves, so all its children are asked of Unigram in one request: walking them as NVDA
+    objects (firstChild, next) asked for each in turn and made an object of each, 6-58 ms a message."""
+    global _message_parts_request
+    try:
+        if _message_parts_request is None:
+            request = UIAHandler.handler.clientObject.CreateCacheRequest()
+            for property_id in (_UIA_AutomationIdPropertyId, _UIA_ControlTypePropertyId, _UIA_NamePropertyId):
+                request.AddProperty(property_id)
+            request.TreeScope = _TreeScope_Children
+            # The same children as NVDA's firstChild and next give
+            request.TreeFilter = UIAHandler.handler.baseTreeWalker.Condition
+            _message_parts_request = request
+        children = obj.UIAElement.BuildUpdatedCache(_message_parts_request).GetCachedChildren()
+        elements = [children.GetElement(index) for index in range(children.Length if children else 0)]
+        return [
+            _MessagePart(
+                element.CachedAutomationId or "",
+                element.CachedControlType == _UIA_HyperlinkControlTypeId,
+                element.CachedName or "",
+                element,
+            )
+            for element in elements
+        ]
+    except Exception:
+        log.debugWarning("Unigram: children of %r" % obj, exc_info=True)
+        return []
+
+
+def _first_child_automation_id(element):
+    """The automation id of the first child of a UIA element, "" when there is none."""
+    try:
+        child = UIAHandler.handler.baseTreeWalker.GetFirstChildElement(element)
+        return (child.CurrentAutomationId or "") if child else ""
+    except Exception:
+        return ""
 
 
 def _message_text(obj):
@@ -2011,9 +2060,8 @@ class AppModule(appModuleHandler.AppModule):
         reactions = []
         sender_message = getattr(obj, "sender_message", "") or ""
         end_text = getattr(obj, "end_text", "") or ""
-        item = obj.firstChild
-        while item:
-            if item.UIAAutomationId in ("Question", "QuestionText"):
+        for item in _message_parts(obj):
+            if item.automation_id in ("Question", "QuestionText"):
                 # Processing messages containing a poll (Unigram 12.7 renamed Question to QuestionText)
                 options, votes = "", ""
                 for el in obj.children:
@@ -2025,7 +2073,7 @@ class AppModule(appModuleHandler.AppModule):
                     # TRANSLATORS: Label for answer options in surveys
                     options = _("Answer options")+": "+options
                 obj.name = obj.name.replace(item.name+", ", item.name+votes+options)
-            elif conf.get("actionDescriptionForLinks")  and item.role == Role.LINK and len(item.name) > 30 and not item.UIAAutomationId and item.firstChild.UIAAutomationId == "Label":
+            elif conf.get("actionDescriptionForLinks") and item.is_link and len(item.name) > 30 and not item.automation_id and _first_child_automation_id(item.element) == "Label":
                 # Processing the description of the link contained in the message
                 description = item.name.strip()
                 if not conf.get("voiceFullDescriptionOfLinkToYoutube") and description.startswith("YouTube "):
@@ -2035,11 +2083,10 @@ class AppModule(appModuleHandler.AppModule):
                 description = description.replace("\\", "").replace("http:\\", "\\\\")
                 obj.name =re.sub(r"[.,]?{}|{}".format(keywords[3], keywords[2]), r". \n{}\g<0>".format(description), obj.name)
                 obj.name =re.sub(r"(https?://\S+)\?[^\s,]+", r"\g<1>", obj.name)
-            elif item.UIAAutomationId == "Subtitle" and len(item.name) < 15 and " / " in item.name:
+            elif item.automation_id == "Subtitle" and len(item.name) < 15 and " / " in item.name:
                 # Checking if a message is a voice message
                 obj.name = item.name+", "+obj.name.replace(item.name[-5:], "")
-            elif item.UIAAutomationId == "HeaderLabel": header = item
-            item = item.next
+            elif item.automation_id == "HeaderLabel": header = item
         
 
         # Checking Whether to Add a Message Sender Name
