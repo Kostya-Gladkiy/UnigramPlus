@@ -45,9 +45,9 @@ _UIA_SelectionPatternId = getattr(UIAHandler, "UIA_SelectionPatternId", 10001)
 # Waiting for the context menu of a message to open: a check every _MENU_POLL_MS, at most _MENU_POLLS times
 _MENU_POLL_MS = 50
 _MENU_POLLS = 30
-# A button pressed for a shortcut acts at once (the speed button gets its new name); what it did
-# is read a little later
-_PRESS_SETTLE_MS = 150
+# How long the focus events of a button pressed for a shortcut, and of the focus put back, are
+# kept silent: NVDA gets them after the shortcut is done
+_QUIET_PRESS_MS = 500
 
 # Places the shortcuts move to. Telegram Desktop gives an element the path of its Qt widgets as the
 # automation id, the same in every language, and the end of the path tells the place. The control type
@@ -314,28 +314,20 @@ class AppModule(appModuleHandler.AppModule):
 		self._press_keeping_focus(button, lambda: button.UIAElement.CurrentName)
 
 	def _press_keeping_focus(self, button, announcement):
-		"""Presses a button and says announcement(), keeping the focus where it is. Pressing a button moves
-		Telegram's focus to it, so the focus is put back, and neither move is announced (event_gainFocus)."""
-		press = self._quiet_press = {"button": button, "focus": api.getFocusObject()}
+		"""Presses a button and says announcement(), keeping the focus where it is, all at once, as in
+		Unigram. Pressing a button moves Telegram's focus to it, so the focus is put back right away. NVDA
+		gets the events of both moves later; until they have come, they are not announced (event_gainFocus,
+		event_focusEntered)."""
+		focus = api.getFocusObject()
+		press = self._quiet_press = {"button": button, "focus": focus}
 		try:
+			# UIA's Invoke returns when Telegram has done the press, so the focus is on the button now
 			button.doAction()
-		except Exception:
-			self._quiet_press = None
-			log.error("Telegram Desktop: pressing %r" % button, exc_info=True)
-			return
-		core.callLater(_PRESS_SETTLE_MS, self._after_quiet_press, press, announcement)
-
-	def _after_quiet_press(self, press, announcement):
-		if self._quiet_press is not press:
-			return
-		try:
+			focus.setFocus()
 			message(announcement())
-			if api.getFocusObject() != press["focus"]:
-				press["focus"].setFocus()
 		except Exception:
-			log.error("Telegram Desktop: after pressing a button", exc_info=True)
-		# The focus events of the press and of the return come a little later
-		core.callLater(_PRESS_SETTLE_MS * 2, self._end_quiet_press, press)
+			log.error("Telegram Desktop: pressing %r" % button, exc_info=True)
+		core.callLater(_QUIET_PRESS_MS, self._end_quiet_press, press)
 
 	def _end_quiet_press(self, press):
 		if self._quiet_press is press:
@@ -456,10 +448,19 @@ class AppModule(appModuleHandler.AppModule):
 			log.error("Telegram Desktop: search for the context menu", exc_info=True)
 			return []
 
-	def event_gainFocus(self, obj, nextHandler):
+	def _is_quiet_press_focus(self, obj):
+		"""obj gets the focus from _press_keeping_focus: the button, or the focus put back."""
 		press = self._quiet_press
-		if press and (obj == press["button"] or obj == press["focus"]):
-			# _press_keeping_focus moves the focus to the button and back; only what it did is said
+		return bool(press) and (obj == press["button"] or obj == press["focus"])
+
+	def event_focusEntered(self, obj, nextHandler):
+		# The player's panel, which the focus enters on its way to the button
+		if self._quiet_press:
+			return
+		nextHandler()
+
+	def event_gainFocus(self, obj, nextHandler):
+		if self._is_quiet_press_focus(obj):
 			return
 		if self._menu_command and obj.role in (Role.MENUITEM, Role.POPUPMENU, Role.MENU):
 			# The menu that run_menu_command opened: it closes at once, so it is not announced
