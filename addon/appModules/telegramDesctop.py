@@ -115,6 +115,16 @@ def _rows_from_top(obj, count):
 	return rows
 
 
+def _chat_title():
+	"""The name of the open chat, from the title of Telegram's window ("<chat> – (<unread>)")."""
+	try:
+		title = api.getForegroundObject().name or ""
+	except Exception:
+		return None
+	title = title.strip("\u200e\u200f ")
+	return title.rsplit(" – ", 1)[0] if " – " in title else title
+
+
 def _has_selected_items(row):
 	"""Messages are selected in the list of the row (Telegram's selection mode)."""
 	try:
@@ -172,8 +182,13 @@ class Message(_ParsedListItem):
 				app.remember("reply_label", learned, checked=True)
 
 	def _parse(self, cells, raw_name, vocabulary):
-		# TRANSLATORS: Sender of the user's own messages
-		return ParsedMessage(cells, raw_name, vocabulary, you=_("You"))
+		return ParsedMessage(
+			cells, raw_name, vocabulary,
+			# TRANSLATORS: Sender of the user's own messages
+			you=_("You"),
+			chat_title=_chat_title(),
+			say_sender=conf.get("saySenderName"),
+		)
 
 	@script(
 		# TRANSLATORS: Input help message for announcing the original message that was replied to

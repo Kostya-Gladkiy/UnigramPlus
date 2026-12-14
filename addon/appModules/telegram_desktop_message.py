@@ -17,6 +17,14 @@ This module does not import NVDA, so it can be checked on its own.
 from collections import namedtuple
 
 Cell = namedtuple("Cell", ("label", "value"))
+
+# Whose names a message says, the values of the add-on's saySenderName setting: one's own ("sent",
+# said as "You"), those of the person or channel the chat is with ("received"), both or neither.
+# Senders in a group are always said: they are not the chat.
+SAY_SENDER_NONE = "none"
+SAY_SENDER_SENT = "sent"
+SAY_SENDER_RECEIVED = "received"
+SAY_SENDER_ALL = "all"
 # Words of Telegram's language that the add-on learns from the chats, as it cannot know them beforehand
 # from_me is the sender of one's own messages ("Me"), seen the read state of a read one ("Seen");
 # the chat_ words are labels of the cells of the chat list (see telegram_desktop_chat)
@@ -124,15 +132,17 @@ def learn_reply_label(rows):
 class ParsedMessage:
 	"""What the add-on says for a message, and the reply it keeps for the Left arrow."""
 
-	def __init__(self, cells, raw_name, vocabulary, you=None):
-		"""you: what to say instead of Telegram's "Me" for the sender of one's own messages."""
+	def __init__(self, cells, raw_name, vocabulary, you=None, chat_title=None, say_sender=SAY_SENDER_ALL):
+		"""you: what to say instead of Telegram's "Me" for the sender of one's own messages.
+		chat_title: the name of the open chat; a sender with this name is the chat itself (a channel,
+		or the person of a private chat). say_sender: whose names are said (SAY_SENDER_*)."""
 		self.cells = cells
 		self.raw_name = raw_name or ""
 		self.seen_read = _seen_is_read(cells)
 		self.own = _is_own(cells, vocabulary.from_me)
 		self.sender_index = 1 if self.own else 0
 		self.reply = self._find_reply(vocabulary.reply_label)
-		self.name = self._build_name(you)
+		self.name = self._build_name(you, chat_title, say_sender)
 
 	def _find_reply(self, reply_label):
 		if not reply_label:
@@ -143,12 +153,25 @@ class ParsedMessage:
 				return cell.value
 		return None
 
-	def _build_name(self, you):
+	def _said_sender(self, you, chat_title, say_sender):
+		"""What to say for the sender: its name, another word, or None for nothing."""
+		sender = self.cells[self.sender_index].value
+		if self.own:
+			if not you:
+				return sender
+			return you if say_sender in (SAY_SENDER_SENT, SAY_SENDER_ALL) else None
+		if chat_title and sender == chat_title and say_sender not in (SAY_SENDER_RECEIVED, SAY_SENDER_ALL):
+			return None
+		return sender
+
+	def _build_name(self, you, chat_title, say_sender):
 		name = self.raw_name
-		if self.own and you:
+		if len(self.cells) > self.sender_index + 1:
 			# The sender is the first line or, under "not read", the second; the first such line is it
 			sender = self.cells[self.sender_index].value
-			name = _replace_line(name, sender, you, at_start=self.sender_index == 0)
+			said = self._said_sender(you, chat_title, say_sender)
+			if said != sender:
+				name = _replace_line(name, sender, said, at_start=self.sender_index == 0)
 		if self.seen_read:
 			# Only "not read" is worth hearing; Telegram already puts it first
 			name = _replace_line(name, self.cells[0].value, None, at_start=True)
@@ -161,14 +184,11 @@ def _replace_line(text, line, new, at_start=False):
 	"""Replaces one line of the name, or removes it when new is None. Telegram joins the parts with
 	line breaks, so a part is found whole between them and the text of the message, which can have
 	its own line breaks, is left as is."""
-	if at_start:
-		if not text.startswith(line + "\n"):
-			return text
-		rest = text[len(line) + 1:]
-		return rest if new is None else new + "\n" + rest
+	# With a line break added at both ends, every line, the first and the last too, stands between two
+	padded = "\n" + text + "\n"
 	marker = "\n" + line + "\n"
-	if marker in text:
-		return text.replace(marker, "\n" if new is None else "\n" + new + "\n", 1)
-	if text.endswith("\n" + line):
-		return text[:-len(line) - 1] + ("" if new is None else "\n" + new)
-	return text
+	at = padded.find(marker)
+	if at < 0 or (at_start and at != 0):
+		return text
+	replacement = "\n" if new is None else "\n" + new + "\n"
+	return (padded[:at] + replacement + padded[at + len(marker):])[1:-1]
